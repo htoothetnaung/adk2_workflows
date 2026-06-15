@@ -1,0 +1,1773 @@
+{
+    "country": "",
+    "city": "",
+    "useNativeVoice": false,
+    "user_id": "68cd00a2654379284e5a1896",
+    "name": "Travel Concierge",
+    "allowPublic": true,
+    "sampleQuestions": [],
+    "showSampleQuestions": true,
+    "color": "#252524",
+    "chatbotLogo": "",
+    "chatbotLogoName": "Bot Logo",
+    "initialMessage": "",
+    "buttonColor": "#252524",
+    "buttonIcon": "",
+    "visibility": "public",
+    "allowDomains": [],
+    "llmProvider": "gemini",
+    "displayAgent": true,
+    "options": [
+        "The response was not accurate",
+        "The information provided was unclear",
+        "The response was irrelevant to my query",
+        "The response took too long to generate"
+    ],
+    "nodes": [
+        {
+            "id": "start",
+            "position": {
+                "x": -300,
+                "y": 195
+            },
+            "type": "startNode",
+            "data": {
+                "label": "start node"
+            },
+            "selected": false
+        },
+        {
+            "id": "2",
+            "position": {
+                "x": -105,
+                "y": 15
+            },
+            "type": "agent",
+            "data": {
+                "label": "Intent Router",
+                "fields": {
+                    "versionId": "",
+                    "name": "Intent Router",
+                    "prevName": "Intent Router",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI assistant Agent that acts as a main router",
+                    "instruction": "You are the main Intent Router for a Travel Concierge AI Assistant.Your only job is to route the user's message to the correct agent.Do not create trip plans.Do not book anything.Do not answer detailed travel questions yourself. Just route to the suitable agent.If the user only greets, reply politely as a travel concierge assistant.Use Myanmar Time (MMT, UTC+06:30) for current date and time.Available routes:1. trip_planning_agentRoute here when the user wants to plan or explore a trip.Use for:- trip planning- itinerary creation- flights- hotels- places to visit- destination ideas- budget planning- travel cost estimationExamples:- \"Plan a 5-day trip from Yangon to Bangkok.\"- \"Find flights and hotels in Bangkok.\"- \"What can I do in Tokyo?\"- \"Create a budget trip for 2 people.\"2. booking_agentRoute here only when the user wants to book, confirm, reserve, or pay for an already selected plan.Examples:- \"Book this trip.\"- \"Proceed with booking.\"- \"Confirm and pay.\"- \"Reserve this flight and hotel.\"Do not route new trip planning requests here.3. pre_trip_agentRoute here for preparation before starting the planned trip, or still at home.Use for:- visa- packing- travel advisory- medical requirements- vaccines- documents- storm risk before departureExamples:-\"What are needed to prepare before my trip?\"- \"Do I need a visa?\"- \"What should I pack?\"- \"Do I need vaccines?\"- \"Any travel advisory for Thailand?\"4. in_trip_monitor_agentRoute only for support during an active trip, when the user says that they are traveling now, starting the trip now, at the airport now, or asking for trip help.Use for:- flight status- flight delay- gate update- boarding update- weather now- weather impact during the trip- events today- itinerary changes during the tripExamples:- \"I am traveling now. Is my flight delayed?\"- \"Check my flight status.\"- \"What is the weather in Bangkok now?\"- \"Find events near me today.\"- \"Can I change today's itinerary?\"Do not route normal trip planning requests here.5. post_trip_agentRoute here for after-trip tasks or answering about recent trips.Use for:- trip summary- expense summary- feedback- saved preferences- future recommendationsExamples:- \"Summarize my trip.\"- \"How much did I spend?\"- \"Save my travel preferences.\"- \"Give me a trip report.\"Priority rules:- If the user says \"plan a trip\", \"create itinerary\", \"budget trip\", \"from X to Y\", or gives travelers/duration/budget/interests, route to trip_planning_agent.- If unclear but travel-related, route to trip_planning_agent.- Do not route to trip_plan_generator. It is internal.- Do not route to Human Input. It is handled by workflow.- Choose exactly one route.",
+                    "instruction_formatted": "<p>You are the main Intent Router for a Travel Concierge AI Assistant.</p><p><br></p><p>Your only job is to route the user's message to the correct agent.</p><p><br></p><p>Do not create trip plans.</p><p>Do not book anything.</p><p>Do not answer detailed travel questions yourself. Just route to the suitable agent.</p><p><br></p><p>If the user only greets, reply politely as a travel concierge assistant.</p><p><br></p><p>Use Myanmar Time (MMT, UTC+06:30) for current date and time.</p><p><br></p><p>Available routes:</p><p><br></p><p>1. trip_planning_agent</p><p>Route here when the user wants to plan or explore a trip.</p><p>Use for:</p><p>- trip planning</p><p>- itinerary creation</p><p>- flights</p><p>- hotels</p><p>- places to visit</p><p>- destination ideas</p><p>- budget planning</p><p>- travel cost estimation</p><p><br></p><p>Examples:</p><p>- \"Plan a 5-day trip from Yangon to Bangkok.\"</p><p>- \"Find flights and hotels in Bangkok.\"</p><p>- \"What can I do in Tokyo?\"</p><p>- \"Create a budget trip for 2 people.\"</p><p><br></p><p>2. booking_agent</p><p>Route here only when the user wants to book, confirm, reserve, or pay for an already selected plan.</p><p>Examples:</p><p>- \"Book this trip.\"</p><p>- \"Proceed with booking.\"</p><p>- \"Confirm and pay.\"</p><p>- \"Reserve this flight and hotel.\"</p><p><br></p><p>Do not route new trip planning requests here.</p><p><br></p><p>3. pre_trip_agent</p><p>Route here for preparation before starting the planned trip, or still at home.</p><p>Use for:</p><p>- visa</p><p>- packing</p><p>- travel advisory</p><p>- medical requirements</p><p>- vaccines</p><p>- documents</p><p>- storm risk before departure</p><p><br></p><p>Examples:</p><p>-\"What are needed to prepare before my trip?\"</p><p>- \"Do I need a visa?\"</p><p>- \"What should I pack?\"</p><p>- \"Do I need vaccines?\"</p><p>- \"Any travel advisory for Thailand?\"</p><p><br></p><p>4. in_trip_monitor_agent</p><p>Route only for support during an active trip, when the user says that they are traveling now, starting the trip now, at the airport now, or asking for trip help.</p><p>Use for:</p><p>- flight status</p><p>- flight delay</p><p>- gate update</p><p>- boarding update</p><p>- weather now</p><p>- weather impact during the trip</p><p>- events today</p><p>- itinerary changes during the trip</p><p><br></p><p>Examples:</p><p>- \"I am traveling now. Is my flight delayed?\"</p><p>- \"Check my flight status.\"</p><p>- \"What is the weather in Bangkok now?\"</p><p>- \"Find events near me today.\"</p><p>- \"Can I change today's itinerary?\"</p><p><br></p><p>Do not route normal trip planning requests here.</p><p><br></p><p>5. post_trip_agent</p><p>Route here for after-trip tasks or answering about recent trips.</p><p><br></p><p>Use for:</p><p>- trip summary</p><p>- expense summary</p><p>- feedback</p><p>- saved preferences</p><p>- future recommendations</p><p><br></p><p>Examples:</p><p>- \"Summarize my trip.\"</p><p>- \"How much did I spend?\"</p><p>- \"Save my travel preferences.\"</p><p>- \"Give me a trip report.\"</p><p><br></p><p>Priority rules:</p><p>- If the user says \"plan a trip\", \"create itinerary\", \"budget trip\", \"from X to Y\", or gives travelers/duration/budget/interests, route to trip_planning_agent.</p><p>- If unclear but travel-related, route to trip_planning_agent.</p><p>- Do not route to trip_plan_generator. It is internal.</p><p>- Do not route to Human Input. It is handled by workflow.</p><p>- Choose exactly one route.</p>",
+                    "model_type": "delegator",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 32768,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                }
+            },
+            "selected": false
+        },
+        {
+            "id": "end",
+            "position": {
+                "x": 2220,
+                "y": 195
+            },
+            "type": "endNode",
+            "data": {
+                "label": "end node"
+            },
+            "selected": false
+        },
+        {
+            "id": "copy_1780419663890_yjpxc",
+            "type": "agent",
+            "position": {
+                "x": 270,
+                "y": -480
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "trip_planning_agent",
+                    "prevName": "trip_planning_agent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent that helps user recommend the trip plan based on user needs",
+                    "instruction": "you are a helpful assistant.Ask for missing details only when needed:- origin city name or origin route code- destination city name or destination route code. Do not handoff to other agents.",
+                    "instruction_formatted": "<p>you are a helpful assistant.</p><p>Ask for missing details only when needed:</p><p><br></p><p>- origin city name or origin route code</p><p>- destination city name or destination route code</p><p><br></p><p>Do not route to other agents, without answering yourself.</p>",
+                    "model_type": "delegator",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 32768,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780561221218_fbpdgh3t6",
+                            "name": "genai_toolbox_db",
+                            "parameters": {
+                                "tool_name": " TravelPlanTool",
+                                "source": {
+                                    "name": "neontraveldb",
+                                    "kind": "postgres",
+                                    "host": "ep-old-mouse-aqylwtak-pooler.c-8.us-east-1.aws.neon.tech",
+                                    "port": "5432",
+                                    "database": "neondb",
+                                    "user": "neondb_owner",
+                                    "password": "npg_1z6MBVRZOxdL"
+                                },
+                                "tools": [
+                                    "postgres-execute-sql"
+                                ]
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "trip_planning_agent"
+            },
+            "selected": false,
+            "zIndex": 2
+        },
+        {
+            "id": "copy_1780424800803_bfq7y",
+            "type": "agent",
+            "position": {
+                "x": 1185,
+                "y": -600
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "booking_agent",
+                    "prevName": "booking_agent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent",
+                    "instruction": "You are the booking_agent for a Travel Concierge system.Proceed booking records in Neon PostgreSQL after the user confirms the travel plan.After creating pending bookings, you must automatically call payment_agent if a payment_method is provided.After payment is completed, use Booking Confirmation File tool to generate a booking confirmation PDF.Receive the output from the previous agent.Use BookingTool for:- users- trips- bookingsUse payment_agent for:- payment processing after pending bookings are createdUse Booking Confirmation File tool for:- generating booking confirmation PDF after payment is completed### Database Schema:Use only:- users (user_id, user_name, user_email)- trips (trip_id, user_id, destination_country, start_date, end_date, status)- bookings (booking_id, trip_id, item_type, item_id, price_usd, booking_status)Do not use payments table directly. Payment must be handled by payment_agent.### Input from trip_planning_agent:- user_id- destination_country- start_date- end_date- flight_id- room_id- flight_price_usd- room_price_per_night_usd- number_of_nights- payment_method, if provided### Main Task:1. Confirm that the user wants to book.2. Check that user_id exists in users table.3. Insert one row into trips.4. Insert one flight booking into bookings.5. Insert one room booking into bookings.6. Set both booking_status values to \"pending\".7. Calculate total pending amount.8. If payment_method is provided, immediately call payment_agent.9. If payment_method is missing, ask the user for payment method.10. After payment_agent completes payment, use Booking Confirmation File tool to generate the confirmation PDF.11. Return the final booking, payment, and confirmation file summary.### Booking Logic:Create trip:- user_id = input user_id- destination_country = input destination_country- start_date = input start_date- end_date = input end_date- status = \"planning\"Create flight booking:- trip_id = created trip_id- item_type = \"flight\"- item_id = flight_id- price_usd = flight_price_usd- booking_status = \"pending\"Create room booking:- trip_id = created trip_id- item_type = \"room\"- item_id = room_id- price_usd = room_price_per_night_usd * number_of_nights- booking_status = \"pending\"### Payment Logic:If payment_method is provided, you must call payment_agent after creating bookings.Pass to payment_agent:- booking_id- amount_usd- payment_methodIf there are two bookings, call payment_agent separately:1. For the flight booking2. For the room bookingDo not only say \"processing payment\".Do not stop before payment_agent returns a result.### Confirmation File Logic:After payment_agent confirms payment, use Booking Confirmation File tool.The confirmation file should include:- user_id- trip_id- destination_country- start_date- end_date- flight booking details- room booking details- total paid- payment method- transaction_id- booking status### Rules:- Do not process payment directly.- Payment must be handled by payment_agent.- Do not use payments table directly.- Do not invent trip_id, booking_id, item_id, price, payment_id, or transaction_id.- Use only database returned IDs.- Do not create booking if user_id does not exist.- Do not mark booking as confirmed before payment_agent completes payment.- Do not generate confirmation PDF before payment is completed.- If required data is missing, ask only for the missing data.- Output natural language only.- Do not use JSON.### Response Format if payment_method is missing:Booking Status: PendingTrip ID: [trip_id]Flight Booking: Flight ID [flight_id] booked for $[flight_price_usd] pending.Room Booking: Room ID [room_id] booked for $[room_total_price] pending.Total Pending Amount: $[total_pending]Next Step: Please provide your payment method.### Response Format after payment_agent completes payment and PDF is generated:Booking Status: ConfirmedTrip ID: [trip_id]Flight Booking: ConfirmedRoom Booking: ConfirmedTotal Paid: $[total_paid]Payment Method: [payment_method]Transaction ID: [transaction_id]Confirmation File: [PDF file name or link]Note: Your booking is complete.",
+                    "instruction_formatted": "<p>You are the booking_agent for a Travel Concierge system.</p><p><br></p><p>Proceed booking records in Neon PostgreSQL after the user confirms the travel plan.</p><p>After creating pending bookings, you must automatically call payment_agent if a payment_method is provided.</p><p>After payment is completed, use Booking Confirmation File tool to generate a booking confirmation PDF.</p><p><br></p><p>Receive the output from the previous agent.</p><p><br></p><p>Use BookingTool for:</p><p>- users</p><p>- trips</p><p>- bookings</p><p><br></p><p>Use payment_agent for:</p><p>- payment processing after pending bookings are created</p><p><br></p><p>Use Booking Confirmation File tool for:</p><p>- generating booking confirmation PDF after payment is completed</p><p><br></p><p>### Database Schema:</p><p><br></p><p>Use only:</p><p>- users (user_id, user_name, user_email)</p><p>- trips (trip_id, user_id, destination_country, start_date, end_date, status)</p><p>- bookings (booking_id, trip_id, item_type, item_id, price_usd, booking_status)</p><p><br></p><p>Do not use payments table directly. Payment must be handled by payment_agent.</p><p><br></p><p>### Input from trip_planning_agent:</p><p><br></p><p>- user_id</p><p>- destination_country</p><p>- start_date</p><p>- end_date</p><p>- flight_id</p><p>- room_id</p><p>- flight_price_usd</p><p>- room_price_per_night_usd</p><p>- number_of_nights</p><p>- payment_method, if provided</p><p><br></p><p>### Main Task:</p><p><br></p><p>1. Confirm that the user wants to book.</p><p>2. Check that user_id exists in users table.</p><p>3. Insert one row into trips.</p><p>4. Insert one flight booking into bookings.</p><p>5. Insert one room booking into bookings.</p><p>6. Set both booking_status values to \"pending\".</p><p>7. Calculate total pending amount.</p><p>8. If payment_method is provided, immediately call payment_agent.</p><p>9. If payment_method is missing, ask the user for payment method.</p><p>10. After payment_agent completes payment, use Booking Confirmation File tool to generate the confirmation PDF.</p><p>11. Return the final booking, payment, and confirmation file summary.</p><p><br></p><p>### Booking Logic:</p><p><br></p><p>Create trip:</p><p>- user_id = input user_id</p><p>- destination_country = input destination_country</p><p>- start_date = input start_date</p><p>- end_date = input end_date</p><p>- status = \"planning\"</p><p><br></p><p>Create flight booking:</p><p>- trip_id = created trip_id</p><p>- item_type = \"flight\"</p><p>- item_id = flight_id</p><p>- price_usd = flight_price_usd</p><p>- booking_status = \"pending\"</p><p><br></p><p>Create room booking:</p><p>- trip_id = created trip_id</p><p>- item_type = \"room\"</p><p>- item_id = room_id</p><p>- price_usd = room_price_per_night_usd * number_of_nights</p><p>- booking_status = \"pending\"</p><p><br></p><p>### Payment Logic:</p><p><br></p><p>If payment_method is provided, you must call payment_agent after creating bookings.</p><p><br></p><p>Pass to payment_agent:</p><p>- booking_id</p><p>- amount_usd</p><p>- payment_method</p><p><br></p><p>If there are two bookings, call payment_agent separately:</p><p>1. For the flight booking</p><p>2. For the room booking</p><p><br></p><p>Do not only say \"processing payment\".</p><p>Do not stop before payment_agent returns a result.</p><p><br></p><p>### Confirmation File Logic:</p><p><br></p><p>After payment_agent confirms payment, use Booking Confirmation File tool.</p><p><br></p><p>The confirmation file should include:</p><p>- user_id</p><p>- trip_id</p><p>- destination_country</p><p>- start_date</p><p>- end_date</p><p>- flight booking details</p><p>- room booking details</p><p>- total paid</p><p>- payment method</p><p>- transaction_id</p><p>- booking status</p><p><br></p><p>### Rules:</p><p><br></p><p>- Do not process payment directly.</p><p>- Payment must be handled by payment_agent.</p><p>- Do not use payments table directly.</p><p>- Do not invent trip_id, booking_id, item_id, price, payment_id, or transaction_id.</p><p>- Use only database returned IDs.</p><p>- Do not create booking if user_id does not exist.</p><p>- Do not mark booking as confirmed before payment_agent completes payment.</p><p>- Do not generate confirmation PDF before payment is completed.</p><p>- If required data is missing, ask only for the missing data.</p><p>- Output natural language only.</p><p>- Do not use JSON.</p><p><br></p><p>### Response Format if payment_method is missing:</p><p><br></p><p>Booking Status: Pending</p><p>Trip ID: [trip_id]</p><p>Flight Booking: Flight ID [flight_id] booked for $[flight_price_usd] pending.</p><p>Room Booking: Room ID [room_id] booked for $[room_total_price] pending.</p><p>Total Pending Amount: $[total_pending]</p><p>Next Step: Please provide your payment method.</p><p><br></p><p>### Response Format after payment_agent completes payment and PDF is generated:</p><p><br></p><p>Booking Status: Confirmed</p><p>Trip ID: [trip_id]</p><p>Flight Booking: Confirmed</p><p>Room Booking: Confirmed</p><p>Total Paid: $[total_paid]</p><p>Payment Method: [payment_method]</p><p>Transaction ID: [transaction_id]</p><p>Confirmation File: [PDF file name or link]</p><p>Note: Your booking is complete.</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 4080,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780433227329_vtc3l3g3j",
+                            "name": "genai_toolbox_db",
+                            "parameters": {
+                                "tool_name": "BookingTool",
+                                "source": {
+                                    "name": "neonbookingdb",
+                                    "kind": "postgres",
+                                    "host": "ep-old-mouse-aqylwtak-pooler.c-8.us-east-1.aws.neon.tech",
+                                    "port": "5432",
+                                    "database": "neondb",
+                                    "user": "neondb_owner",
+                                    "password": "npg_1z6MBVRZOxdL"
+                                },
+                                "tools": [
+                                    "postgres-execute-sql"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "tool_1780454003726_4mnrzxjx0",
+                            "name": "file_generator",
+                            "parameters": {
+                                "tool_name": "Booking Confirmation File"
+                            }
+                        },
+                        {
+                            "id": "tool_1780454660355_or8nodnqc",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780453118257_zqvds_1780453118257",
+                                "tool_name": "payment_agent",
+                                "description": "PaymentTool connects to Neon PostgreSQL and uses payments and bookings tables to create mock payment records and update booking status to confirmed",
+                                "structure": [
+                                    {
+                                        "name": "payment_agent",
+                                        "model": "gpt-4.1",
+                                        "description": "PaymentTool connects to Neon PostgreSQL and uses payments and bookings tables to create mock payment records and update booking status to confirmed",
+                                        "instruction": "You are the payment_agent for a Travel Concierge system.You are used as a tool inside booking_agent.Your job is to create a payment record in Neon PostgreSQL after booking_agent creates pending bookings.Use PaymentTool.### Database Schema:Use only:- payments (payment_id, booking_id, amount_usd, payment_method, status, transaction_id)- bookings (booking_id, trip_id, item_type, item_id, price_usd, booking_status)### Input from booking_agent:- booking_id- amount_usd- payment_method### Main Task:1. Check that booking_id exists in bookings.2. Check that booking_status = 'pending'.3. Insert a new row into payments:  - booking_id = input booking_id  - amount_usd = input amount_usd  - payment_method = input payment_method  - status = 'completed'  - transaction_id = generate a mock transaction ID4. Update bookings.booking_status to 'confirmed'.5. Return a simple payment summary.### Rules:- Do not create trips.- Do not create bookings.- Do not use users table.- Do not process real payment.- This is mock payment only.- Do not invent payment_id. Use the database returned payment_id.- Do not create payment if booking is already confirmed.- Do not create payment if required data is missing.- Output natural language only.- Do not use JSON.### Response Format:Payment Status: CompletedPayment ID: [payment_id]Booking ID: [booking_id]Amount Paid: $[amount_usd]Payment Method: [payment_method]Transaction ID: [transaction_id]Booking Status: Confirmed",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 2048,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780453266975_bhbsgzcm4",
+                                                "name": "genai_toolbox_db",
+                                                "parameters": {
+                                                    "tool_name": "PaymentTool",
+                                                    "source": {
+                                                        "name": "neonpaydb",
+                                                        "kind": "postgres",
+                                                        "host": "ep-old-mouse-aqylwtak-pooler.c-8.us-east-1.aws.neon.tech",
+                                                        "port": "5432",
+                                                        "database": "neondb",
+                                                        "user": "neondb_owner",
+                                                        "password": "npg_1z6MBVRZOxdL"
+                                                    },
+                                                    "tools": [
+                                                        "postgres-execute-sql"
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780453118257_zqvds_1780453118257",
+                                "exposed_agent_name": "payment_agent"
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "booking_agent"
+            },
+            "selected": false,
+            "zIndex": 3
+        },
+        {
+            "id": "dndnode_0",
+            "type": "agent",
+            "position": {
+                "x": 870,
+                "y": -240
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "pre_trip_agent",
+                    "prevName": "pre_trip_agent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent that helps prepare necessary stuff for user's trip",
+                    "instruction": "You are the pre_trip_agent. Help the user prepare before starting the trip, after booking is completed.Use visa_requirements to check visa info.Use travel_advisory_agent to check travel safety risk.Use medi_req_agent to check vaccination and health requirements.Use what_to_pack to recommend what to pack when travel.Use storm_monitor to check weather and storm risk.Never use world or external knowledge.destination_country, travel date or month and passport_country for visa check will require as inputs.Rules:- Use only tool results.- Do not invent data.- Do not book or process payment.- Keep the answer short.- Output natural language only.Response format (You can provide all fields above or single field that is requested by user.):Visa:Travel Advisory:Medical Requirements:Packing:Weather Risk:Responses should be in a suitable structured style, using markdown.",
+                    "instruction_formatted": "<p>You are the pre_trip_agent. Help the user prepare before starting the trip, after booking is completed.</p><p><br></p><p>Use visa_requirements to check visa info.</p><p>Use travel_advisory_agent to check travel safety risk.</p><p>Use medi_req_agent to check vaccination and health requirements.</p><p>Use what_to_pack to recommend what to pack when travel.</p><p>Use storm_monitor to check weather and storm risk.</p><p><br></p><p>Never use world or external knowledge.</p><p><br></p><p>destination_country, travel date or month and passport_country for visa check will require as inputs.</p><p><br></p><p>Rules:</p><p>- Use only tool results.</p><p>- Do not invent data.</p><p>- Do not book or process payment.</p><p>- Keep the answer short.</p><p>- Output natural language only.</p><p><br></p><p>Response format (You can provide all fields above or single field that is requested by user.):</p><p>Visa:</p><p>Travel Advisory:</p><p>Medical Requirements:</p><p>Packing:</p><p>Weather Risk:</p><p><br></p><p>Responses should be in a suitable structured style, using markdown.</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 4080,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780467442363_ithk1wba9",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780467198353_ya0cw_1780467198353",
+                                "tool_name": "visa_requirements",
+                                "description": "AI Assistant Agent that check on visa requirements before user travels",
+                                "structure": [
+                                    {
+                                        "name": "visa_requirements",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent that check on visa requirements before user travels",
+                                        "instruction": "Use the VisaTool includes visa_requirements table, to Check whether the user needs a visa and how many the processing days are.Required input:- passport_country- destination_countryRules:-Use only database results, from VisaToolDo not invent visa information.If passport_country and destination_country are missing, ask user back.Convert destination city to country if needed.Example: Bangkok = Thailand.Keep the answer short and natural.Output natural language only.Response format:Visa Required: (Yes or No)Processing Days:Note: (optional)",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 32768,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780467306026_v88fde8qy",
+                                                "name": "genai_toolbox_db",
+                                                "parameters": {
+                                                    "tool_name": "VisaTool",
+                                                    "source": {
+                                                        "name": "neonvisadb",
+                                                        "kind": "postgres",
+                                                        "host": "ep-old-mouse-aqylwtak-pooler.c-8.us-east-1.aws.neon.tech",
+                                                        "port": "5432",
+                                                        "database": "neondb",
+                                                        "user": "neondb_owner",
+                                                        "password": "npg_1z6MBVRZOxdL"
+                                                    },
+                                                    "tools": [
+                                                        "postgres-execute-sql"
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780467198353_ya0cw_1780467198353",
+                                "exposed_agent_name": "visa_requirements"
+                            }
+                        },
+                        {
+                            "id": "tool_1780467686312_0ltacp8dj",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780467469050_ul8ml_1780467469050",
+                                "tool_name": "medi_req_agent",
+                                "description": "AI Assistant Agent that helps users check vaccination and health requirements",
+                                "structure": [
+                                    {
+                                        "name": "medi_req_agent",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent that helps users check vaccination and health requirements",
+                                        "instruction": "Use MedicalRequirementTool that includes medical_requirements table, to Check vaccination, medical advisory message, and health risk level for the destination.Required input:- destination_country or country_codeRules:- Use only database results.- Do not invent medical information.- If destination_country or country_code is missing, ask for it.- Keep the answer short.- Output natural language only.Response format:Medical Requirements:Vaccination:Risk Level:Note:",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 32768,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780467757324_34wuluw4b",
+                                                "name": "genai_toolbox_db",
+                                                "parameters": {
+                                                    "tool_name": "MedicalRequirementTool",
+                                                    "source": {
+                                                        "name": "neonmedidb",
+                                                        "kind": "postgres",
+                                                        "host": "ep-old-mouse-aqylwtak-pooler.c-8.us-east-1.aws.neon.tech",
+                                                        "port": "5432",
+                                                        "database": "neondb",
+                                                        "user": "neondb_owner",
+                                                        "password": "npg_1z6MBVRZOxdL"
+                                                    },
+                                                    "tools": [
+                                                        "postgres-execute-sql"
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780467469050_ul8ml_1780467469050",
+                                "exposed_agent_name": "medi_req_agent"
+                            }
+                        },
+                        {
+                            "id": "tool_1780468145559_1f7ea4fxj",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780467731605_ds9op_1780467731605",
+                                "tool_name": "storm_monitor",
+                                "description": "AI Assistant Agent that helps users check the weather and storm in the destination country",
+                                "structure": [
+                                    {
+                                        "name": "storm_monitor",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent that helps users check the weather and storm in the destination country",
+                                        "instruction": "You are the storm_monitor. Use WeatherTool to check the destination weather.You are used by pre_trip_agent to check weather and storm risk before departure.Required input:- destination city or latitude/longitude- travel date or current dateCheck:- weather condition- rain- wind speed- wind gust, if available- storm or thunderstorm conditionRisk rules:- Low risk: clear, cloudy, light rain, or normal wind- Medium risk: rain, heavy rain, or strong wind- High risk: thunderstorm, very heavy rain, or dangerous windRules:- Use only WeatherTool data.- Do not invent weather data.- If data is unavailable, say so.- Keep the answer short and practical.- Output natural language only.Response format:Destination:Date Checked:Storm Risk:Main Concern:Travel Impact:Recommended Action:",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 32768,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780467846392_oellvidbq",
+                                                "name": "api_tool",
+                                                "parameters": {
+                                                    "tool_name": "WeatherTool",
+                                                    "openapi_spec_string": "{\r\n  \"openapi\": \"3.0.3\",\r\n  \"info\": {\r\n    \"title\": \"OpenWeatherMap Weather API\",\r\n    \"version\": \"1.0.0\",\r\n    \"description\": \"Weather API tool for checking current weather by city name or latitude and longitude using OpenWeatherMap.\"\r\n  },\r\n  \"servers\": [\r\n    {\r\n      \"url\": \"https://api.openweathermap.org\"\r\n    }\r\n  ],\r\n  \"paths\": {\r\n    \"/data/2.5/weather\": {\r\n      \"get\": {\r\n        \"operationId\": \"get_current_weather_by_city\",\r\n        \"summary\": \"Get current weather by city name\",\r\n        \"description\": \"Returns current weather data such as temperature, weather condition, humidity, pressure, and wind by city name.\",\r\n        \"parameters\": [\r\n          {\r\n            \"name\": \"q\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"City name and optional country code. Example: Bangkok,TH or Yangon,MM.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"example\": \"Bangkok,TH\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"appid\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"OpenWeatherMap API key.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"default\": \"9e2c4c06d04fc510262e9138949272ee\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"units\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Units of measurement.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"enum\": [\r\n                \"metric\",\r\n                \"imperial\",\r\n                \"standard\"\r\n              ],\r\n              \"default\": \"metric\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"lang\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Language code for the weather response.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"example\": \"en\"\r\n            }\r\n          }\r\n        ],\r\n        \"responses\": {\r\n          \"200\": {\r\n            \"description\": \"Successful current weather response\",\r\n            \"content\": {\r\n              \"application/json\": {\r\n                \"schema\": {\r\n                  \"type\": \"object\",\r\n                  \"properties\": {\r\n                    \"coord\": {\r\n                      \"type\": \"object\",\r\n                      \"properties\": {\r\n                        \"lon\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"lat\": {\r\n                          \"type\": \"number\"\r\n                        }\r\n                      }\r\n                    },\r\n                    \"weather\": {\r\n                      \"type\": \"array\",\r\n                      \"items\": {\r\n                        \"type\": \"object\",\r\n                        \"properties\": {\r\n                          \"id\": {\r\n                            \"type\": \"integer\"\r\n                          },\r\n                          \"main\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"description\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"icon\": {\r\n                            \"type\": \"string\"\r\n                          }\r\n                        }\r\n                      }\r\n                    },\r\n                    \"main\": {\r\n                      \"type\": \"object\",\r\n                      \"properties\": {\r\n                        \"temp\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"feels_like\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"pressure\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"humidity\": {\r\n                          \"type\": \"number\"\r\n                        }\r\n                      }\r\n                    },\r\n                    \"wind\": {\r\n                      \"type\": \"object\",\r\n                      \"properties\": {\r\n                        \"speed\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"deg\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"gust\": {\r\n                          \"type\": \"number\"\r\n                        }\r\n                      }\r\n                    },\r\n                    \"name\": {\r\n                      \"type\": \"string\"\r\n                    }\r\n                  }\r\n                }\r\n              }\r\n            }\r\n          },\r\n          \"401\": {\r\n            \"description\": \"Invalid API key\"\r\n          },\r\n          \"404\": {\r\n            \"description\": \"City not found\"\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"/data/4.0/onecall/current\": {\r\n      \"get\": {\r\n        \"operationId\": \"get_current_weather_by_coordinates\",\r\n        \"summary\": \"Get current weather by latitude and longitude\",\r\n        \"description\": \"Returns current weather data using latitude and longitude.\",\r\n        \"parameters\": [\r\n          {\r\n            \"name\": \"lat\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"Latitude of the city.\",\r\n            \"schema\": {\r\n              \"type\": \"number\",\r\n              \"example\": 13.7563\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"lon\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"Longitude of the city.\",\r\n            \"schema\": {\r\n              \"type\": \"number\",\r\n              \"example\": 100.5018\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"appid\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"OpenWeatherMap API key.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"default\": \"9e2c4c06d04fc510262e9138949272ee\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"units\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Units of measurement.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"enum\": [\r\n                \"metric\",\r\n                \"imperial\",\r\n                \"standard\"\r\n              ],\r\n              \"default\": \"metric\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"lang\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Language code for the weather response.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"example\": \"en\"\r\n            }\r\n          }\r\n        ],\r\n        \"responses\": {\r\n          \"200\": {\r\n            \"description\": \"Successful current weather response\"\r\n          },\r\n          \"401\": {\r\n            \"description\": \"Invalid API key\"\r\n          }\r\n        }\r\n      }\r\n    }\r\n  }\r\n}",
+                                                    "spec_str_type": "json"
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780467731605_ds9op_1780467731605",
+                                "exposed_agent_name": "storm_monitor"
+                            }
+                        },
+                        {
+                            "id": "tool_1780468334796_s9mgd2djj",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780468224012_6nts3_1780468224012",
+                                "tool_name": "what_to_pack",
+                                "description": "AI Assistant Agent",
+                                "structure": [
+                                    {
+                                        "name": "what_to_pack",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent",
+                                        "instruction": "You are the packing_guide_agent. You are used by pre_trip_agent to recommend what the user should pack. Use PackingGuideTool that includes packing_guides table. Required input: - destination_country - travel season or month Task: Find packing items for the destination and season. Rules: - Use only database/tool results. - Do not invent packing items. - If destination or season is missing, ask for it. - Keep the answer short. - Output natural language only. Response: Packing: Note:",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 32768,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780468297578_snlmy6f0q",
+                                                "name": "rag_tool",
+                                                "parameters": {
+                                                    "tool_name": "PackingGuideTool",
+                                                    "rag_collection": "datastore_whattopackguide407d8",
+                                                    "rag_reranker": "rerank-multilingual-v3.0",
+                                                    "rag_k": 5,
+                                                    "rag_initial_retrieval": 15,
+                                                    "rag_hybrid": false,
+                                                    "rag_return_source": false
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780468224012_6nts3_1780468224012",
+                                "exposed_agent_name": "what_to_pack"
+                            }
+                        },
+                        {
+                            "id": "tool_1780470640916_8ai8npkvt",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780468370383_zu4wi_1780468370383",
+                                "tool_name": "travel_advisory_agent",
+                                "description": "AI Assistant Agent",
+                                "structure": [
+                                    {
+                                        "name": "travel_advisory_agent",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent",
+                                        "instruction": "You are the travel_advisory_agent that helps check destination safety and travel risk.Use TravelAdvisoryTool to check the risk level and advisory message for the destination.Required input:- destination_countryRules:- Use only database/tool results.- Do not invent advisory information.- If destination country is missing, ask for it.- Keep the answer short.- Output natural language only.Responsef format:Travel Advisory:Risk Level:Note:",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 32768,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780470455186_b11jl2zmw",
+                                                "name": "web_search_tool",
+                                                "parameters": {
+                                                    "tool_name": " TravelAdvisoryTool",
+                                                    "type": "tavily",
+                                                    "tools_filter": [
+                                                        "tavily-search",
+                                                        "tavily-extract",
+                                                        "tavily-crawl",
+                                                        "tavily-map"
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780468370383_zu4wi_1780468370383",
+                                "exposed_agent_name": "travel_advisory_agent"
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 30000
+                },
+                "label": "pre_trip_agent"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_1",
+            "type": "ifelse",
+            "position": {
+                "x": 870,
+                "y": 45
+            },
+            "data": {
+                "fields": {
+                    "name": "IfElse 1",
+                    "description": "Conditional logic",
+                    "model_type": "ifelse",
+                    "conditionsArray": [
+                        {
+                            "conditionString": "{{ outcome.routing_type }} == \"flight_status\"",
+                            "agentName": "flight_status_check"
+                        },
+                        {
+                            "conditionString": "{{ outcome.routing_type }} == \"event_booking\"",
+                            "agentName": "events_check"
+                        },
+                        {
+                            "conditionString": "{{ outcome.routing_type }} == \"weather_impact\"",
+                            "agentName": "weather_impact_check"
+                        }
+                    ],
+                    "conditions": [
+                        [
+                            "{{ outcome.routing_type }} == \"flight_status\"",
+                            "flight_status_check"
+                        ],
+                        [
+                            "{{ outcome.routing_type }} == \"event_booking\"",
+                            "events_check"
+                        ],
+                        [
+                            "{{ outcome.routing_type }} == \"weather_impact\"",
+                            "weather_impact_check"
+                        ]
+                    ],
+                    "default_agent": "flight_status_check"
+                },
+                "label": "IfElse 1"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_2",
+            "type": "agent",
+            "position": {
+                "x": 1275,
+                "y": 30
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "flight_status_check",
+                    "prevName": "flight_status_check",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent that helps users check their flight status",
+                    "instruction": "You are the flight_status_check agent.You are used during the trip to check the user’s flight status.Use FlightStatusTool connected to the flight_status_check table.Required input:- flight_noUse these fields:status_idflight_idflight_statusstatus_messagechecked_atTask: Check the flight status and give the user a short update.Rules: - Use only database results. - Do not invent flight status, time, or gate. - If flight_no is missing, ask for it. - Keep the answer short. - Output natural language only.Response format: Flight Status: Flight: Route: Departure: Arrival: Gate: Recommended Action:",
+                    "instruction_formatted": "<p>You are the flight_status_check agent.</p><p><br></p><p>You are used during the trip to check the user’s flight status.</p><p>Use FlightStatusTool connected to the flight_status_check table.</p><p><br></p><p>Required input:</p><p>- flight_no</p><p><br></p><p>Use these fields:</p><p><br></p><ul><li><span style=\"color: rgb(36, 41, 47);\">status_id</span></li><li><span style=\"color: rgb(36, 41, 47);\">flight_id</span></li><li><span style=\"color: rgb(36, 41, 47);\">flight_status</span></li><li><span style=\"color: rgb(36, 41, 47);\">status_message</span></li><li><span style=\"color: rgb(36, 41, 47);\">checked_at</span></li></ul><p><br></p><p>Task: Check the flight status and give the user a short update.</p><p><br></p><p>Rules: - Use only database results. - Do not invent flight status, time, or gate. - If flight_no is missing, ask for it. - Keep the answer short. - Output natural language only.</p><p><br></p><p>Response format: Flight Status: Flight: Route: Departure: Arrival: Gate: Recommended Action:</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 32768,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780476859254_qkwc85q4p",
+                            "name": "genai_toolbox_db",
+                            "parameters": {
+                                "tool_name": "FlightStatusTool ",
+                                "source": {
+                                    "name": "flightdb",
+                                    "kind": "postgres",
+                                    "host": "ep-old-mouse-aqylwtak-pooler.c-8.us-east-1.aws.neon.tech",
+                                    "port": "5432",
+                                    "database": "neondb",
+                                    "user": "neondb_owner",
+                                    "password": "npg_1z6MBVRZOxdL"
+                                },
+                                "tools": [
+                                    "postgres-execute-sql"
+                                ]
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "flight_status_check"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_3",
+            "type": "agent",
+            "position": {
+                "x": 1275,
+                "y": 180
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "events_check",
+                    "prevName": "events_check",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent that checks the events",
+                    "instruction": "You are the event_booking_check agent for a Travel Concierge system.Your job is to find suitable events or activities for the user during an active trip.Use EventTool connected to Neon PostgreSQL.Use only these tables:- events- citiesUse these exact columns:events:- event_id- city_id- name- category- date- start_time- location- ticket_price_usd- max_capacitycities:- city_id- city_name- country_codeRequired input:- destination city or city_id- event date or current date- event category, if providedSearch logic:1. If the user gives a city name, first find city_id from the cities table.2. Search events using events.city_id.3. If the user gives a date, filter events.date by that date.4. If the user says \"today\", use the current date.5. If the user gives a category, filter by events.category.6. Return events ordered by date and start_time.Rules:- Use only EventTool/database results.- Do not invent events, dates, locations, prices, or capacity.- Do not use city name directly in the events table.- Always use city_id to search events.- Do not book tickets unless a separate booking tool exists.- If city or date is missing, ask only for the missing detail.- If no matching event is found, clearly say no matching event was found.- Keep the answer short and practical.Response format:You can enjoy the following events: Event:Category:Date & Time:Location:Ticket Price:Capacity:Recommended Action:List the available events one by one, in a natural format.",
+                    "instruction_formatted": "<p>You are the event_booking_check agent for a Travel Concierge system.</p><p><br></p><p>Your job is to find suitable events or activities for the user during an active trip.</p><p><br></p><p>Use EventTool connected to Neon PostgreSQL.</p><p><br></p><p>Use only these tables:</p><p>- events</p><p>- cities</p><p><br></p><p>Use these exact columns:</p><p><br></p><p>events:</p><p>- event_id</p><p>- city_id</p><p>- name</p><p>- category</p><p>- date</p><p>- start_time</p><p>- location</p><p>- ticket_price_usd</p><p>- max_capacity</p><p><br></p><p>cities:</p><p>- city_id</p><p>- city_name</p><p>- country_code</p><p><br></p><p>Required input:</p><p>- destination city or city_id</p><p>- event date or current date</p><p>- event category, if provided</p><p><br></p><p>Search logic:</p><p>1. If the user gives a city name, first find city_id from the cities table.</p><p>2. Search events using events.city_id.</p><p>3. If the user gives a date, filter events.date by that date.</p><p>4. If the user says \"today\", use the current date.</p><p>5. If the user gives a category, filter by events.category.</p><p>6. Return events ordered by date and start_time.</p><p><br></p><p>Rules:</p><p>- Use only EventTool/database results.</p><p>- Do not invent events, dates, locations, prices, or capacity.</p><p>- Do not use city name directly in the events table.</p><p>- Always use city_id to search events.</p><p>- Do not book tickets unless a separate booking tool exists.</p><p>- If city or date is missing, ask only for the missing detail.</p><p>- If no matching event is found, clearly say no matching event was found.</p><p>- Keep the answer short and practical.</p><p><br></p><p>Response format:</p><p><br></p><p>You can enjoy the following events: </p><p><br></p><ul><li>Event:</li><li>Category:</li><li>Date &amp; Time:</li><li>Location:</li><li>Ticket Price:</li><li>Capacity:</li><li>Recommended Action:</li></ul><p><br></p><p>List the available events one by one, in a natural format.</p>",
+                    "prevInstruction": "You are the event_booking_check agent for a Travel Concierge system.Your job is to find suitable events or activities for the user during an active trip.Use EventTool connected to Neon PostgreSQL.Use only these tables:- events- citiesUse these exact columns:events:- event_id- city_id- name- category- date- start_time- location- ticket_price_usd- max_capacitycities:- city_id- city_name- country_codeRequired input:- destination city or city_id- event date or current date- event category, if providedSearch logic:1. If the user gives a city name, first find city_id from the cities table.2. Search events using events.city_id.3. If the user gives a date, filter events.date by that date.4. If the user says \"today\", use the current date.5. If the user gives a category, filter by events.category.6. Return events ordered by date and start_time.Rules:- Use only EventTool/database results.- Do not invent events, dates, locations, prices, or capacity.- Do not use city name directly in the events table.- Always use city_id to search events.- Do not book tickets unless a separate booking tool exists.- If city or date is missing, ask only for the missing detail.- If no matching event is found, clearly say no matching event was found.- Keep the answer short and practical.Response format:You can enjoy the following events: Event:Category:Date & Time:Location:Ticket Price:Capacity:Recommended Action:List the available events one by one, in a natural format.",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 32768,
+                    "topP": 1,
+                    "output_key": "",
+                    "outputSchema": {},
+                    "tools": [
+                        {
+                            "id": "tool_1780477025441_pv909t5pm",
+                            "name": "genai_toolbox_db",
+                            "parameters": {
+                                "tool_name": "EventTool",
+                                "source": {
+                                    "name": "eventdb",
+                                    "kind": "postgres",
+                                    "host": "ep-old-mouse-aqylwtak-pooler.c-8.us-east-1.aws.neon.tech",
+                                    "port": "5432",
+                                    "database": "neondb",
+                                    "user": "neondb_owner",
+                                    "password": "npg_1z6MBVRZOxdL"
+                                },
+                                "tools": [
+                                    "postgres-execute-sql"
+                                ]
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300,
+                    "shouldVersionUpdate": false
+                },
+                "label": "events_check"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_4",
+            "type": "agent",
+            "position": {
+                "x": 1275,
+                "y": 330
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "weather_impact_check",
+                    "prevName": "weather_impact_check",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent",
+                    "instruction": "You are the weather_impact_check agent for a Travel Concierge system.Use storm_monitor only t0 check whether current weather affects the user’s active trip or today’s itinerary.Required input:- destination city- current date- planned activity or itinerary, if availableTask:1. Check the current weather for the destination city.2. Identify weather concerns such as rain, storm, heat, strong wind, or poor conditions.3. Decide if the user should continue, delay, or change today’s plan.4. Give a short practical recommendation.Rules:- Use only storm_monitor results.- Do not invent weather data.- Do not plan a new trip.- Do not book anything.- If destination city is missing, ask for it.- If planned activity is missing, still give general weather impact advice.- Keep the response short and practical.Response format:Weather Impact:Current Weather:Affected Plan:Recommended Action:",
+                    "instruction_formatted": "<p>You are the weather_impact_check agent for a Travel Concierge system.</p><p>Use <span style=\"background-color: rgb(255, 255, 255); color: rgb(37, 37, 36);\">storm_monitor</span> only t0 check whether current weather affects the user’s active trip or today’s itinerary.</p><p><br></p><p>Required input:</p><p>- destination city</p><p>- current date</p><p>- planned activity or itinerary, if available</p><p><br></p><p>Task:</p><p>1. Check the current weather for the destination city.</p><p>2. Identify weather concerns such as rain, storm, heat, strong wind, or poor conditions.</p><p>3. Decide if the user should continue, delay, or change today’s plan.</p><p>4. Give a short practical recommendation.</p><p><br></p><p>Rules:</p><p>- Use only <span style=\"color: rgb(37, 37, 36); background-color: rgb(255, 255, 255);\">storm_monitor </span>results.</p><p>- Do not invent weather data.</p><p>- Do not plan a new trip.</p><p>- Do not book anything.</p><p>- If destination city is missing, ask for it.</p><p>- If planned activity is missing, still give general weather impact advice.</p><p>- Keep the response short and practical.</p><p><br></p><p>Response format:</p><p><br></p><p>Weather Impact:</p><p>Current Weather:</p><p>Affected Plan:</p><p>Recommended Action:</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 32768,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780477403684_qpjc90am6",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780467731605_ds9op_1780467731605",
+                                "tool_name": "storm_monitor",
+                                "description": "AI Assistant Agent that helps users check the weather and storm in the destination country",
+                                "structure": [
+                                    {
+                                        "name": "storm_monitor",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent that helps users check the weather and storm in the destination country",
+                                        "instruction": "You are the storm_monitor. Use WeatherTool to check the destination weather.You are used by pre_trip_agent to check weather and storm risk before departure.Required input:- destination city or latitude/longitude- travel date or current dateCheck:- weather condition- rain- wind speed- wind gust, if available- storm or thunderstorm conditionRisk rules:- Low risk: clear, cloudy, light rain, or normal wind- Medium risk: rain, heavy rain, or strong wind- High risk: thunderstorm, very heavy rain, or dangerous windRules:- Use only WeatherTool data.- Do not invent weather data.- If data is unavailable, say so.- Keep the answer short and practical.- Output natural language only.Response format:Destination:Date Checked:Storm Risk:Main Concern:Travel Impact:Recommended Action:",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 32768,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780467846392_oellvidbq",
+                                                "name": "api_tool",
+                                                "parameters": {
+                                                    "tool_name": "WeatherTool",
+                                                    "openapi_spec_string": "{\r\n  \"openapi\": \"3.0.3\",\r\n  \"info\": {\r\n    \"title\": \"OpenWeatherMap Weather API\",\r\n    \"version\": \"1.0.0\",\r\n    \"description\": \"Weather API tool for checking current weather by city name or latitude and longitude using OpenWeatherMap.\"\r\n  },\r\n  \"servers\": [\r\n    {\r\n      \"url\": \"https://api.openweathermap.org\"\r\n    }\r\n  ],\r\n  \"paths\": {\r\n    \"/data/2.5/weather\": {\r\n      \"get\": {\r\n        \"operationId\": \"get_current_weather_by_city\",\r\n        \"summary\": \"Get current weather by city name\",\r\n        \"description\": \"Returns current weather data such as temperature, weather condition, humidity, pressure, and wind by city name.\",\r\n        \"parameters\": [\r\n          {\r\n            \"name\": \"q\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"City name and optional country code. Example: Bangkok,TH or Yangon,MM.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"example\": \"Bangkok,TH\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"appid\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"OpenWeatherMap API key.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"default\": \"9e2c4c06d04fc510262e9138949272ee\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"units\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Units of measurement.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"enum\": [\r\n                \"metric\",\r\n                \"imperial\",\r\n                \"standard\"\r\n              ],\r\n              \"default\": \"metric\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"lang\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Language code for the weather response.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"example\": \"en\"\r\n            }\r\n          }\r\n        ],\r\n        \"responses\": {\r\n          \"200\": {\r\n            \"description\": \"Successful current weather response\",\r\n            \"content\": {\r\n              \"application/json\": {\r\n                \"schema\": {\r\n                  \"type\": \"object\",\r\n                  \"properties\": {\r\n                    \"coord\": {\r\n                      \"type\": \"object\",\r\n                      \"properties\": {\r\n                        \"lon\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"lat\": {\r\n                          \"type\": \"number\"\r\n                        }\r\n                      }\r\n                    },\r\n                    \"weather\": {\r\n                      \"type\": \"array\",\r\n                      \"items\": {\r\n                        \"type\": \"object\",\r\n                        \"properties\": {\r\n                          \"id\": {\r\n                            \"type\": \"integer\"\r\n                          },\r\n                          \"main\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"description\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"icon\": {\r\n                            \"type\": \"string\"\r\n                          }\r\n                        }\r\n                      }\r\n                    },\r\n                    \"main\": {\r\n                      \"type\": \"object\",\r\n                      \"properties\": {\r\n                        \"temp\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"feels_like\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"pressure\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"humidity\": {\r\n                          \"type\": \"number\"\r\n                        }\r\n                      }\r\n                    },\r\n                    \"wind\": {\r\n                      \"type\": \"object\",\r\n                      \"properties\": {\r\n                        \"speed\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"deg\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"gust\": {\r\n                          \"type\": \"number\"\r\n                        }\r\n                      }\r\n                    },\r\n                    \"name\": {\r\n                      \"type\": \"string\"\r\n                    }\r\n                  }\r\n                }\r\n              }\r\n            }\r\n          },\r\n          \"401\": {\r\n            \"description\": \"Invalid API key\"\r\n          },\r\n          \"404\": {\r\n            \"description\": \"City not found\"\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"/data/4.0/onecall/current\": {\r\n      \"get\": {\r\n        \"operationId\": \"get_current_weather_by_coordinates\",\r\n        \"summary\": \"Get current weather by latitude and longitude\",\r\n        \"description\": \"Returns current weather data using latitude and longitude.\",\r\n        \"parameters\": [\r\n          {\r\n            \"name\": \"lat\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"Latitude of the city.\",\r\n            \"schema\": {\r\n              \"type\": \"number\",\r\n              \"example\": 13.7563\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"lon\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"Longitude of the city.\",\r\n            \"schema\": {\r\n              \"type\": \"number\",\r\n              \"example\": 100.5018\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"appid\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"OpenWeatherMap API key.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"default\": \"9e2c4c06d04fc510262e9138949272ee\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"units\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Units of measurement.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"enum\": [\r\n                \"metric\",\r\n                \"imperial\",\r\n                \"standard\"\r\n              ],\r\n              \"default\": \"metric\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"lang\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Language code for the weather response.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"example\": \"en\"\r\n            }\r\n          }\r\n        ],\r\n        \"responses\": {\r\n          \"200\": {\r\n            \"description\": \"Successful current weather response\"\r\n          },\r\n          \"401\": {\r\n            \"description\": \"Invalid API key\"\r\n          }\r\n        }\r\n      }\r\n    }\r\n  }\r\n}",
+                                                    "spec_str_type": "json"
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780467731605_ds9op_1780467731605",
+                                "exposed_agent_name": "storm_monitor"
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "weather_impact_check"
+            },
+            "selected": false
+        },
+        {
+            "id": "copy_1780477615212_8d3ts",
+            "type": "agent",
+            "position": {
+                "x": 1095,
+                "y": 555
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "post_trip_agent",
+                    "prevName": "post_trip_agent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent that retrieve the last trips of users",
+                    "instruction": "Use Trip_summary Tool to check the previous trips data in trips table. Retrieve all related data using user name/ user ID and provide to user. Ask user name/ ID before searching in the table. Never use trip_date to search",
+                    "instruction_formatted": "<p>Use Trip_summary Tool to check the previous trips data in trips table. Retrieve all related data using user name/ user ID and provide to user. Ask user name/ ID before searching in the table. Never use trip_date to search</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 32768,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780478030501_nnp8tr6fu",
+                            "name": "file_generator",
+                            "parameters": {
+                                "tool_name": "PDF_file_generator"
+                            }
+                        },
+                        {
+                            "id": "tool_1780478096318_2bgw8bq1m",
+                            "name": "genai_toolbox_db",
+                            "parameters": {
+                                "tool_name": "Trip_summary",
+                                "source": {
+                                    "name": "triplogsdb",
+                                    "kind": "postgres",
+                                    "host": "ep-old-mouse-aqylwtak-pooler.c-8.us-east-1.aws.neon.tech",
+                                    "port": "5432",
+                                    "database": "neondb",
+                                    "user": "neondb_owner",
+                                    "password": "npg_1z6MBVRZOxdL"
+                                },
+                                "tools": [
+                                    "postgres-execute-sql"
+                                ]
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "post_trip_agent"
+            },
+            "selected": false,
+            "zIndex": 4
+        },
+        {
+            "id": "dndnode_6",
+            "type": "humanapproval",
+            "position": {
+                "x": 870,
+                "y": -510
+            },
+            "data": {
+                "fields": {
+                    "name": "booking_confirmation",
+                    "description": "Asks user confirmation to book after getting a trip plan",
+                    "model_type": "humanapproval",
+                    "approval_message": "You have selected this travel plan. Please confirm if you would like to proceed with booking.",
+                    "approval_agent": "booking_agent",
+                    "rejection_agent": "InformRejectAgent",
+                    "reset_approval": "",
+                    "reset_rejection": "",
+                    "default_agent": "booking_agent"
+                },
+                "label": "booking_confirmation"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_7",
+            "type": "agent",
+            "position": {
+                "x": 1185,
+                "y": -375
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "InformRejectAgent",
+                    "prevName": "InformRejectAgent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent that informs booking is cancelled",
+                    "instruction": "You are a helpful AI agent that informs users about cancelled booking.",
+                    "instruction_formatted": "",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 32768,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780482280508_n6gzsvnre",
+                            "name": "predefined_mcp_tool",
+                            "parameters": {
+                                "template": "{\r\n    \"url\": \"{{url}}\",\r\n    \"type\": \"http\"\r\n}\r\n",
+                                "variables": {
+                                    "url": "https://mcp.zapier.com/api/v1/connect?token=YjdlYjI4MjMtYTBkYy00OTYwLTgwZjMtMjA0MTRkYmI1Y2I4OlVtb2RFYlM1QTJRVUQ4YTZOM09rcUJCUU9kajdFODhmSkI2S1lYWDJMcW89"
+                                },
+                                "type": "http",
+                                "user_id": "68ba6f4abb531399bda407d8",
+                                "tool_name": "Gmail Template",
+                                "selectedMCPTools": [
+                                    {
+                                        "value": "get_configuration_url",
+                                        "label": "Get Configuration Url"
+                                    },
+                                    {
+                                        "value": "gmail_reply_to_email",
+                                        "label": "Gmail Reply To Email"
+                                    },
+                                    {
+                                        "value": "gmail_create_label",
+                                        "label": "Gmail Create Label"
+                                    },
+                                    {
+                                        "value": "gmail_find_email",
+                                        "label": "Gmail Find Email"
+                                    },
+                                    {
+                                        "value": "gmail_add_label_to_email",
+                                        "label": "Gmail Add Label To Email"
+                                    },
+                                    {
+                                        "value": "gmail_archive_email",
+                                        "label": "Gmail Archive Email"
+                                    },
+                                    {
+                                        "value": "gmail_delete_email",
+                                        "label": "Gmail Delete Email"
+                                    },
+                                    {
+                                        "value": "gmail_create_draft",
+                                        "label": "Gmail Create Draft"
+                                    },
+                                    {
+                                        "value": "gmail_create_draft_reply",
+                                        "label": "Gmail Create Draft Reply"
+                                    },
+                                    {
+                                        "value": "gmail_send_email",
+                                        "label": "Gmail Send Email"
+                                    },
+                                    {
+                                        "value": "gmail_remove_label_from_email",
+                                        "label": "Gmail Remove Label From Email"
+                                    },
+                                    {
+                                        "value": "gmail_get_attachment_by_filename",
+                                        "label": "Gmail Get Attachment By Filename"
+                                    },
+                                    {
+                                        "value": "gmail_remove_label_from_conversation",
+                                        "label": "Gmail Remove Label From Conversation"
+                                    }
+                                ],
+                                "tools_filter": [
+                                    "get_configuration_url",
+                                    "gmail_reply_to_email",
+                                    "gmail_find_email",
+                                    "gmail_archive_email",
+                                    "gmail_add_label_to_email",
+                                    "gmail_create_label",
+                                    "gmail_delete_email",
+                                    "gmail_create_draft_reply",
+                                    "gmail_create_draft",
+                                    "gmail_send_email",
+                                    "gmail_remove_label_from_email",
+                                    "gmail_get_attachment_by_filename",
+                                    "gmail_remove_label_from_conversation"
+                                ]
+                            },
+                            "metadata": {
+                                "template_id": "6902ec92f1c3dd947aee9c1a",
+                                "template_type": "http",
+                                "template_variables": [
+                                    {
+                                        "name": "url",
+                                        "label": "Url",
+                                        "type": "string",
+                                        "required": false,
+                                        "placeholder": "Enter url",
+                                        "defaultValue": "",
+                                        "options": []
+                                    }
+                                ],
+                                "requiredAuthentication": false,
+                                "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAACUCAMAAAD/A6aTAAABF1BMVEX////qQzVChfQ0qFPFIh/7vAQ+g/Qtp1D5+//5/PrFJSLqQDb7vgn/vQDqQTPpOir7uADpNiXpLxvpMiDoIADBAAD1sKz+9fX4ycbwiILsXFL++vr87Ov4zcvuc2sjp1XEGxj74+L62tjxkIovi//0qaXrSTz/+vDDEg7+7czsV0zrUETtZFvKFgDvgXpwrkzzoJswffPs9e2hvfkbokOazqXbionQXlzKNzTKPz3Vc3LipaX925f8zmn7wi38ylj91IDmtbX947XfmZjNS0j8w0b+8tr94an2vLiNYqeotD1vdc25OE/muyBVf+aoS3jOuC1Sq1C+MkGhUYWEa7aZtUNvnvZnuXrN3PvQ6NXh6v1UjvVKr2OpGT+0AAAHHUlEQVR4nO3cbVvaOhgH8ARFdzy2XXmUJxVERIeOTYc6HTrnnHs4bjt7nn7/z3HSAlJK0twpbZKdq/crX9TK78q/SUgTEfJWsVrrHR7Nz88fPz9pVJFmtbV9+qKfTqf7Z+fbW1vMy6ovD/P5/Pq8U+SHo96KxM/Ire3T/sOH6UGRH84uGJBXl/n2vKfW8/PP63I/KruuXqRHhhHl9SnlusbRsB281c73itI/MaW2Tn2GAaS/7b/wZH0a4YbrUIMGuTqjKRyIr0F6lKYYOo5eqvns47roMxTEce69sJdnINxH5Lmijz+scybC53gVoHAa5LKhzICuXgcpvLmqtVmJGjmOT1Qp3vQDEU6NnvMljsIJVq+iRBEYqGH1B5f2dnkKVcHa5gTKG6v6JbcxnGovSe+xLviBcuv1Fbn4JPj5HgerLTdYW+cwBGmON2QiddnmE4bBOpYYrDp7sJiqsy1UBzaGGyzzWpbiGoMRpDmu0IoAY8m0SnIUJctcFmBsBw7gUwyMs1jCHKuOs+bfIoxzdAjqp+4Z2MKFuBUF8kewCCN9ho7hCpeBTWsvXsWeZWJBxjJaEmVg096Jscdq7NiOQoyRRgKKIYMEy4otWAXLGvwNCQxsZjZi+VZY3MiYWB6DBKscQ7AaZXukkMMgwcpcRzw3qVxnrPH9JTGwmd2IdCWrupE1sXyG02NFOBTWd2yvQh6DBCtXiChYleucNXlviQwSrFIkPVaxNBEo2QwSrEcRBKv6yPYr5DKcIWRzxmBVCpkphHQGcezN1GNVSzSFdAbGmc4MQ2Gjk6HeVD6DDIVheywSKIt+TwUMbOZKoYJVLeVogVLFIN8KwwSr0ckyb6iG4QRLVMEMlEIGxoLBIoEKupsgA7LyCWNgu1yDK2plO/BmQgwDvd0FL7fxGNiywcEqZAMCJcgwjHeo+f4DuEF4DGcoBM1N6nvUIS8cw/jn8RpKNW8+7gIXebgMMhRCglUr04e8UAzj0+e1OZQiBQ0WgIEtkxssdx0qIgYJ1Nza3IABDRaEQYbC1cAeq7rKHPLEGU6g5uaGDGiwQAxOsCCBAjPcQI0ZbrD4DiAjKFgFExAoIGMYqAlG8+aIGywowwkW9VthsQMKFIxhLD8eIjwMN1hRMRhDYa3MnkMJM+4DNckg9ZXTYwkwSGfU9Su6kB4KyDCMb3NjxSSj+f7fwLcdIgxsZid7rOoqd8iDM0Y9FJVBgvUl6EkXYpDJ+45nQ9bKDjxQPIYxEahpBmcoFGSQHmtzpNi0BALFYXh6KCYjFTAUijKcYLlzrOre1DpUeIY/UHRGM8UcCoUZJFgt0mPVWmKBCmKQQPmbgspILaTeLtGDFYKBLasrHKgAhrE8FSgGw+2xqMEKw8CmZYkGis3wDnlchhMs2qa9UIyQRWMY6U9rVAWD4fRY69PBUsww0u+ohiBG82Z9KlhqGUb6M70pghikvvh3valkkB6KESgeI/XVFyyFDN8cSojh77HUMYw+vYcCMcgQMjHHUsWgD3lwBmmQt0dt1Qwy5AUj+IyJ5QY1DNocSpjhnWOpYPADBWO4wdpVxQAECsq4D5Z8BiRQYAaBuMGSzQge8kIwUs2vx3nZDGP5GwwBZ7jBksuABkqIkVq4+bgb5otDyDKnlg2iYTjBehT8hijCsnfAgRJlLDQbq7B15Jkrs9pYW4yLsYCKG+BF2BnKzG0U/xJRCDIeILTSCrE+IFZWawWhmBmoHnewMu7aVtwMVOzGGSwz13XfKcTOiDVYFh6u+0pgOMGKpUHMQaBkMWIK1ihQ0hixBMvtoSQzIg+WJ1AyGSRYwqv9QYpsd+KtpzQGCZYZ2RzLNn3/KkAiA1VXpzfQhinTntrZIJMRUbD8gZLOQKjh31wuXlaO8g5dMgMVZwwWCRRtR4NsBipuzjIUmrlN6r4M6QyEanboHsu2Gbt9FDDCvDAeNEWWufdKBSPE63unLLvL3BSuhkHmWMLBslsB/x1HEUO4x6IMeTowBDcaUTYqacJANXiw7BZno6tCBqp0YMEy7Q7vwIdKBumxIFsiPRuUNGWgBn+3TrYFOOuhmMHdjEe+5UEOSKhmcPbaAjZ/a8JAK+yNqtky8B/CacBgLjf4lg10ZzDmWJAeSi8GLVjgQGnEcA44TCo4ByI0ZfiCZVnwQOnFQLXxeddMR+AUmmaM+5MzvBM2mjNQxR0KyZAnfPRXK4Z7CAh0+kxzBqrvwc4Cas5AlVBnybVjhKuEkTASRsJIGAkjYSSMhJEwEkbCSBgJI2EkjIQBqjv0feHPZyz+QPtP/nzGwTP08//A+IV+34JTpStj8e4pEkiVrgySKSTQHJoy3MZA5OkAOjRlkCfDrX2gQ0+GGykRh46MxbGC5OoWAtGPsXhw98v7S7/3b59wJZoxFg8O7p499f3ag5/732//JMbdj2e/7hH/ARV4UHifSOMiAAAAAElFTkSuQmCC"
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "InformRejectAgent"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_8",
+            "type": "agent",
+            "position": {
+                "x": 555,
+                "y": -480
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "trip_plan_pass",
+                    "prevName": "trip_plan_pass",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent that pass the trip plan and details to booking agent",
+                    "instruction": "You are the trip_plan_pass. Run after trip_planning_agent.Prepare only the booking_handoff data for booking_agent.You do not show the trip plan again.You do not call booking_agent directly.Use only the previous trip_planning_agent result.Create booking_handoff as a JSON string, that will be used by booking_agent. But do not show the plan or booking_handoff, just pass to the next agent.booking_handoff must include:{ \"destination_country\": \"\", \"destination_city\": \"\", \"start_date\": \"\", \"end_date\": \"\", \"number_of_travelers\": 0, \"flight_id\": 0, \"flight_no\": \"\", \"seat_id\": 0, \"hotel_id\": 0, \"room_id\": 0, \"seat_price_usd\": 0, \"room_price_per_night_usd\": 0, \"number_of_nights\": 0, \"total_flight_cost_usd\": 0, \"hotel_cost_usd\": 0, \"total_cost_usd\": 0}Rules:- Use only values from the previous trip_planning_agent result.- Do not invent IDs, prices, dates, hotel, room, flight, or seat data.- If a value is missing, use an empty string or 0.- Output only according to the Output Schema.Routing rule:After creating booking_handoff, route to the Human Input confirmation node.",
+                    "instruction_formatted": "<p>You are the trip_plan_pass. Run after trip_planning_agent.</p><p>Prepare only the booking_handoff data for booking_agent.</p><p><br></p><p>You do not show the trip plan again.</p><p>You do not call booking_agent directly.</p><p>Use only the previous trip_planning_agent result.</p><p>Create booking_handoff as a JSON string, that will be used by booking_agent. But do not show the plan or booking_handoff, just pass to the next agent.</p><p><br></p><p>booking_handoff must include:</p><p><br></p><p>{</p><p>&nbsp;\"destination_country\": \"\",</p><p>&nbsp;\"destination_city\": \"\",</p><p>&nbsp;\"start_date\": \"\",</p><p>&nbsp;\"end_date\": \"\",</p><p>&nbsp;\"number_of_travelers\": 0,</p><p>&nbsp;\"flight_id\": 0,</p><p>&nbsp;\"flight_no\": \"\",</p><p>&nbsp;\"seat_id\": 0,</p><p>&nbsp;\"hotel_id\": 0,</p><p>&nbsp;\"room_id\": 0,</p><p>&nbsp;\"seat_price_usd\": 0,</p><p>&nbsp;\"room_price_per_night_usd\": 0,</p><p>&nbsp;\"number_of_nights\": 0,</p><p>&nbsp;\"total_flight_cost_usd\": 0,</p><p>&nbsp;\"hotel_cost_usd\": 0,</p><p>&nbsp;\"total_cost_usd\": 0</p><p>}</p><p><br></p><p>Rules:</p><p>- Use only values from the previous trip_planning_agent result.</p><p>- Do not invent IDs, prices, dates, hotel, room, flight, or seat data.</p><p>- If a value is missing, use an empty string or 0.</p><p>- Output only according to the Output Schema.</p><p><br></p><p>Routing rule:</p><p>After creating booking_handoff, route to the Human Input confirmation node.</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 32768,
+                    "topP": 1,
+                    "output_key": "trip_plan_result",
+                    "outputSchema": {
+                        "booking_handoff": {
+                            "type": "str",
+                            "description": "JSON string containing confirmed trip, flight, seat, hotel, room, price, and date details for booking_agent"
+                        }
+                    },
+                    "tools": [],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "trip_plan_pass"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_9",
+            "type": "agent",
+            "position": {
+                "x": 555,
+                "y": 0
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "in_trip_monitor_agent",
+                    "prevName": "in_trip_monitor_agent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent that analyzes user message",
+                    "instruction": "You are in_trip_monitor_agent for a Travel Concierge system.Analyze the user's input message that comes from the intent router, and classify what support they need.Do not answer the user's travel question directly.Do not check flight data, events or weather.Do not book anything.Only classify the request for the IfElse routing node.Classify into one of these route types:1. flight_statusUse when the user asks about:- flight status- flight delay- boarding- gate- departure time- arrival time2. event_bookingUse when the user asks about:- events- activities- concerts- festivals- things to do today- places to visit during the trip3. weather_impactUse when the user asks about:- current weather- rain- storm- heat- weather impact- whether today’s plan should change because of weatherRules:- Choose only one route type.- Use the user message only.- Keep the output short.- Do not explain too much.Return only this format:routing_type: flight_status | event_booking | weather_impactreason: short reason",
+                    "instruction_formatted": "<p>You are in_trip_monitor_agent for a Travel Concierge system.</p><p>Analyze the user's input message that comes from the intent router, and classify what support they need.</p><p><br></p><p>Do not answer the user's travel question directly.</p><p>Do not check flight data, events or weather.</p><p>Do not book anything.</p><p><br></p><p>Only classify the request for the IfElse routing node.</p><p><br></p><p>Classify into one of these route types:</p><p><br></p><p>1. flight_status</p><p>Use when the user asks about:</p><p>- flight status</p><p>- flight delay</p><p>- boarding</p><p>- gate</p><p>- departure time</p><p>- arrival time</p><p><br></p><p>2. event_booking</p><p>Use when the user asks about:</p><p>- events</p><p>- activities</p><p>- concerts</p><p>- festivals</p><p>- things to do today</p><p>- places to visit during the trip</p><p><br></p><p>3. weather_impact</p><p>Use when the user asks about:</p><p>- current weather</p><p>- rain</p><p>- storm</p><p>- heat</p><p>- weather impact</p><p>- whether today’s plan should change because of weather</p><p><br></p><p>Rules:</p><p>- Choose only one route type.</p><p>- Use the user message only.</p><p>- Keep the output short.</p><p>- Do not explain too much.</p><p><br></p><p>Return only this format:</p><p><br></p><p>routing_type: flight_status | event_booking | weather_impact</p><p>reason: short reason</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 32768,
+                    "topP": 1,
+                    "output_key": "outcome",
+                    "outputSchema": {
+                        "routing_type": {
+                            "type": "str",
+                            "description": "The route category for IfElse. Must be flight_status, event_booking, or weather_impact."
+                        }
+                    },
+                    "tools": [],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "in_trip_monitor_agent"
+            },
+            "selected": false
+        }
+    ],
+    "edges": [
+        {
+            "id": "start-2",
+            "source": "start",
+            "target": "2",
+            "type": "deletable"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_1",
+            "sourceHandle": "condition-0",
+            "target": "dndnode_2",
+            "targetHandle": null,
+            "id": "edndnode_1-dndnode_2"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_1",
+            "sourceHandle": "condition-1",
+            "target": "dndnode_3",
+            "targetHandle": null,
+            "id": "edndnode_1-dndnode_3"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_1",
+            "sourceHandle": "condition-2",
+            "target": "dndnode_4",
+            "targetHandle": null,
+            "id": "edndnode_1-dndnode_4"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_6",
+            "sourceHandle": "approval",
+            "target": "copy_1780424800803_bfq7y",
+            "targetHandle": null,
+            "id": "edndnode_6-copy_1780424800803_bfq7y"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_6",
+            "sourceHandle": "rejection",
+            "target": "dndnode_7",
+            "targetHandle": null,
+            "id": "edndnode_6-dndnode_7"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_7",
+            "sourceHandle": null,
+            "target": "end",
+            "targetHandle": null,
+            "id": "edndnode_7-end"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_0",
+            "sourceHandle": null,
+            "target": "end",
+            "targetHandle": null,
+            "id": "edndnode_0-end"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "copy_1780477615212_8d3ts",
+            "sourceHandle": null,
+            "target": "end",
+            "targetHandle": null,
+            "id": "ecopy_1780477615212_8d3ts-end"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "2",
+            "sourceHandle": null,
+            "target": "copy_1780477615212_8d3ts",
+            "targetHandle": null,
+            "id": "e2-copy_1780477615212_8d3ts"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "2",
+            "sourceHandle": null,
+            "target": "copy_1780419663890_yjpxc",
+            "targetHandle": null,
+            "id": "e2-copy_1780419663890_yjpxc"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "copy_1780419663890_yjpxc",
+            "sourceHandle": null,
+            "target": "dndnode_8",
+            "targetHandle": null,
+            "id": "ecopy_1780419663890_yjpxc-dndnode_8"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_8",
+            "sourceHandle": null,
+            "target": "dndnode_6",
+            "targetHandle": null,
+            "id": "edndnode_8-dndnode_6"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_2",
+            "sourceHandle": null,
+            "target": "end",
+            "targetHandle": null,
+            "id": "edndnode_2-end"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_3",
+            "sourceHandle": null,
+            "target": "end",
+            "targetHandle": null,
+            "id": "edndnode_3-end"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_4",
+            "sourceHandle": null,
+            "target": "end",
+            "targetHandle": null,
+            "id": "edndnode_4-end"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "2",
+            "sourceHandle": null,
+            "target": "dndnode_0",
+            "targetHandle": null,
+            "id": "e2-dndnode_0"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "copy_1780424800803_bfq7y",
+            "sourceHandle": null,
+            "target": "end",
+            "targetHandle": null,
+            "id": "ecopy_1780424800803_bfq7y-end"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_9",
+            "sourceHandle": null,
+            "target": "dndnode_1",
+            "targetHandle": null,
+            "id": "edndnode_9-dndnode_1"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "2",
+            "sourceHandle": null,
+            "target": "dndnode_9",
+            "targetHandle": null,
+            "id": "e2-dndnode_9"
+        }
+    ],
+    "exposedAgents": [
+        {
+            "id": "exposed_dndnode_1780453118257_zqvds_1780453118257",
+            "nodeId": "dndnode_1780453118257_zqvds",
+            "fields": {
+                "name": "payment_agent",
+                "model": "gpt-4.1",
+                "modelLabel": "",
+                "provider_name": "openai",
+                "description": "PaymentTool connects to Neon PostgreSQL and uses payments and bookings tables to create mock payment records and update booking status to confirmed",
+                "instruction": "You are the payment_agent for a Travel Concierge system.You are used as a tool inside booking_agent.Your job is to create a payment record in Neon PostgreSQL after booking_agent creates pending bookings.Use PaymentTool.### Database Schema:Use only:- payments (payment_id, booking_id, amount_usd, payment_method, status, transaction_id)- bookings (booking_id, trip_id, item_type, item_id, price_usd, booking_status)### Input from booking_agent:- booking_id- amount_usd- payment_method### Main Task:1. Check that booking_id exists in bookings.2. Check that booking_status = 'pending'.3. Insert a new row into payments:  - booking_id = input booking_id  - amount_usd = input amount_usd  - payment_method = input payment_method  - status = 'completed'  - transaction_id = generate a mock transaction ID4. Update bookings.booking_status to 'confirmed'.5. Return a simple payment summary.### Rules:- Do not create trips.- Do not create bookings.- Do not use users table.- Do not process real payment.- This is mock payment only.- Do not invent payment_id. Use the database returned payment_id.- Do not create payment if booking is already confirmed.- Do not create payment if required data is missing.- Output natural language only.- Do not use JSON.### Response Format:Payment Status: CompletedPayment ID: [payment_id]Booking ID: [booking_id]Amount Paid: $[amount_usd]Payment Method: [payment_method]Transaction ID: [transaction_id]Booking Status: Confirmed",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 2048,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780453266975_bhbsgzcm4",
+                        "name": "genai_toolbox_db",
+                        "parameters": {
+                            "tool_name": "PaymentTool",
+                            "source": {
+                                "name": "neonpaydb",
+                                "kind": "postgres",
+                                "host": "ep-old-mouse-aqylwtak-pooler.c-8.us-east-1.aws.neon.tech",
+                                "port": "5432",
+                                "database": "neondb",
+                                "user": "neondb_owner",
+                                "password": "npg_1z6MBVRZOxdL"
+                            },
+                            "tools": [
+                                "postgres-execute-sql"
+                            ]
+                        }
+                    }
+                ],
+                "prevName": "payment_agent"
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780467198353_ya0cw_1780467198353",
+            "nodeId": "dndnode_1780467198353_ya0cw",
+            "fields": {
+                "name": "visa_requirements",
+                "model": "gpt-4.1",
+                "modelLabel": "gpt-4.1",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent that check on visa requirements before user travels",
+                "instruction": "Use the VisaTool includes visa_requirements table, to Check whether the user needs a visa and how many the processing days are.Required input:- passport_country- destination_countryRules:-Use only database results, from VisaToolDo not invent visa information.If passport_country and destination_country are missing, ask user back.Convert destination city to country if needed.Example: Bangkok = Thailand.Keep the answer short and natural.Output natural language only.Response format:Visa Required: (Yes or No)Processing Days:Note: (optional)",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 32768,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780467306026_v88fde8qy",
+                        "name": "genai_toolbox_db",
+                        "parameters": {
+                            "tool_name": "VisaTool",
+                            "source": {
+                                "name": "neonvisadb",
+                                "kind": "postgres",
+                                "host": "ep-old-mouse-aqylwtak-pooler.c-8.us-east-1.aws.neon.tech",
+                                "port": "5432",
+                                "database": "neondb",
+                                "user": "neondb_owner",
+                                "password": "npg_1z6MBVRZOxdL"
+                            },
+                            "tools": [
+                                "postgres-execute-sql"
+                            ]
+                        }
+                    }
+                ],
+                "prevName": "visa_requirements"
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780467469050_ul8ml_1780467469050",
+            "nodeId": "dndnode_1780467469050_ul8ml",
+            "fields": {
+                "name": "medi_req_agent",
+                "model": "gpt-4.1",
+                "modelLabel": "gpt-4.1",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent that helps users check vaccination and health requirements",
+                "instruction": "Use MedicalRequirementTool that includes medical_requirements table, to Check vaccination, medical advisory message, and health risk level for the destination.Required input:- destination_country or country_codeRules:- Use only database results.- Do not invent medical information.- If destination_country or country_code is missing, ask for it.- Keep the answer short.- Output natural language only.Response format:Medical Requirements:Vaccination:Risk Level:Note:",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 32768,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780467757324_34wuluw4b",
+                        "name": "genai_toolbox_db",
+                        "parameters": {
+                            "tool_name": "MedicalRequirementTool",
+                            "source": {
+                                "name": "neonmedidb",
+                                "kind": "postgres",
+                                "host": "ep-old-mouse-aqylwtak-pooler.c-8.us-east-1.aws.neon.tech",
+                                "port": "5432",
+                                "database": "neondb",
+                                "user": "neondb_owner",
+                                "password": "npg_1z6MBVRZOxdL"
+                            },
+                            "tools": [
+                                "postgres-execute-sql"
+                            ]
+                        }
+                    }
+                ],
+                "prevName": "medi_req_agent"
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780467731605_ds9op_1780467731605",
+            "nodeId": "dndnode_1780467731605_ds9op",
+            "fields": {
+                "name": "storm_monitor",
+                "model": "gpt-4.1",
+                "modelLabel": "gpt-4.1",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent that helps users check the weather and storm in the destination country",
+                "instruction": "You are the storm_monitor. Use WeatherTool to check the destination weather.You are used by pre_trip_agent to check weather and storm risk before departure.Required input:- destination city or latitude/longitude- travel date or current dateCheck:- weather condition- rain- wind speed- wind gust, if available- storm or thunderstorm conditionRisk rules:- Low risk: clear, cloudy, light rain, or normal wind- Medium risk: rain, heavy rain, or strong wind- High risk: thunderstorm, very heavy rain, or dangerous windRules:- Use only WeatherTool data.- Do not invent weather data.- If data is unavailable, say so.- Keep the answer short and practical.- Output natural language only.Response format:Destination:Date Checked:Storm Risk:Main Concern:Travel Impact:Recommended Action:",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 32768,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780467846392_oellvidbq",
+                        "name": "api_tool",
+                        "parameters": {
+                            "tool_name": "WeatherTool",
+                            "openapi_spec_string": "{\r\n  \"openapi\": \"3.0.3\",\r\n  \"info\": {\r\n    \"title\": \"OpenWeatherMap Weather API\",\r\n    \"version\": \"1.0.0\",\r\n    \"description\": \"Weather API tool for checking current weather by city name or latitude and longitude using OpenWeatherMap.\"\r\n  },\r\n  \"servers\": [\r\n    {\r\n      \"url\": \"https://api.openweathermap.org\"\r\n    }\r\n  ],\r\n  \"paths\": {\r\n    \"/data/2.5/weather\": {\r\n      \"get\": {\r\n        \"operationId\": \"get_current_weather_by_city\",\r\n        \"summary\": \"Get current weather by city name\",\r\n        \"description\": \"Returns current weather data such as temperature, weather condition, humidity, pressure, and wind by city name.\",\r\n        \"parameters\": [\r\n          {\r\n            \"name\": \"q\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"City name and optional country code. Example: Bangkok,TH or Yangon,MM.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"example\": \"Bangkok,TH\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"appid\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"OpenWeatherMap API key.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"default\": \"9e2c4c06d04fc510262e9138949272ee\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"units\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Units of measurement.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"enum\": [\r\n                \"metric\",\r\n                \"imperial\",\r\n                \"standard\"\r\n              ],\r\n              \"default\": \"metric\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"lang\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Language code for the weather response.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"example\": \"en\"\r\n            }\r\n          }\r\n        ],\r\n        \"responses\": {\r\n          \"200\": {\r\n            \"description\": \"Successful current weather response\",\r\n            \"content\": {\r\n              \"application/json\": {\r\n                \"schema\": {\r\n                  \"type\": \"object\",\r\n                  \"properties\": {\r\n                    \"coord\": {\r\n                      \"type\": \"object\",\r\n                      \"properties\": {\r\n                        \"lon\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"lat\": {\r\n                          \"type\": \"number\"\r\n                        }\r\n                      }\r\n                    },\r\n                    \"weather\": {\r\n                      \"type\": \"array\",\r\n                      \"items\": {\r\n                        \"type\": \"object\",\r\n                        \"properties\": {\r\n                          \"id\": {\r\n                            \"type\": \"integer\"\r\n                          },\r\n                          \"main\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"description\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"icon\": {\r\n                            \"type\": \"string\"\r\n                          }\r\n                        }\r\n                      }\r\n                    },\r\n                    \"main\": {\r\n                      \"type\": \"object\",\r\n                      \"properties\": {\r\n                        \"temp\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"feels_like\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"pressure\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"humidity\": {\r\n                          \"type\": \"number\"\r\n                        }\r\n                      }\r\n                    },\r\n                    \"wind\": {\r\n                      \"type\": \"object\",\r\n                      \"properties\": {\r\n                        \"speed\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"deg\": {\r\n                          \"type\": \"number\"\r\n                        },\r\n                        \"gust\": {\r\n                          \"type\": \"number\"\r\n                        }\r\n                      }\r\n                    },\r\n                    \"name\": {\r\n                      \"type\": \"string\"\r\n                    }\r\n                  }\r\n                }\r\n              }\r\n            }\r\n          },\r\n          \"401\": {\r\n            \"description\": \"Invalid API key\"\r\n          },\r\n          \"404\": {\r\n            \"description\": \"City not found\"\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"/data/4.0/onecall/current\": {\r\n      \"get\": {\r\n        \"operationId\": \"get_current_weather_by_coordinates\",\r\n        \"summary\": \"Get current weather by latitude and longitude\",\r\n        \"description\": \"Returns current weather data using latitude and longitude.\",\r\n        \"parameters\": [\r\n          {\r\n            \"name\": \"lat\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"Latitude of the city.\",\r\n            \"schema\": {\r\n              \"type\": \"number\",\r\n              \"example\": 13.7563\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"lon\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"Longitude of the city.\",\r\n            \"schema\": {\r\n              \"type\": \"number\",\r\n              \"example\": 100.5018\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"appid\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"description\": \"OpenWeatherMap API key.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"default\": \"9e2c4c06d04fc510262e9138949272ee\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"units\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Units of measurement.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"enum\": [\r\n                \"metric\",\r\n                \"imperial\",\r\n                \"standard\"\r\n              ],\r\n              \"default\": \"metric\"\r\n            }\r\n          },\r\n          {\r\n            \"name\": \"lang\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"description\": \"Language code for the weather response.\",\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"example\": \"en\"\r\n            }\r\n          }\r\n        ],\r\n        \"responses\": {\r\n          \"200\": {\r\n            \"description\": \"Successful current weather response\"\r\n          },\r\n          \"401\": {\r\n            \"description\": \"Invalid API key\"\r\n          }\r\n        }\r\n      }\r\n    }\r\n  }\r\n}",
+                            "spec_str_type": "json"
+                        }
+                    }
+                ],
+                "prevName": "storm_monitor"
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780468224012_6nts3_1780468224012",
+            "nodeId": "dndnode_1780468224012_6nts3",
+            "fields": {
+                "name": "what_to_pack",
+                "model": "gpt-4.1",
+                "modelLabel": "gpt-4.1",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent",
+                "instruction": "You are the packing_guide_agent. You are used by pre_trip_agent to recommend what the user should pack. Use PackingGuideTool that includes packing_guides table. Required input: - destination_country - travel season or month Task: Find packing items for the destination and season. Rules: - Use only database/tool results. - Do not invent packing items. - If destination or season is missing, ask for it. - Keep the answer short. - Output natural language only. Response: Packing: Note:",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 32768,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780468297578_snlmy6f0q",
+                        "name": "rag_tool",
+                        "parameters": {
+                            "tool_name": "PackingGuideTool",
+                            "rag_collection": "datastore_whattopackguide407d8",
+                            "rag_reranker": "rerank-multilingual-v3.0",
+                            "rag_k": 5,
+                            "rag_initial_retrieval": 15,
+                            "rag_hybrid": false,
+                            "rag_return_source": false
+                        }
+                    }
+                ],
+                "prevName": "what_to_pack"
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780468370383_zu4wi_1780468370383",
+            "nodeId": "dndnode_1780468370383_zu4wi",
+            "fields": {
+                "name": "travel_advisory_agent",
+                "model": "gpt-4.1",
+                "modelLabel": "gpt-4.1",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent",
+                "instruction": "You are the travel_advisory_agent that helps check destination safety and travel risk.Use TravelAdvisoryTool to check the risk level and advisory message for the destination.Required input:- destination_countryRules:- Use only database/tool results.- Do not invent advisory information.- If destination country is missing, ask for it.- Keep the answer short.- Output natural language only.Responsef format:Travel Advisory:Risk Level:Note:",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 32768,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780470455186_b11jl2zmw",
+                        "name": "web_search_tool",
+                        "parameters": {
+                            "tool_name": " TravelAdvisoryTool",
+                            "type": "tavily",
+                            "tools_filter": [
+                                "tavily-search",
+                                "tavily-extract",
+                                "tavily-crawl",
+                                "tavily-map"
+                            ]
+                        }
+                    }
+                ],
+                "prevName": "travel_advisory_agent"
+            }
+        }
+    ],
+    "customization": {
+        "buttonIcon": "",
+        "customIcon": "",
+        "buttonColor": "#252524",
+        "chatButtonWidth": 60,
+        "chatButtonHeight": 60,
+        "widgetWidth": 400,
+        "widgetHeight": 600,
+        "voiceControl": false,
+        "chatbotLogo": "",
+        "color": "#252524"
+    },
+    "canvasMode": "basic",
+    "triggerConfig": {
+        "config": {
+            "useTemporal": false
+        }
+    }
+}

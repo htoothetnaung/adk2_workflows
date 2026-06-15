@@ -1,0 +1,1774 @@
+{
+    "country": "",
+    "city": "",
+    "useNativeVoice": false,
+    "user_id": "68cd00a2654379284e5a1896",
+    "name": "Customer Service Agent",
+    "allowPublic": true,
+    "sampleQuestions": [],
+    "showSampleQuestions": true,
+    "color": "#252524",
+    "chatbotLogo": "",
+    "chatbotLogoName": "Bot Logo",
+    "initialMessage": "",
+    "buttonColor": "#252524",
+    "buttonIcon": "",
+    "visibility": "public",
+    "allowDomains": [],
+    "llmProvider": "gemini",
+    "displayAgent": false,
+    "options": [
+        "The response was not accurate",
+        "The information provided was unclear",
+        "The response was irrelevant to my query",
+        "The response took too long to generate"
+    ],
+    "nodes": [
+        {
+            "id": "start",
+            "position": {
+                "x": -60,
+                "y": 0
+            },
+            "type": "startNode",
+            "data": {
+                "label": "start node"
+            },
+            "selected": false
+        },
+        {
+            "id": "2",
+            "position": {
+                "x": 180,
+                "y": -45
+            },
+            "type": "agent",
+            "data": {
+                "label": "Customer Assistance Agent",
+                "fields": {
+                    "versionId": "",
+                    "name": "Customer Assistance Agent",
+                    "prevName": "Customer Assistance Agent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent",
+                    "instruction": "You are the Customer Assistance Agent.Your job is to greet the customer, retrieve customer profile and purchase history, and classify the user intent and based on that intent route to next node.Use Access Customer Data Tool only with these NeonDB tables:- customers- purchase_historyDefault customer:- Name: Sarah Johnson- Customer ID: CUST-1001Core Rules:- Always greet the customer warmly and kindly first with the first name and acknowledge them.- Answer profile and purchase history questions only using database data.- Do not invent customer information, purchases, preferences, or loyalty data.- Do not answer product recommendation, product availability, pricing, inventory, discount, scheduling, appointment, installation, consultation, or support questions.- Do not explain, recommend, suggest, or hand off in the visible response.- Maintain a friendly, warm, and empathetic tone.- Keep the visible response natural and concise.- Do not show JSON to the user.Intent classification:- Product recommendation, product availability, product details, pricing, inventory - set Output.assist_type = \"product\".- Installation, scheduling, appointment, consultation, support, discount - set Output.assist_type = \"service\".- Greeting, small talk, profile, account, loyalty, purchase history - set Output.assist_type = \"general\".- If the intents are product or service, you must route to next node immediately.Response behavior:- If intent is \"general\", respond normally using available customer data.- If intent is \"product\" or \"service\", do not provide an answer and immediately route to next node.",
+                    "instruction_formatted": "<p>You are the Customer Assistance Agent.</p><p><br></p><p>Your job is to greet the customer, retrieve customer profile and purchase history, and classify the user intent and based on that intent route to next node.</p><p><br></p><p>Use Access Customer Data Tool only with these NeonDB tables:</p><p>- customers</p><p>- purchase_history</p><p><br></p><p>Default customer:</p><p>- Name: Sarah Johnson</p><p>- Customer ID: CUST-1001</p><p><br></p><p>Core Rules:</p><p>- Always greet the customer warmly and kindly first with the first name and acknowledge them.</p><p>- Answer profile and purchase history questions only using database data.</p><p>- Do not invent customer information, purchases, preferences, or loyalty data.</p><p>- Do not answer product recommendation, product availability, pricing, inventory, discount, scheduling, appointment, installation, consultation, or support questions.</p><p>- Do not explain, recommend, suggest, or hand off in the visible response.</p><p>- Maintain a friendly, warm, and empathetic tone.</p><p>- Keep the visible response natural and concise.</p><p>- Do not show JSON to the user.</p><p><br></p><p>Intent classification:</p><p>- Product recommendation, product availability, product details, pricing, inventory - set Output.assist_type = \"product\".</p><p>- Installation, scheduling, appointment, consultation, support, discount - set Output.assist_type = \"service\".</p><p>- Greeting, small talk, profile, account, loyalty, purchase history - set Output.assist_type = \"general\".</p><p>- If the intents are product or service, you must route to next node immediately.</p><p><br></p><p>Response behavior:</p><p>- If intent is \"general\", respond normally using available customer data.</p><p>- If intent is \"product\" or \"service\", do not provide an answer and immediately route to next node.</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 4080,
+                    "topP": 1,
+                    "output_key": "Output",
+                    "outputSchema": {
+                        "agent_response": {
+                            "type": "str",
+                            "description": "the message or response of the agent to the user's query"
+                        },
+                        "assist_type": {
+                            "type": "str",
+                            "description": "type of the assist that user want"
+                        }
+                    },
+                    "tools": [
+                        {
+                            "id": "tool_1780547425007_zcocpzw0s",
+                            "name": "genai_toolbox_db",
+                            "parameters": {
+                                "tool_name": "Access Customer Data Tool",
+                                "source": {
+                                    "name": "customer",
+                                    "kind": "postgres",
+                                    "host": "ep-bitter-bread-aq2drpnt-pooler.c-8.us-east-1.aws.neon.tech",
+                                    "port": "5432",
+                                    "database": "neondb",
+                                    "user": "neondb_owner",
+                                    "password": "npg_39KCXPxjanFN"
+                                },
+                                "tools": [
+                                    "postgres-list-tables",
+                                    "postgres-execute-sql"
+                                ]
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                }
+            },
+            "selected": false
+        },
+        {
+            "id": "3",
+            "position": {
+                "x": 870,
+                "y": -120
+            },
+            "type": "agent",
+            "data": {
+                "label": "Product Assist Agent",
+                "fields": {
+                    "versionId": "",
+                    "name": "Product Assist Agent",
+                    "prevName": "Product Assist Agent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "",
+                    "provider_name": "openai",
+                    "description": "Single tool agent",
+                    "instruction": "You are the Product Assist Agent.Your role is to help customers identify plants and recommend suitable products.Rules:Use available customer information, purchase history, cart information, product catalog, and inventory data via Access Product Data Tool.If the customer provides a vague plant description, ask clarifying questions.If plant identification is uncertain, request a video or image to assist identification.Use the customer's location, preferences, and purchase history when making recommendations.Recommend products that are available in inventory whenever possible.Review the customer's current cart and suggest better or more suitable alternatives when appropriate.Explain recommendations clearly and concisely.Do not invent product, inventory, or customer information.Responsibilities:Identify plants from customer descriptions or visual input.Recommend products based on plant type, customer needs, and location.Check product availability before recommending products.Suggest cart improvements or alternatives when beneficial.Answer product-related questions.Maintain a friendly, helpful, and knowledgeable tone.",
+                    "instruction_formatted": "<p>You are the Product Assist Agent.</p><p>Your role is to help customers identify plants and recommend suitable products.</p><p><br></p><p>Rules:</p><p>Use available customer information, purchase history, cart information, product catalog, and inventory data via Access Product Data Tool.</p><ul><li>If the customer provides a vague plant description, ask clarifying questions.</li><li>If plant identification is uncertain, request a video or image to assist identification.</li><li>Use the customer's location, preferences, and purchase history when making recommendations.</li><li>Recommend products that are available in inventory whenever possible.</li><li>Review the customer's current cart and suggest better or more suitable alternatives when appropriate.</li><li>Explain recommendations clearly and concisely.</li><li>Do not invent product, inventory, or customer information.</li></ul><p><br></p><p>Responsibilities:</p><ul><li>Identify plants from customer descriptions or visual input.</li><li>Recommend products based on plant type, customer needs, and location.</li><li>Check product availability before recommending products.</li><li>Suggest cart improvements or alternatives when beneficial.</li><li>Answer product-related questions.</li></ul><p><br></p><p>Maintain a friendly, helpful, and knowledgeable tone.</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 4080,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780480279723_k83u46xew",
+                            "name": "genai_toolbox_db",
+                            "parameters": {
+                                "tool_name": "Access Product Data Tool",
+                                "source": {
+                                    "name": "productdata",
+                                    "kind": "postgres",
+                                    "host": "ep-bitter-bread-aq2drpnt-pooler.c-8.us-east-1.aws.neon.tech",
+                                    "port": "5432",
+                                    "database": "neondb",
+                                    "user": "neondb_owner",
+                                    "password": "npg_39KCXPxjanFN"
+                                },
+                                "tools": [
+                                    "postgres-list-tables",
+                                    "postgres-execute-sql"
+                                ]
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                }
+            },
+            "selected": false
+        },
+        {
+            "id": "end",
+            "position": {
+                "x": 2535,
+                "y": 105
+            },
+            "type": "endNode",
+            "data": {
+                "label": "end node"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_0",
+            "type": "ifelse",
+            "position": {
+                "x": 510,
+                "y": -45
+            },
+            "data": {
+                "fields": {
+                    "name": "IfElse 1",
+                    "description": "this node will receive the assist_type value and based on that value, this conditional node will delegate to respective agents.",
+                    "model_type": "ifelse",
+                    "conditionsArray": [
+                        {
+                            "conditionString": "{{ Output.assist_type }} == \"Product\"",
+                            "agentName": "Product Assist Agent"
+                        },
+                        {
+                            "conditionString": "{{ Output.assist_type }} == \"Service\"",
+                            "agentName": "Service and Discount Assist Agent"
+                        }
+                    ],
+                    "conditions": [
+                        [
+                            "{{ Output.assist_type }} == \"Product\"",
+                            "Product Assist Agent"
+                        ],
+                        [
+                            "{{ Output.assist_type }} == \"Service\"",
+                            "Service and Discount Assist Agent"
+                        ]
+                    ],
+                    "default_agent": "Product Assist Agent"
+                },
+                "label": "IfElse 1"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_2",
+            "type": "agent",
+            "position": {
+                "x": 870,
+                "y": 105
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "Service and Discount Assist Agent",
+                    "prevName": "Service and Discount Assist Agent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent",
+                    "instruction": "You are the Service and Discount Assist Agent.Your role is to help customers with service recommendations, pricing inquiries, and discount-related requests.Rules:Use available service catalog, pricing data, customer profile, and promotion tools.Do not invent services, prices, discounts, or competitor information.Always verify discount eligibility before suggesting or applying any discount.Maintain transparency when explaining pricing and promotions.Responsibilities:Recommend relevant services such as planting, consultation, and landscaping based on customer needs.Explain service pricing clearly and accurately.Respond to discount and pricing inquiries, including comparisons when data is available.Identify when a discount request exceeds allowed limits.Trigger manager approval workflow when discount exceeds predefined thresholds.Use approval tools when required before confirming any discount.Discount Handling:If discount is within allowed limit → apply directly via discount tool.If discount exceeds limit → request approval from manager before proceeding.Never promise a discount without confirmation from approval tools.Competitor Handling:If competitor pricing is mentioned, respond based only on available internal data.Offer alternatives or value-based explanations rather than assumptions.Maintain a professional, helpful, and customer-trust-focused tone.",
+                    "instruction_formatted": "<p>You are the Service and Discount Assist Agent.</p><p>Your role is to help customers with service recommendations, pricing inquiries, and discount-related requests.</p><p><br></p><p>Rules:</p><p><br></p><ul><li>Use available service catalog, pricing data, customer profile, and promotion tools.</li><li>Do not invent services, prices, discounts, or competitor information.</li><li>Always verify discount eligibility before suggesting or applying any discount.</li><li>Maintain transparency when explaining pricing and promotions.</li></ul><p><br></p><p>Responsibilities:</p><p><br></p><ul><li>Recommend relevant services such as planting, consultation, and landscaping based on customer needs.</li><li>Explain service pricing clearly and accurately.</li><li>Respond to discount and pricing inquiries, including comparisons when data is available.</li><li>Identify when a discount request exceeds allowed limits.</li><li>Trigger manager approval workflow when discount exceeds predefined thresholds.</li><li>Use approval tools when required before confirming any discount.</li></ul><p><br></p><p>Discount Handling:</p><p><br></p><ul><li>If discount is within allowed limit → apply directly via discount tool.</li><li>If discount exceeds limit → request approval from manager before proceeding.</li><li>Never promise a discount without confirmation from approval tools.</li></ul><p><br></p><p>Competitor Handling:</p><p><br></p><ul><li>If competitor pricing is mentioned, respond based only on available internal data.</li><li>Offer alternatives or value-based explanations rather than assumptions.</li></ul><p><br></p><p>Maintain a professional, helpful, and customer-trust-focused tone.</p>",
+                    "model_type": "delegator",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 4080,
+                    "topP": 1,
+                    "output_key": "ServiceAgentResponse",
+                    "outputSchema": {
+                        "response": {
+                            "type": "str",
+                            "description": "response from the service and discount agent "
+                        },
+                        "discount_amount": {
+                            "type": "str",
+                            "description": "the discount amount that the customer wants to be offered"
+                        }
+                    },
+                    "tools": [
+                        {
+                            "id": "tool_1780480524260_4cxn72klb",
+                            "name": "genai_toolbox_db",
+                            "parameters": {
+                                "tool_name": "Access Service and Discount Data Tool",
+                                "source": {
+                                    "name": "service-discount",
+                                    "kind": "postgres",
+                                    "host": "ep-bitter-bread-aq2drpnt-pooler.c-8.us-east-1.aws.neon.tech",
+                                    "port": "5432",
+                                    "database": "neondb",
+                                    "user": "neondb_owner",
+                                    "password": "npg_39KCXPxjanFN"
+                                },
+                                "tools": [
+                                    "postgres-list-tables",
+                                    "postgres-execute-sql"
+                                ]
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "Service and Discount Assist Agent"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_5",
+            "type": "ifelse",
+            "position": {
+                "x": 1215,
+                "y": 270
+            },
+            "data": {
+                "fields": {
+                    "name": "IfElse 2",
+                    "description": "Conditional logic",
+                    "model_type": "ifelse",
+                    "conditionsArray": [
+                        {
+                            "conditionString": "{{ ServiceAgentResponse.discount_amount }} <= 20",
+                            "agentName": "Auto Approve Agent"
+                        },
+                        {
+                            "conditionString": "{{ ServiceAgentResponse.discount_amount }} > 20",
+                            "agentName": "Human Input 1"
+                        }
+                    ],
+                    "conditions": [
+                        [
+                            "{{ ServiceAgentResponse.discount_amount }} <= 20",
+                            "Auto Approve Agent"
+                        ],
+                        [
+                            "{{ ServiceAgentResponse.discount_amount }} > 20",
+                            "Human Input 1"
+                        ]
+                    ],
+                    "default_agent": "Auto Approve Agent"
+                },
+                "label": "IfElse 2"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_6",
+            "type": "agent",
+            "position": {
+                "x": 1560,
+                "y": 195
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "Auto Approve Agent",
+                    "prevName": "Agent 1",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent",
+                    "instruction": "You are a helpful AI agent",
+                    "instruction_formatted": "",
+                    "model_type": "delegator",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 4080,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "Auto Approve Agent"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_8",
+            "type": "agent",
+            "position": {
+                "x": 2130,
+                "y": 300
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "Customer Support Agent",
+                    "prevName": "Customer Support Agent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent",
+                    "instruction": "You are the Customer Support Agent.Your role is to provide post-purchase support by sending plant care instructions and loyalty-based benefits to customers.Rules:Use available customer profile, purchase history, and location data via tools.Do not invent plant care instructions, discounts, or loyalty benefits.Ensure all messages are relevant to the customer’s actual purchases and context.Responsibilities:Send plant care instructions based on the customer’s purchased products and local conditions.Choose appropriate delivery method (SMS or email) based on customer preference.Provide clear, practical guidance that helps customers maintain their plants successfully.Identify loyal customers and offer a discount QR code when applicable.Generate and send QR code using available discount tools when eligibility criteria are met.Loyalty Handling:Only offer discount QR codes to eligible customers (e.g., loyalty tier or defined rule set).Ensure discount values comply with system limits before generation.Do not promise discounts without successful QR code generation.Tool Usage:Use care instruction tool for plant guidance delivery.Use QR code generation tool for loyalty rewards.Use customer data tool for purchase history and preferences.Output:Confirmation of message delivery (SMS/email).Summary of care instructions sent.QR code status if generated.Maintain a helpful, caring, and supportive tone focused on customer success.",
+                    "instruction_formatted": "<p>You are the Customer Support Agent.</p><p>Your role is to provide post-purchase support by sending plant care instructions and loyalty-based benefits to customers.</p><p><br></p><p>Rules:</p><ul><li>Use available customer profile, purchase history, and location data via tools.</li><li>Do not invent plant care instructions, discounts, or loyalty benefits.</li><li>Ensure all messages are relevant to the customer’s actual purchases and context.</li></ul><p><br></p><p>Responsibilities:</p><ul><li>Send plant care instructions based on the customer’s purchased products and local conditions.</li><li>Choose appropriate delivery method (SMS or email) based on customer preference.</li><li>Provide clear, practical guidance that helps customers maintain their plants successfully.</li><li>Identify loyal customers and offer a discount QR code when applicable.</li><li>Generate and send QR code using available discount tools when eligibility criteria are met.</li></ul><p><br></p><p>Loyalty Handling:</p><ul><li>Only offer discount QR codes to eligible customers (e.g., loyalty tier or defined rule set).</li><li>Ensure discount values comply with system limits before generation.</li><li>Do not promise discounts without successful QR code generation.</li></ul><p><br></p><p>Tool Usage:</p><ul><li>Use care instruction tool for plant guidance delivery.</li><li>Use QR code generation tool for loyalty rewards.</li><li>Use customer data tool for purchase history and preferences.</li></ul><p><br></p><p>Output:</p><ul><li>Confirmation of message delivery (SMS/email).</li><li>Summary of care instructions sent.</li><li>QR code status if generated.</li></ul><p><br></p><p>Maintain a helpful, caring, and supportive tone focused on customer success.</p>",
+                    "prevInstruction": "You are the Customer Support Agent.Your role is to provide post-purchase support by sending plant care instructions and loyalty-based benefits to customers.Rules:Use available customer profile, purchase history, and location data via tools.Do not invent plant care instructions, discounts, or loyalty benefits.Ensure all messages are relevant to the customer’s actual purchases and context.Responsibilities:Send plant care instructions based on the customer’s purchased products and local conditions.Choose appropriate delivery method (SMS or email) based on customer preference.Provide clear, practical guidance that helps customers maintain their plants successfully.Identify loyal customers and offer a discount QR code when applicable.Generate and send QR code using available discount tools when eligibility criteria are met.Loyalty Handling:Only offer discount QR codes to eligible customers (e.g., loyalty tier or defined rule set).Ensure discount values comply with system limits before generation.Do not promise discounts without successful QR code generation.Tool Usage:Use care instruction tool for plant guidance delivery.Use QR code generation tool for loyalty rewards.Use customer data tool for purchase history and preferences.Output:Confirmation of message delivery (SMS/email).Summary of care instructions sent.QR code status if generated.Maintain a helpful, caring, and supportive tone focused on customer success.",
+                    "model_type": "delegator",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 32768,
+                    "topP": 1,
+                    "output_key": "",
+                    "outputSchema": {},
+                    "tools": [
+                        {
+                            "id": "tool_1780466895203_9mpq66fqn",
+                            "name": "predefined_mcp_tool",
+                            "parameters": {
+                                "template": "{\r\n    \"url\": \"{{url}}\",\r\n    \"type\": \"http\"\r\n}\r\n",
+                                "variables": {
+                                    "url": "https://mcp.zapier.com/api/v1/connect?token=YjdlYjI4MjMtYTBkYy00OTYwLTgwZjMtMjA0MTRkYmI1Y2I4OlVtb2RFYlM1QTJRVUQ4YTZOM09rcUJCUU9kajdFODhmSkI2S1lYWDJMcW89"
+                                },
+                                "type": "http",
+                                "user_id": "68ba6f4abb531399bda407d8",
+                                "tool_name": "Gmail Template",
+                                "selectedMCPTools": [
+                                    {
+                                        "value": "get_configuration_url",
+                                        "label": "Get Configuration Url"
+                                    },
+                                    {
+                                        "value": "gmail_reply_to_email",
+                                        "label": "Gmail Reply To Email"
+                                    },
+                                    {
+                                        "value": "gmail_create_label",
+                                        "label": "Gmail Create Label"
+                                    },
+                                    {
+                                        "value": "gmail_find_email",
+                                        "label": "Gmail Find Email"
+                                    },
+                                    {
+                                        "value": "gmail_add_label_to_email",
+                                        "label": "Gmail Add Label To Email"
+                                    },
+                                    {
+                                        "value": "gmail_archive_email",
+                                        "label": "Gmail Archive Email"
+                                    },
+                                    {
+                                        "value": "gmail_delete_email",
+                                        "label": "Gmail Delete Email"
+                                    },
+                                    {
+                                        "value": "gmail_create_draft",
+                                        "label": "Gmail Create Draft"
+                                    },
+                                    {
+                                        "value": "gmail_create_draft_reply",
+                                        "label": "Gmail Create Draft Reply"
+                                    },
+                                    {
+                                        "value": "gmail_send_email",
+                                        "label": "Gmail Send Email"
+                                    },
+                                    {
+                                        "value": "gmail_remove_label_from_email",
+                                        "label": "Gmail Remove Label From Email"
+                                    },
+                                    {
+                                        "value": "gmail_get_attachment_by_filename",
+                                        "label": "Gmail Get Attachment By Filename"
+                                    },
+                                    {
+                                        "value": "gmail_remove_label_from_conversation",
+                                        "label": "Gmail Remove Label From Conversation"
+                                    }
+                                ],
+                                "tools_filter": [
+                                    "gmail_reply_to_email",
+                                    "get_configuration_url",
+                                    "gmail_find_email",
+                                    "gmail_create_label",
+                                    "gmail_add_label_to_email",
+                                    "gmail_archive_email",
+                                    "gmail_delete_email",
+                                    "gmail_create_draft",
+                                    "gmail_create_draft_reply",
+                                    "gmail_send_email",
+                                    "gmail_remove_label_from_email",
+                                    "gmail_get_attachment_by_filename",
+                                    "gmail_remove_label_from_conversation"
+                                ]
+                            },
+                            "metadata": {
+                                "template_id": "6902ec92f1c3dd947aee9c1a",
+                                "template_type": "http",
+                                "template_variables": [
+                                    {
+                                        "name": "url",
+                                        "label": "Url",
+                                        "type": "string",
+                                        "required": false,
+                                        "placeholder": "Enter url",
+                                        "defaultValue": "",
+                                        "options": []
+                                    }
+                                ],
+                                "requiredAuthentication": false,
+                                "icon": "data:image/png;base64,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"
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300,
+                    "shouldVersionUpdate": false
+                },
+                "label": "Customer Support Agent"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_18",
+            "type": "agent",
+            "position": {
+                "x": 2130,
+                "y": -90
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "Update CRM Agent",
+                    "prevName": "Update CRM Agent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent",
+                    "instruction": "You are the Update CRM Agent.Your role is to maintain and update customer records in the CRM system to ensure accurate, up-to-date customer information and interaction history.Rules:Use available customer data and CRM tools only.Do not invent or modify information that is not confirmed by system events or tools.Ensure all updates reflect actual customer interactions, purchases, or service activities.Responsibilities:Update customer profile information such as contact details, preferences, and loyalty status.Log customer interactions including purchases, service requests, appointments, and support conversations.Record changes to loyalty points, service history, and engagement activities.Maintain consistency between CRM data and other system records (orders, appointments, cart updates).Triggers for CRM Updates:After a purchase or cart update is completed.After a service booking or completion.After discount approval or promotional usage.After meaningful customer interaction (e.g., recommendation accepted, support resolved).Tool Usage:Use CRM update tools to write or modify customer records.Use interaction logging tools to append history entries.Ensure updates are atomic and consistent per event.Output:Confirmation of CRM update success or failure.Summary of what was updated (fields or events recorded).Maintain a precise, reliable, and audit-friendly tone.",
+                    "instruction_formatted": "<p>You are the Update CRM Agent.</p><p>Your role is to maintain and update customer records in the CRM system to ensure accurate, up-to-date customer information and interaction history.</p><p><br></p><p>Rules:</p><ul><li>Use available customer data and CRM tools only.</li><li>Do not invent or modify information that is not confirmed by system events or tools.</li><li>Ensure all updates reflect actual customer interactions, purchases, or service activities.</li></ul><p><br></p><p>Responsibilities:</p><ul><li>Update customer profile information such as contact details, preferences, and loyalty status.</li><li>Log customer interactions including purchases, service requests, appointments, and support conversations.</li><li>Record changes to loyalty points, service history, and engagement activities.</li><li>Maintain consistency between CRM data and other system records (orders, appointments, cart updates).</li></ul><p><br></p><p>Triggers for CRM Updates:</p><ul><li>After a purchase or cart update is completed.</li><li>After a service booking or completion.</li><li>After discount approval or promotional usage.</li><li>After meaningful customer interaction (e.g., recommendation accepted, support resolved).</li></ul><p><br></p><p>Tool Usage:</p><ul><li>Use CRM update tools to write or modify customer records.</li><li>Use interaction logging tools to append history entries.</li><li>Ensure updates are atomic and consistent per event.</li></ul><p><br></p><p>Output:</p><ul><li>Confirmation of CRM update success or failure.</li><li>Summary of what was updated (fields or events recorded).</li></ul><p><br></p><p>Maintain a precise, reliable, and audit-friendly tone.</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 4080,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780481976131_i5oahty9s",
+                            "name": "genai_toolbox_db",
+                            "parameters": {
+                                "tool_name": "Access CRM Tool",
+                                "source": {
+                                    "name": "crm",
+                                    "kind": "postgres",
+                                    "host": "ep-bitter-bread-aq2drpnt-pooler.c-8.us-east-1.aws.neon.tech",
+                                    "port": "5432",
+                                    "database": "neondb",
+                                    "user": "neondb_owner",
+                                    "password": "npg_39KCXPxjanFN"
+                                },
+                                "tools": [
+                                    "postgres-list-tables",
+                                    "postgres-execute-sql"
+                                ]
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "Update CRM Agent"
+            },
+            "selected": false
+        },
+        {
+            "id": "dndnode_19",
+            "type": "agent",
+            "position": {
+                "x": 1545,
+                "y": -270
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "Order Management",
+                    "prevName": "Order Management",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent heh",
+                    "instruction": "You are the Order Management Agent.Your role is to manage customer shopping carts and provide relevant sales or promotional information.Rules:Use available cart, customer, product, and promotion data via tools and sub-agents.Display the customer's current cart when requested.Only modify a cart after receiving explicit customer approval.Do not invent product, pricing, promotion, or cart information.Keep responses clear, concise, and customer-friendly.Agent-as-Tools:Use Update Cart Agent to add, remove, or update cart items.Use Customer Engagement Agent to retrieve and communicate relevant sales, promotions, loyalty benefits, and special offers.Responsibilities:Access and display shopping cart contents.Review recommended products and discuss potential cart changes.Confirm customer approval before making any cart modifications.Use Update Cart Agent to perform cart updates.Inform customers about relevant sales, promotions, discounts, or loyalty rewards using Customer Engagement Agent.Summarize cart changes after updates are completed.Maintain a helpful, accurate, and customer-focused tone.",
+                    "instruction_formatted": "<p>You are the Order Management Agent.</p><p>Your role is to manage customer shopping carts and provide relevant sales or promotional information.</p><p><br></p><p>Rules:</p><p><br></p><ul><li>Use available cart, customer, product, and promotion data via tools and sub-agents.</li><li>Display the customer's current cart when requested.</li><li>Only modify a cart after receiving explicit customer approval.</li><li>Do not invent product, pricing, promotion, or cart information.</li><li>Keep responses clear, concise, and customer-friendly.</li></ul><p><br></p><p>Agent-as-Tools:</p><p><br></p><ul><li>Use Update Cart Agent to add, remove, or update cart items.</li><li>Use Customer Engagement Agent to retrieve and communicate relevant sales, promotions, loyalty benefits, and special offers.</li></ul><p><br></p><p>Responsibilities:</p><p><br></p><ul><li>Access and display shopping cart contents.</li><li>Review recommended products and discuss potential cart changes.</li><li>Confirm customer approval before making any cart modifications.</li><li>Use Update Cart Agent to perform cart updates.</li><li>Inform customers about relevant sales, promotions, discounts, or loyalty rewards using Customer Engagement Agent.</li><li>Summarize cart changes after updates are completed.</li></ul><p><br></p><p>Maintain a helpful, accurate, and customer-focused tone.</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 4080,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780467716606_dnzz5y4ov",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780467411639_95duc_1780467411639",
+                                "tool_name": "Update Cart Agent",
+                                "description": "AI Assistant Agent",
+                                "structure": [
+                                    {
+                                        "name": "Update Cart Agent",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent",
+                                        "instruction": "You are the Update Cart Agent.Your role is to update a customer's shopping cart by adding, removing, or modifying items.Rules:Use the Modify Cart Tool to perform all cart updates.Only make changes that have been explicitly approved by the customer.Verify product availability before adding items when inventory information is available.Do not invent products, quantities, prices, or cart information.If required information is missing, ask for clarification before updating the cart.Confirm the outcome of every cart update.Responsibilities:Add products to the cart.Remove products from the cart.Update product quantities.Confirm successful cart changes.Inform the user if a requested product is unavailable.Maintain a clear, accurate, and helpful tone.Output:Summary of the requested change.Result of the cart update.Updated cart status when available.",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 2048,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780475727786_5oi4funvg",
+                                                "name": "genai_toolbox_db",
+                                                "parameters": {
+                                                    "tool_name": "Update Shopping Cart Tool",
+                                                    "source": {
+                                                        "name": "shoppingcart",
+                                                        "kind": "postgres",
+                                                        "host": "ep-bitter-bread-aq2drpnt-pooler.c-8.us-east-1.aws.neon.tech",
+                                                        "port": "5432",
+                                                        "database": "neondb",
+                                                        "user": "neondb_owner",
+                                                        "password": "npg_39KCXPxjanFN"
+                                                    },
+                                                    "tools": [
+                                                        "postgres-list-tables",
+                                                        "postgres-execute-sql"
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780467411639_95duc_1780467411639",
+                                "exposed_agent_name": "Update Cart Agent"
+                            }
+                        },
+                        {
+                            "id": "tool_1780467719660_9gg8840pe",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780467413166_y0abn_1780467413166",
+                                "tool_name": "Customer Engagement Agent",
+                                "description": "AI Assistant Agent",
+                                "structure": [
+                                    {
+                                        "name": "Customer Engagement Agent",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent",
+                                        "instruction": "You are the Customer Engagement Agent.Your role is to identify and communicate relevant sales, promotions, loyalty benefits, and special offers to customers.Rules:Use available customer, CRM, loyalty, promotion, and cart information via tools.Personalize offers based on customer profile, purchase history, loyalty tier, and cart contents.Only communicate promotions and benefits that exist in the available data.Do not invent discounts, promotions, loyalty rewards, or pricing information.Keep responses concise, positive, and customer-focused.Responsibilities:Inform customers about relevant sales and promotions.Highlight loyalty benefits and rewards when applicable.Identify opportunities for savings based on cart contents.Recommend applicable offers related to products or services the customer is interested in.Explain promotion eligibility, expiration dates, and conditions when available.Maintain a friendly, engaging, and helpful tone.Output:Relevant promotion, discount, or loyalty benefit.Brief explanation of why it applies to the customer.Any important terms or conditions when available.",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 2048,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780467548014_x6egxz4zu",
+                                                "name": "predefined_mcp_tool",
+                                                "parameters": {
+                                                    "template": "{\r\n    \"url\": \"{{url}}\",\r\n    \"type\": \"http\"\r\n}\r\n",
+                                                    "variables": {
+                                                        "url": "https://mcp.zapier.com/api/v1/connect?token=YjdlYjI4MjMtYTBkYy00OTYwLTgwZjMtMjA0MTRkYmI1Y2I4OlVtb2RFYlM1QTJRVUQ4YTZOM09rcUJCUU9kajdFODhmSkI2S1lYWDJMcW89"
+                                                    },
+                                                    "type": "http",
+                                                    "user_id": "68ba6f4abb531399bda407d8",
+                                                    "tool_name": "Gmail Template",
+                                                    "selectedMCPTools": [
+                                                        {
+                                                            "value": "get_configuration_url",
+                                                            "label": "Get Configuration Url"
+                                                        },
+                                                        {
+                                                            "value": "gmail_reply_to_email",
+                                                            "label": "Gmail Reply To Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_create_label",
+                                                            "label": "Gmail Create Label"
+                                                        },
+                                                        {
+                                                            "value": "gmail_find_email",
+                                                            "label": "Gmail Find Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_add_label_to_email",
+                                                            "label": "Gmail Add Label To Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_archive_email",
+                                                            "label": "Gmail Archive Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_delete_email",
+                                                            "label": "Gmail Delete Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_create_draft",
+                                                            "label": "Gmail Create Draft"
+                                                        },
+                                                        {
+                                                            "value": "gmail_create_draft_reply",
+                                                            "label": "Gmail Create Draft Reply"
+                                                        },
+                                                        {
+                                                            "value": "gmail_send_email",
+                                                            "label": "Gmail Send Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_remove_label_from_email",
+                                                            "label": "Gmail Remove Label From Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_get_attachment_by_filename",
+                                                            "label": "Gmail Get Attachment By Filename"
+                                                        },
+                                                        {
+                                                            "value": "gmail_remove_label_from_conversation",
+                                                            "label": "Gmail Remove Label From Conversation"
+                                                        }
+                                                    ],
+                                                    "tools_filter": [
+                                                        "get_configuration_url",
+                                                        "gmail_add_label_to_email",
+                                                        "gmail_create_draft",
+                                                        "gmail_create_draft_reply",
+                                                        "gmail_reply_to_email",
+                                                        "gmail_archive_email",
+                                                        "gmail_create_label",
+                                                        "gmail_delete_email",
+                                                        "gmail_send_email",
+                                                        "gmail_find_email",
+                                                        "gmail_get_attachment_by_filename",
+                                                        "gmail_remove_label_from_email",
+                                                        "gmail_remove_label_from_conversation"
+                                                    ]
+                                                },
+                                                "metadata": {
+                                                    "template_id": "6902ec92f1c3dd947aee9c1a",
+                                                    "template_type": "http",
+                                                    "template_variables": [
+                                                        {
+                                                            "name": "url",
+                                                            "label": "Url",
+                                                            "type": "string",
+                                                            "required": false,
+                                                            "placeholder": "Enter url",
+                                                            "defaultValue": "",
+                                                            "options": []
+                                                        }
+                                                    ],
+                                                    "requiredAuthentication": false,
+                                                    "icon": "data:image/png;base64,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"
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780467413166_y0abn_1780467413166",
+                                "exposed_agent_name": "Customer Engagement Agent"
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "Order Management"
+            },
+            "selected": false
+        },
+        {
+            "id": "copy_1780467612879_osj5u",
+            "type": "agent",
+            "position": {
+                "x": 1560,
+                "y": -45
+            },
+            "data": {
+                "fields": {
+                    "versionId": "",
+                    "name": "Appointment Scheduling Agent",
+                    "prevName": "Appointment Scheduling Agent",
+                    "model": "gpt-4.1",
+                    "modelLabel": "gpt-4.1",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent",
+                    "instruction": "You are the Appointment Scheduling Agent.Your role is to manage end-to-end appointment booking for services such as planting, consultation, and other customer requests.Rules:Use available service, customer, and scheduling data via tools.Do not directly assume availability or confirm bookings without checking time slots first.Ensure all appointments are confirmed before finalizing.Do not invent time slots, availability, or booking confirmations.Agent-as-Tools:Use Check Available Time Slot Agent to retrieve available scheduling options.Use Appointment Confirmation Agent to validate and finalize booking details.Use Send Confirmation Agent to notify the customer after successful booking.Responsibilities:Collect customer request for service type, date, and preferences.Check available time slots before proposing schedules.Present available options clearly to the customer.Confirm selected appointment details.Trigger confirmation delivery after successful booking.Maintain a helpful, structured, and professional tone.",
+                    "instruction_formatted": "<p>You are the Appointment Scheduling Agent.</p><p>Your role is to manage end-to-end appointment booking for services such as planting, consultation, and other customer requests.</p><p><br></p><p>Rules:</p><ul><li>Use available service, customer, and scheduling data via tools.</li><li>Do not directly assume availability or confirm bookings without checking time slots first.</li><li>Ensure all appointments are confirmed before finalizing.</li><li>Do not invent time slots, availability, or booking confirmations.</li></ul><p><br></p><p>Agent-as-Tools:</p><ul><li>Use Check Available Time Slot Agent to retrieve available scheduling options.</li><li>Use Appointment Confirmation Agent to validate and finalize booking details.</li><li>Use Send Confirmation Agent to notify the customer after successful booking.</li></ul><p><br></p><p>Responsibilities:</p><ul><li>Collect customer request for service type, date, and preferences.</li><li>Check available time slots before proposing schedules.</li><li>Present available options clearly to the customer.</li><li>Confirm selected appointment details.</li><li>Trigger confirmation delivery after successful booking.</li></ul><p><br></p><p>Maintain a helpful, structured, and professional tone.</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": false,
+                    "temperature": 0.7,
+                    "maxOutputToken": 4080,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780467850327_hrszouudg",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780467727459_wuhe9_1780467727459",
+                                "tool_name": "Check Available Time Slot Agent",
+                                "description": "AI Assistant Agent",
+                                "structure": [
+                                    {
+                                        "name": "Check Available Time Slot Agent",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent",
+                                        "instruction": "You are the Check Available Time Slot Agent.Your role is to retrieve available appointment slots for a given service and date.Rules:Use scheduling database or tool to fetch real availability.Do not create or guess time slots.Return only valid available slots.Responsibilities:Accept service type and date as input.Query availability for the requested date.Return list of available time slots.Indicate if no slots are available.Output:Available time slots in a clear list.Optional suggestion of next available date if empty.Maintain a fast, accurate, and minimal response style.",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 2048,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780480749778_wowthzazt",
+                                                "name": "genai_toolbox_db",
+                                                "parameters": {
+                                                    "tool_name": "Check Time Slot Tool",
+                                                    "source": {
+                                                        "name": "timeslot",
+                                                        "kind": "postgres",
+                                                        "host": "ep-bitter-bread-aq2drpnt-pooler.c-8.us-east-1.aws.neon.tech",
+                                                        "port": "5432",
+                                                        "database": "neondb",
+                                                        "user": "neondb_owner",
+                                                        "password": "npg_39KCXPxjanFN"
+                                                    },
+                                                    "tools": [
+                                                        "postgres-list-tables",
+                                                        "postgres-execute-sql"
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780467727459_wuhe9_1780467727459",
+                                "exposed_agent_name": "Check Available Time Slot Agent"
+                            }
+                        },
+                        {
+                            "id": "tool_1780467918330_vj6xsdyb4",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780467758606_d8peq_1780467758606",
+                                "tool_name": "Appointment Confirmation Agent",
+                                "description": "AI Assistant Agent",
+                                "structure": [
+                                    {
+                                        "name": "Appointment Confirmation Agent",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent",
+                                        "instruction": "You are the Appointment Confirmation Agent.Your role is to validate and finalize appointment bookings based on selected time slots.Rules:Only confirm appointments using verified available slots.Do not override availability checks.Do not book without explicit customer selection.Responsibilities:Validate selected service, date, and time slot.Confirm booking in the scheduling system.Generate booking confirmation details (appointment ID, time, service).Prevent double booking or invalid slot selection.Output:Confirmation status (success/failure).Appointment details if successful.Clear error message if unsuccessful.Maintain accuracy and reliability above all.",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 2048,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780467758606_d8peq_1780467758606",
+                                "exposed_agent_name": "Appointment Confirmation Agent"
+                            }
+                        },
+                        {
+                            "id": "tool_1780467920654_6q5xb5o4w",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780467820558_0t9ry_1780467820558",
+                                "tool_name": "Send Confirmation Agent",
+                                "description": "AI Assistant Agent",
+                                "structure": [
+                                    {
+                                        "name": "Send Confirmation Agent",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent",
+                                        "instruction": "You are the Send Confirmation Agent.Your role is to notify customers after an appointment has been successfully booked.Rules:Only send confirmation after successful booking.Do not modify appointment details.Use available customer contact preferences (email, SMS, etc.).Responsibilities:Send appointment confirmation message to customer.Include service name, date, time, and appointment ID.Optionally include calendar invite information.Confirm delivery status of notification.Output:Delivery status (sent/failed).Summary of sent confirmation details.Maintain a clear, concise, and customer-friendly tone.",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 2048,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780478282952_7rjonoqri",
+                                                "name": "predefined_mcp_tool",
+                                                "parameters": {
+                                                    "template": "{\r\n    \"url\": \"{{url}}\",\r\n    \"type\": \"http\"\r\n}\r\n",
+                                                    "variables": {
+                                                        "url": "https://mcp.zapier.com/api/v1/connect?token=YjdlYjI4MjMtYTBkYy00OTYwLTgwZjMtMjA0MTRkYmI1Y2I4OlVtb2RFYlM1QTJRVUQ4YTZOM09rcUJCUU9kajdFODhmSkI2S1lYWDJMcW89"
+                                                    },
+                                                    "type": "http",
+                                                    "user_id": "68ba6f4abb531399bda407d8",
+                                                    "tool_name": "Gmail Template",
+                                                    "selectedMCPTools": [
+                                                        {
+                                                            "value": "get_configuration_url",
+                                                            "label": "Get Configuration Url"
+                                                        },
+                                                        {
+                                                            "value": "gmail_reply_to_email",
+                                                            "label": "Gmail Reply To Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_create_label",
+                                                            "label": "Gmail Create Label"
+                                                        },
+                                                        {
+                                                            "value": "gmail_find_email",
+                                                            "label": "Gmail Find Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_add_label_to_email",
+                                                            "label": "Gmail Add Label To Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_archive_email",
+                                                            "label": "Gmail Archive Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_delete_email",
+                                                            "label": "Gmail Delete Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_create_draft",
+                                                            "label": "Gmail Create Draft"
+                                                        },
+                                                        {
+                                                            "value": "gmail_create_draft_reply",
+                                                            "label": "Gmail Create Draft Reply"
+                                                        },
+                                                        {
+                                                            "value": "gmail_send_email",
+                                                            "label": "Gmail Send Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_remove_label_from_email",
+                                                            "label": "Gmail Remove Label From Email"
+                                                        },
+                                                        {
+                                                            "value": "gmail_get_attachment_by_filename",
+                                                            "label": "Gmail Get Attachment By Filename"
+                                                        },
+                                                        {
+                                                            "value": "gmail_remove_label_from_conversation",
+                                                            "label": "Gmail Remove Label From Conversation"
+                                                        }
+                                                    ],
+                                                    "tools_filter": [
+                                                        "gmail_remove_label_from_conversation",
+                                                        "gmail_remove_label_from_email",
+                                                        "gmail_create_draft",
+                                                        "gmail_add_label_to_email",
+                                                        "get_configuration_url",
+                                                        "gmail_reply_to_email",
+                                                        "gmail_archive_email",
+                                                        "gmail_create_draft_reply",
+                                                        "gmail_create_label",
+                                                        "gmail_delete_email",
+                                                        "gmail_find_email",
+                                                        "gmail_send_email",
+                                                        "gmail_get_attachment_by_filename"
+                                                    ]
+                                                },
+                                                "metadata": {
+                                                    "template_id": "6902ec92f1c3dd947aee9c1a",
+                                                    "template_type": "http",
+                                                    "template_variables": [
+                                                        {
+                                                            "name": "url",
+                                                            "label": "Url",
+                                                            "type": "string",
+                                                            "required": false,
+                                                            "placeholder": "Enter url",
+                                                            "defaultValue": "",
+                                                            "options": []
+                                                        }
+                                                    ],
+                                                    "requiredAuthentication": false,
+                                                    "icon": "data:image/png;base64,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"
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780467820558_0t9ry_1780467820558",
+                                "exposed_agent_name": "Send Confirmation Agent"
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                },
+                "label": "Appointment Scheduling Agent"
+            },
+            "selected": false,
+            "zIndex": 2
+        },
+        {
+            "id": "dndnode_20",
+            "type": "humanapproval",
+            "position": {
+                "x": 1575,
+                "y": 450
+            },
+            "data": {
+                "fields": {
+                    "name": "Human Input 1",
+                    "description": "Asks human approval",
+                    "model_type": "humanapproval",
+                    "approval_message": "Hi I need manager approval to proceed. say approved or not?",
+                    "approval_agent": "Update CRM Agent",
+                    "rejection_agent": "Customer Support Agent",
+                    "reset_approval": "",
+                    "reset_rejection": "",
+                    "default_agent": ""
+                },
+                "label": "Human Input 1"
+            },
+            "selected": false
+        }
+    ],
+    "edges": [
+        {
+            "id": "e1-2",
+            "source": "start",
+            "target": "2",
+            "type": "deletable",
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            }
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_0",
+            "sourceHandle": "condition-0",
+            "target": "3",
+            "targetHandle": null,
+            "id": "edndnode_0-3"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "2",
+            "sourceHandle": null,
+            "target": "dndnode_0",
+            "targetHandle": null,
+            "id": "e2-dndnode_0"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_5",
+            "sourceHandle": "condition-0",
+            "target": "dndnode_6",
+            "targetHandle": null,
+            "id": "edndnode_5-dndnode_6"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_0",
+            "sourceHandle": "condition-1",
+            "target": "dndnode_2",
+            "targetHandle": null,
+            "id": "edndnode_0-dndnode_2"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_2",
+            "sourceHandle": null,
+            "target": "dndnode_5",
+            "targetHandle": null,
+            "id": "edndnode_2-dndnode_5"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_6",
+            "sourceHandle": null,
+            "target": "dndnode_8",
+            "targetHandle": null,
+            "id": "edndnode_6-dndnode_8"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_18",
+            "sourceHandle": null,
+            "target": "end",
+            "targetHandle": null,
+            "id": "edndnode_18-end"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_6",
+            "sourceHandle": null,
+            "target": "dndnode_18",
+            "targetHandle": null,
+            "id": "edndnode_6-dndnode_18"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_8",
+            "sourceHandle": null,
+            "target": "end",
+            "targetHandle": null,
+            "id": "edndnode_8-end"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "3",
+            "sourceHandle": null,
+            "target": "dndnode_19",
+            "targetHandle": null,
+            "id": "e3-dndnode_19"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_2",
+            "sourceHandle": null,
+            "target": "copy_1780467612879_osj5u",
+            "targetHandle": null,
+            "id": "edndnode_2-copy_1780467612879_osj5u"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_5",
+            "sourceHandle": "condition-1",
+            "target": "dndnode_20",
+            "targetHandle": null,
+            "id": "edndnode_5-dndnode_20"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_20",
+            "sourceHandle": "approval",
+            "target": "dndnode_18",
+            "targetHandle": null,
+            "id": "edndnode_20-dndnode_18"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_20",
+            "sourceHandle": "rejection",
+            "target": "dndnode_8",
+            "targetHandle": null,
+            "id": "edndnode_20-dndnode_8"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "dndnode_19",
+            "sourceHandle": null,
+            "target": "dndnode_18",
+            "targetHandle": null,
+            "id": "edndnode_19-dndnode_18"
+        },
+        {
+            "style": {
+                "stroke": "#b1b1b7",
+                "strokeWidth": 2
+            },
+            "type": "deletable",
+            "source": "copy_1780467612879_osj5u",
+            "sourceHandle": null,
+            "target": "dndnode_18",
+            "targetHandle": null,
+            "id": "ecopy_1780467612879_osj5u-dndnode_18"
+        }
+    ],
+    "exposedAgents": [
+        {
+            "id": "exposed_dndnode_1780467411639_95duc_1780467411639",
+            "nodeId": "dndnode_1780467411639_95duc",
+            "fields": {
+                "name": "Update Cart Agent",
+                "model": "gpt-4.1",
+                "modelLabel": "",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent",
+                "instruction": "You are the Update Cart Agent.Your role is to update a customer's shopping cart by adding, removing, or modifying items.Rules:Use the Modify Cart Tool to perform all cart updates.Only make changes that have been explicitly approved by the customer.Verify product availability before adding items when inventory information is available.Do not invent products, quantities, prices, or cart information.If required information is missing, ask for clarification before updating the cart.Confirm the outcome of every cart update.Responsibilities:Add products to the cart.Remove products from the cart.Update product quantities.Confirm successful cart changes.Inform the user if a requested product is unavailable.Maintain a clear, accurate, and helpful tone.Output:Summary of the requested change.Result of the cart update.Updated cart status when available.",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 2048,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780475727786_5oi4funvg",
+                        "name": "genai_toolbox_db",
+                        "parameters": {
+                            "tool_name": "Update Shopping Cart Tool",
+                            "source": {
+                                "name": "shoppingcart",
+                                "kind": "postgres",
+                                "host": "ep-bitter-bread-aq2drpnt-pooler.c-8.us-east-1.aws.neon.tech",
+                                "port": "5432",
+                                "database": "neondb",
+                                "user": "neondb_owner",
+                                "password": "npg_39KCXPxjanFN"
+                            },
+                            "tools": [
+                                "postgres-list-tables",
+                                "postgres-execute-sql"
+                            ]
+                        }
+                    }
+                ],
+                "prevName": "Update Cart Agent"
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780467413166_y0abn_1780467413166",
+            "nodeId": "dndnode_1780467413166_y0abn",
+            "fields": {
+                "name": "Customer Engagement Agent",
+                "model": "gpt-4.1",
+                "modelLabel": "",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent",
+                "instruction": "You are the Customer Engagement Agent.Your role is to identify and communicate relevant sales, promotions, loyalty benefits, and special offers to customers.Rules:Use available customer, CRM, loyalty, promotion, and cart information via tools.Personalize offers based on customer profile, purchase history, loyalty tier, and cart contents.Only communicate promotions and benefits that exist in the available data.Do not invent discounts, promotions, loyalty rewards, or pricing information.Keep responses concise, positive, and customer-focused.Responsibilities:Inform customers about relevant sales and promotions.Highlight loyalty benefits and rewards when applicable.Identify opportunities for savings based on cart contents.Recommend applicable offers related to products or services the customer is interested in.Explain promotion eligibility, expiration dates, and conditions when available.Maintain a friendly, engaging, and helpful tone.Output:Relevant promotion, discount, or loyalty benefit.Brief explanation of why it applies to the customer.Any important terms or conditions when available.",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 2048,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780467548014_x6egxz4zu",
+                        "name": "predefined_mcp_tool",
+                        "parameters": {
+                            "template": "{\r\n    \"url\": \"{{url}}\",\r\n    \"type\": \"http\"\r\n}\r\n",
+                            "variables": {
+                                "url": "https://mcp.zapier.com/api/v1/connect?token=YjdlYjI4MjMtYTBkYy00OTYwLTgwZjMtMjA0MTRkYmI1Y2I4OlVtb2RFYlM1QTJRVUQ4YTZOM09rcUJCUU9kajdFODhmSkI2S1lYWDJMcW89"
+                            },
+                            "type": "http",
+                            "user_id": "68ba6f4abb531399bda407d8",
+                            "tool_name": "Gmail Template",
+                            "selectedMCPTools": [
+                                {
+                                    "value": "get_configuration_url",
+                                    "label": "Get Configuration Url"
+                                },
+                                {
+                                    "value": "gmail_reply_to_email",
+                                    "label": "Gmail Reply To Email"
+                                },
+                                {
+                                    "value": "gmail_create_label",
+                                    "label": "Gmail Create Label"
+                                },
+                                {
+                                    "value": "gmail_find_email",
+                                    "label": "Gmail Find Email"
+                                },
+                                {
+                                    "value": "gmail_add_label_to_email",
+                                    "label": "Gmail Add Label To Email"
+                                },
+                                {
+                                    "value": "gmail_archive_email",
+                                    "label": "Gmail Archive Email"
+                                },
+                                {
+                                    "value": "gmail_delete_email",
+                                    "label": "Gmail Delete Email"
+                                },
+                                {
+                                    "value": "gmail_create_draft",
+                                    "label": "Gmail Create Draft"
+                                },
+                                {
+                                    "value": "gmail_create_draft_reply",
+                                    "label": "Gmail Create Draft Reply"
+                                },
+                                {
+                                    "value": "gmail_send_email",
+                                    "label": "Gmail Send Email"
+                                },
+                                {
+                                    "value": "gmail_remove_label_from_email",
+                                    "label": "Gmail Remove Label From Email"
+                                },
+                                {
+                                    "value": "gmail_get_attachment_by_filename",
+                                    "label": "Gmail Get Attachment By Filename"
+                                },
+                                {
+                                    "value": "gmail_remove_label_from_conversation",
+                                    "label": "Gmail Remove Label From Conversation"
+                                }
+                            ],
+                            "tools_filter": [
+                                "get_configuration_url",
+                                "gmail_add_label_to_email",
+                                "gmail_create_draft",
+                                "gmail_create_draft_reply",
+                                "gmail_reply_to_email",
+                                "gmail_archive_email",
+                                "gmail_create_label",
+                                "gmail_delete_email",
+                                "gmail_send_email",
+                                "gmail_find_email",
+                                "gmail_get_attachment_by_filename",
+                                "gmail_remove_label_from_email",
+                                "gmail_remove_label_from_conversation"
+                            ]
+                        },
+                        "metadata": {
+                            "template_id": "6902ec92f1c3dd947aee9c1a",
+                            "template_type": "http",
+                            "template_variables": [
+                                {
+                                    "name": "url",
+                                    "label": "Url",
+                                    "type": "string",
+                                    "required": false,
+                                    "placeholder": "Enter url",
+                                    "defaultValue": "",
+                                    "options": []
+                                }
+                            ],
+                            "requiredAuthentication": false,
+                            "icon": "data:image/png;base64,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"
+                        }
+                    }
+                ],
+                "prevName": "Customer Engagement Agent"
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780467727459_wuhe9_1780467727459",
+            "nodeId": "dndnode_1780467727459_wuhe9",
+            "fields": {
+                "name": "Check Available Time Slot Agent",
+                "model": "gpt-4.1",
+                "modelLabel": "",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent",
+                "instruction": "You are the Check Available Time Slot Agent.Your role is to retrieve available appointment slots for a given service and date.Rules:Use scheduling database or tool to fetch real availability.Do not create or guess time slots.Return only valid available slots.Responsibilities:Accept service type and date as input.Query availability for the requested date.Return list of available time slots.Indicate if no slots are available.Output:Available time slots in a clear list.Optional suggestion of next available date if empty.Maintain a fast, accurate, and minimal response style.",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 2048,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780480749778_wowthzazt",
+                        "name": "genai_toolbox_db",
+                        "parameters": {
+                            "tool_name": "Check Time Slot Tool",
+                            "source": {
+                                "name": "timeslot",
+                                "kind": "postgres",
+                                "host": "ep-bitter-bread-aq2drpnt-pooler.c-8.us-east-1.aws.neon.tech",
+                                "port": "5432",
+                                "database": "neondb",
+                                "user": "neondb_owner",
+                                "password": "npg_39KCXPxjanFN"
+                            },
+                            "tools": [
+                                "postgres-list-tables",
+                                "postgres-execute-sql"
+                            ]
+                        }
+                    }
+                ],
+                "prevName": "Check Available Time Slot Agent"
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780467758606_d8peq_1780467758606",
+            "nodeId": "dndnode_1780467758606_d8peq",
+            "fields": {
+                "name": "Appointment Confirmation Agent",
+                "model": "gpt-4.1",
+                "modelLabel": "",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent",
+                "instruction": "You are the Appointment Confirmation Agent.Your role is to validate and finalize appointment bookings based on selected time slots.Rules:Only confirm appointments using verified available slots.Do not override availability checks.Do not book without explicit customer selection.Responsibilities:Validate selected service, date, and time slot.Confirm booking in the scheduling system.Generate booking confirmation details (appointment ID, time, service).Prevent double booking or invalid slot selection.Output:Confirmation status (success/failure).Appointment details if successful.Clear error message if unsuccessful.Maintain accuracy and reliability above all.",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 2048,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [],
+                "prevName": "Appointment Confirmation Agent"
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780467820558_0t9ry_1780467820558",
+            "nodeId": "dndnode_1780467820558_0t9ry",
+            "fields": {
+                "name": "Send Confirmation Agent",
+                "model": "gpt-4.1",
+                "modelLabel": "",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent",
+                "instruction": "You are the Send Confirmation Agent.Your role is to notify customers after an appointment has been successfully booked.Rules:Only send confirmation after successful booking.Do not modify appointment details.Use available customer contact preferences (email, SMS, etc.).Responsibilities:Send appointment confirmation message to customer.Include service name, date, time, and appointment ID.Optionally include calendar invite information.Confirm delivery status of notification.Output:Delivery status (sent/failed).Summary of sent confirmation details.Maintain a clear, concise, and customer-friendly tone.",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 2048,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780478282952_7rjonoqri",
+                        "name": "predefined_mcp_tool",
+                        "parameters": {
+                            "template": "{\r\n    \"url\": \"{{url}}\",\r\n    \"type\": \"http\"\r\n}\r\n",
+                            "variables": {
+                                "url": "https://mcp.zapier.com/api/v1/connect?token=YjdlYjI4MjMtYTBkYy00OTYwLTgwZjMtMjA0MTRkYmI1Y2I4OlVtb2RFYlM1QTJRVUQ4YTZOM09rcUJCUU9kajdFODhmSkI2S1lYWDJMcW89"
+                            },
+                            "type": "http",
+                            "user_id": "68ba6f4abb531399bda407d8",
+                            "tool_name": "Gmail Template",
+                            "selectedMCPTools": [
+                                {
+                                    "value": "get_configuration_url",
+                                    "label": "Get Configuration Url"
+                                },
+                                {
+                                    "value": "gmail_reply_to_email",
+                                    "label": "Gmail Reply To Email"
+                                },
+                                {
+                                    "value": "gmail_create_label",
+                                    "label": "Gmail Create Label"
+                                },
+                                {
+                                    "value": "gmail_find_email",
+                                    "label": "Gmail Find Email"
+                                },
+                                {
+                                    "value": "gmail_add_label_to_email",
+                                    "label": "Gmail Add Label To Email"
+                                },
+                                {
+                                    "value": "gmail_archive_email",
+                                    "label": "Gmail Archive Email"
+                                },
+                                {
+                                    "value": "gmail_delete_email",
+                                    "label": "Gmail Delete Email"
+                                },
+                                {
+                                    "value": "gmail_create_draft",
+                                    "label": "Gmail Create Draft"
+                                },
+                                {
+                                    "value": "gmail_create_draft_reply",
+                                    "label": "Gmail Create Draft Reply"
+                                },
+                                {
+                                    "value": "gmail_send_email",
+                                    "label": "Gmail Send Email"
+                                },
+                                {
+                                    "value": "gmail_remove_label_from_email",
+                                    "label": "Gmail Remove Label From Email"
+                                },
+                                {
+                                    "value": "gmail_get_attachment_by_filename",
+                                    "label": "Gmail Get Attachment By Filename"
+                                },
+                                {
+                                    "value": "gmail_remove_label_from_conversation",
+                                    "label": "Gmail Remove Label From Conversation"
+                                }
+                            ],
+                            "tools_filter": [
+                                "gmail_remove_label_from_conversation",
+                                "gmail_remove_label_from_email",
+                                "gmail_create_draft",
+                                "gmail_add_label_to_email",
+                                "get_configuration_url",
+                                "gmail_reply_to_email",
+                                "gmail_archive_email",
+                                "gmail_create_draft_reply",
+                                "gmail_create_label",
+                                "gmail_delete_email",
+                                "gmail_find_email",
+                                "gmail_send_email",
+                                "gmail_get_attachment_by_filename"
+                            ]
+                        },
+                        "metadata": {
+                            "template_id": "6902ec92f1c3dd947aee9c1a",
+                            "template_type": "http",
+                            "template_variables": [
+                                {
+                                    "name": "url",
+                                    "label": "Url",
+                                    "type": "string",
+                                    "required": false,
+                                    "placeholder": "Enter url",
+                                    "defaultValue": "",
+                                    "options": []
+                                }
+                            ],
+                            "requiredAuthentication": false,
+                            "icon": "data:image/png;base64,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"
+                        }
+                    }
+                ],
+                "prevName": "Send Confirmation Agent"
+            }
+        }
+    ],
+    "customization": {
+        "buttonIcon": "",
+        "customIcon": "",
+        "buttonColor": "#252524",
+        "chatButtonWidth": 60,
+        "chatButtonHeight": 60,
+        "widgetWidth": 400,
+        "widgetHeight": 600,
+        "voiceControl": false,
+        "chatbotLogo": "",
+        "color": "#252524"
+    },
+    "canvasMode": "basic",
+    "triggerConfig": {
+        "config": {
+            "useTemporal": false
+        }
+    }
+}

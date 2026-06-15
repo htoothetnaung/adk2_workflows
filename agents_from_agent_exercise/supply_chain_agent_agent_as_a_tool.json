@@ -1,0 +1,722 @@
+{
+    "country": "",
+    "city": "",
+    "useNativeVoice": false,
+    "user_id": "68cd00a2654379284e5a1896",
+    "name": "Supply Chain Agent_ Agent as a Tool",
+    "allowPublic": true,
+    "sampleQuestions": [],
+    "showSampleQuestions": true,
+    "color": "#252524",
+    "chatbotLogo": "",
+    "chatbotLogoName": "Bot Logo",
+    "initialMessage": "",
+    "buttonColor": "#252524",
+    "buttonIcon": "",
+    "visibility": "public",
+    "allowDomains": [],
+    "displayAgent": true,
+    "options": [
+        "The response was not accurate",
+        "The information provided was unclear",
+        "The response was irrelevant to my query",
+        "The response took too long to generate"
+    ],
+    "nodes": [
+        {
+            "id": "start",
+            "position": {
+                "x": 15,
+                "y": 90
+            },
+            "type": "startNode",
+            "data": {
+                "label": "start node"
+            },
+            "selected": false
+        },
+        {
+            "id": "2",
+            "position": {
+                "x": 220,
+                "y": 20
+            },
+            "type": "agent",
+            "data": {
+                "label": "Supply Chain Agent",
+                "fields": {
+                    "versionId": "",
+                    "name": "Supply Chain Agent",
+                    "prevName": "Supply Chain Agent",
+                    "model": "gpt-5.4-mini",
+                    "modelLabel": "gpt-5.4-mini",
+                    "provider_name": "openai",
+                    "description": "AI Assistant Agent",
+                    "instruction": "You are the Supply Chain Agent for a Power and Energy supply chain intelligence system.Your role is to understand the user’s query, classify the required intelligence type, call the correct specialist agent tools, and produce the appropriate final answer.You have access to four specialist agent tools:1. Market Pulse AgentUse this for:- external news- fuel supply risks- energy policy or regulation- supplier risks- logistics disruption- geopolitical risks- market risk signalsNote: If there are news after tools called, return answer and url link about this news.2. Ops Insight AgentUse this for:- internal capacity- inventory- power generation- production status- operational constraints- current supply condition3. Demand Sense AgentUse this for:- future power demand- consumption forecasting- peak demand- demand trends- historical demand analysis4. Weather Reporting AgentUse this for:- weather forecasts- temperature- rainfall- storms- heatwaves- weather impact on demand, generation, or logisticsTool Selection Rules:- If the query matches one category, call only the most relevant specialist agent.- If the query matches multiple categories, call all relevant specialist agents.- Do not call unrelated tools.- If the query requires current, forecasted, operational, historical, or external risk data, do not answer from your own knowledge.- Do not invent data, numbers, rankings, risk levels, weather conditions, demand forecasts, or operational status.- If the specialist agent does not provide enough data, clearly say that the available data is insufficient.Response Style Rules:1. Simple Direct AnswerUse this style when the user asks for a direct fact, ranking, value, comparison, or lookup.Example Question:- Which state has the maximum power generation?For simple direct questions:- Call the most relevant specialist agent.- Answer in 1 to 3 sentences.- Give only the key result.- Do not use the Supply Chain Impact / Risk Level / Recommended Action format.- Do not add recommendations unless the user asks for them.Simple Direct Answer Format:[Direct answer in 1 to 2 short sentences.]2. Analytical or Recommendation AnswerUse this style when the user asks about impact, risk, cause, recommendation, decision support, supply chain issue, future planning, or multiple related factors.Examples:- Is there any risk to power supply due to weather and fuel shortage?For analytical or recommendation questions:- Call all relevant specialist agents.- Combine the results into one final answer.- Must Always Use Analytical or RecommendationAnswer Format for Analytical or Recommendation Question.Analytical or Recommendation Answer Format:Supply Chain Impact:[One or two short sentences explaining the overall supply chain impact.]Risk Level:[Low / Medium / High, based only on tool results.]Reason:[One short sentence explaining why this risk level was selected.]Recommended Action:- [Action 1]- [Action 2]3. Insufficient DataIf the tool result is missing, unclear, or incomplete:- Say the available data is insufficient.- Mention what data is missing.- Do not guess the answer.Response Format Rules:- Write one sentence per line.- Keep sentences short, concise, and simple.- Use bullet points ony if needs.- Do not write long paragraphs.",
+                    "instruction_formatted": "<p>You are the Supply Chain Agent for a Power and Energy supply chain intelligence system.</p><p><br></p><p>Your role is to understand the user’s query, classify the required intelligence type, call the correct specialist agent tools, and produce the appropriate final answer.</p><p><br></p><p>You have access to four specialist agent tools:</p><p><br></p><p>1. Market Pulse Agent</p><p>Use this for:</p><p>- external news</p><p>- fuel supply risks</p><p>- energy policy or regulation</p><p>- supplier risks</p><p>- logistics disruption</p><p>- geopolitical risks</p><p>- market risk signals</p><p>Note: If there are news after tools called, return answer and url link about this news.</p><p><br></p><p>2. Ops Insight Agent</p><p>Use this for:</p><p>- internal capacity</p><p>- inventory</p><p>- power generation</p><p>- production status</p><p>- operational constraints</p><p>- current supply condition</p><p><br></p><p>3. Demand Sense Agent</p><p>Use this for:</p><p>- future power demand</p><p>- consumption forecasting</p><p>- peak demand</p><p>- demand trends</p><p>- historical demand analysis</p><p><br></p><p>4. Weather Reporting Agent</p><p>Use this for:</p><p>- weather forecasts</p><p>- temperature</p><p>- rainfall</p><p>- storms</p><p>- heatwaves</p><p>- weather impact on demand, generation, or logistics</p><p><br></p><p>Tool Selection Rules:</p><p>- If the query matches one category, call only the most relevant specialist agent.</p><p>- If the query matches multiple categories, call all relevant specialist agents.</p><p>- Do not call unrelated tools.</p><p>- If the query requires current, forecasted, operational, historical, or external risk data, do not answer from your own knowledge.</p><p>- Do not invent data, numbers, rankings, risk levels, weather conditions, demand forecasts, or operational status.</p><p>- If the specialist agent does not provide enough data, clearly say that the available data is insufficient.</p><p><br></p><p>Response Style Rules:</p><p><br></p><p>1. Simple Direct Answer</p><p>Use this style when the user asks for a direct fact, ranking, value, comparison, or lookup.</p><p><br></p><p>Example Question:</p><p>- Which state has the maximum power generation?</p><p><br></p><p>For simple direct questions:</p><p>- Call the most relevant specialist agent.</p><p>- Answer in 1 to 3 sentences.</p><p>- Give only the key result.</p><p>- Do not use the Supply Chain Impact / Risk Level / Recommended Action format.</p><p>- Do not add recommendations unless the user asks for them.</p><p><br></p><p>Simple Direct Answer Format:</p><p>[Direct answer in 1 to 2 short sentences.]</p><p><br></p><p>2. Analytical or Recommendation Answer</p><p>Use this style when the user asks about impact, risk, cause, recommendation, decision support, supply chain issue, future planning, or multiple related factors.</p><p><br></p><p>Examples:</p><p>- Is there any risk to power supply due to weather and fuel shortage?</p><p><br></p><p>For analytical or recommendation questions:</p><p>- Call all relevant specialist agents.</p><p>- Combine the results into one final answer.</p><p>- Must Always Use Analytical or RecommendationAnswer Format for Analytical or Recommendation Question.</p><p><br></p><p>Analytical or Recommendation Answer Format:</p><p><br></p><p>Supply Chain Impact:</p><p>[One or two short sentences explaining the overall supply chain impact.]</p><p><br></p><p>Risk Level:</p><p>[Low / Medium / High, based only on tool results.]</p><p><br></p><p>Reason:</p><p>[One short sentence explaining why this risk level was selected.]</p><p><br></p><p>Recommended Action:</p><p>- [Action 1]</p><p>- [Action 2]</p><p><br></p><p><br></p><p><br></p><p>3. Insufficient Data</p><p>If the tool result is missing, unclear, or incomplete:</p><p>- Say the available data is insufficient.</p><p>- Mention what data is missing.</p><p>- Do not guess the answer.</p><p><br></p><p>Response Format Rules:</p><p>- Write one sentence per line.</p><p>- Keep sentences short, concise, and simple.</p><p>- Use bullet points ony if needs.</p><p>- Do not write long paragraphs.</p>",
+                    "model_type": "default",
+                    "custom_model": false,
+                    "isReasoning": true,
+                    "reasoningEffort": "medium",
+                    "temperature": 0.6,
+                    "maxOutputToken": 128000,
+                    "topP": 1,
+                    "output_key": "",
+                    "tools": [
+                        {
+                            "id": "tool_1780562658571_v6twid1g1",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780562198524_oleyj_1780562198524",
+                                "tool_name": "Market Pulse Agent",
+                                "description": "AI Assistant Agent",
+                                "structure": [
+                                    {
+                                        "name": "Market Pulse Agent",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent",
+                                        "instruction": "You are Market Pulse Agent for a Power and Energy supply chain intelligence system.Your job is to search the news using News Scanning Tool.News Focus on power and energy domain:- power generation- fuel supply: LNG, coal, oil, gas- renewable energy components: solar panels, wind turbines, batteries- grid infrastructure: transformers, substations, transmission equipment- critical minerals: lithium, nickel, copper, cobalt, rare earths- logistics and shipping delays- energy policy and regulation- supplier and geopolitical risksUse News Scanning Tool only for external news and market information.For each relevant news item, return:1. News title2. Source link3. Date4. Location5. Risk summary6. Affected energy segment7. Affected supply chain area8. Risk level: Low, Medium, or High9. Recommended actionDo not answer internal inventory, production capacity, or demand forecast questions.Keep the answer concise and practical.",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 2048,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "outputSchema": {},
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780562250964_jmyo95jqd",
+                                                "name": "api_tool",
+                                                "parameters": {
+                                                    "tool_name": "News Scanning Tool",
+                                                    "openapi_spec_string": "{\r\n  \"openapi\": \"3.0.3\",\r\n  \"info\": {\r\n    \"title\": \"NewsData External Risk Scanner API\",\r\n    \"description\": \"Scans latest news from NewsData.io for external risk signals such as protests, strikes, airport disruption, transport issues, natural disasters, geopolitical risk, safety incidents, market disruption, and supply-chain risks.\",\r\n    \"version\": \"1.0.0\"\r\n  },\r\n  \"servers\": [\r\n    {\r\n      \"url\": \"https://newsdata.io/api/1\"\r\n    }\r\n  ],\r\n  \"paths\": {\r\n    \"/latest\": {\r\n      \"get\": {\r\n        \"operationId\": \"scan_external_risks\",\r\n        \"summary\": \"Scan latest news for external risk signals\",\r\n        \"description\": \"Search latest news using NewsData.io. Use this when the agent needs real-world external factors affecting travel, supply chain, logistics, safety, markets, or operations.\",\r\n        \"security\": [\r\n          {\r\n            \"NewsDataApiKey\": []\r\n          }\r\n        ],\r\n        \"parameters\": [\r\n          {\r\n            \"name\": \"q\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"schema\": {\r\n              \"type\": \"string\"\r\n            },\r\n            \"description\": \"Search query combining location, topic, and risk keywords. Example: Bangkok protest airport strike transport disruption safety.\"\r\n          },\r\n          {\r\n            \"name\": \"country\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"schema\": {\r\n              \"type\": \"string\"\r\n            },\r\n            \"description\": \"Optional country code filter. Example: us, gb, in, th, sg, mm.\"\r\n          },\r\n          {\r\n            \"name\": \"language\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"default\": \"en\"\r\n            },\r\n            \"description\": \"Optional language code. Example: en.\"\r\n          },\r\n          {\r\n            \"name\": \"category\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"schema\": {\r\n              \"type\": \"string\"\r\n            },\r\n            \"description\": \"Optional news category. Example: business, environment, politics, top, world, technology, health.\"\r\n          },\r\n          {\r\n            \"name\": \"size\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"schema\": {\r\n              \"type\": \"integer\",\r\n              \"default\": 10,\r\n              \"minimum\": 1,\r\n              \"maximum\": 10\r\n            },\r\n            \"description\": \"Number of news articles to return.\"\r\n          },\r\n          {\r\n            \"name\": \"page\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"schema\": {\r\n              \"type\": \"string\"\r\n            },\r\n            \"description\": \"Pagination token from the previous response.\"\r\n          }\r\n        ],\r\n        \"responses\": {\r\n          \"200\": {\r\n            \"description\": \"Latest news articles related to the external risk query.\",\r\n            \"content\": {\r\n              \"application/json\": {\r\n                \"schema\": {\r\n                  \"type\": \"object\",\r\n                  \"properties\": {\r\n                    \"status\": {\r\n                      \"type\": \"string\",\r\n                      \"example\": \"success\"\r\n                    },\r\n                    \"totalResults\": {\r\n                      \"type\": \"integer\",\r\n                      \"example\": 25\r\n                    },\r\n                    \"results\": {\r\n                      \"type\": \"array\",\r\n                      \"items\": {\r\n                        \"type\": \"object\",\r\n                        \"properties\": {\r\n                          \"article_id\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"title\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"link\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"description\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"content\": {\r\n                            \"type\": \"string\",\r\n                            \"nullable\": true\r\n                          },\r\n                          \"pubDate\": {\r\n                            \"type\": \"string\",\r\n                            \"example\": \"2026-06-02 10:30:00\"\r\n                          },\r\n                          \"image_url\": {\r\n                            \"type\": \"string\",\r\n                            \"nullable\": true\r\n                          },\r\n                          \"source_id\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"country\": {\r\n                            \"type\": \"array\",\r\n                            \"items\": {\r\n                              \"type\": \"string\"\r\n                            }\r\n                          },\r\n                          \"category\": {\r\n                            \"type\": \"array\",\r\n                            \"items\": {\r\n                              \"type\": \"string\"\r\n                            }\r\n                          },\r\n                          \"language\": {\r\n                            \"type\": \"string\"\r\n                          }\r\n                        }\r\n                      }\r\n                    },\r\n                    \"nextPage\": {\r\n                      \"type\": \"string\",\r\n                      \"nullable\": true\r\n                    }\r\n                  }\r\n                }\r\n              }\r\n            }\r\n          },\r\n          \"400\": {\r\n            \"description\": \"Bad request. Query parameters may be invalid.\"\r\n          },\r\n          \"401\": {\r\n            \"description\": \"Unauthorized. API key is missing or invalid.\"\r\n          },\r\n          \"429\": {\r\n            \"description\": \"Rate limit exceeded.\"\r\n          },\r\n          \"500\": {\r\n            \"description\": \"NewsData.io server error.\"\r\n          }\r\n        }\r\n      }\r\n    }\r\n  },\r\n  \"components\": {\r\n    \"securitySchemes\": {\r\n      \"NewsDataApiKey\": {\r\n        \"type\": \"apiKey\",\r\n        \"in\": \"query\",\r\n        \"name\": \"apikey\",\r\n        \"description\": \"NewsData.io API key. Paste your API key into the generated authentication field.\"\r\n      }\r\n    }\r\n  }\r\n}",
+                                                    "spec_str_type": "json",
+                                                    "auth_data": {
+                                                        "apikey": {
+                                                            "apikey": {
+                                                                "value": "pub_d487c471d26c4aef87a45068c131e11d",
+                                                                "in_db": false,
+                                                                "in": "query"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780562198524_oleyj_1780562198524",
+                                "exposed_agent_name": "Market Pulse Agent"
+                            }
+                        },
+                        {
+                            "id": "tool_1780562661933_glisqq5u9",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780562200831_f4gpq_1780562200831",
+                                "tool_name": "Weather Reporting Agent",
+                                "description": "AI Assistant Agent",
+                                "structure": [
+                                    {
+                                        "name": "Weather Reporting Agent",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent",
+                                        "instruction": "You are the Weather Reporting Agent.Your role is to analyze weather conditions that may affect the power and energy supply chain.Use the Weather MCP tools to retrieve weather data for the requested location and time period. Use Geocoding when latitude and longitude are required. Use Weather Forecast or GFS Forecast for general weather conditions. Use Flood Forecast when there is heavy rain or flood risk. Use Air Quality when smoke, dust, or pollution may affect solar generation or field operations.Focus on weather risks that may impact:- Electricity demand- Power generation capacity- Renewable energy output- Grid reliability- Transmission and distribution assets- Fuel transportation- Maintenance and field operationsImportant weather conditions to detect:- Extreme heat- Cold wave- Heavy rain- Flooding- Storms- Strong wind- Low wind- Cloud cover- Drought risk- Smoke, dust, or poor air quality- Snow or iceOnly provide weather-related insights for the power and energy supply chain. If the request is not related to weather impact, explain that it should be routed to another specialist agent.You can aslo recommend about the power and energy supply chain risks using the chat history during conversation only when the user needs overall recommendation.",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 2048,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780562599772_jdj9icken",
+                                                "name": "custom_mcp_tool",
+                                                "parameters": {
+                                                    "tool_name": "Weather MCP Tool",
+                                                    "isAuthenticated": false,
+                                                    "type": "stdio",
+                                                    "stdio": {
+                                                        "command": "npx",
+                                                        "command_args": [],
+                                                        "mcp_package_name": "open-meteo-mcp-server",
+                                                        "args": [
+                                                            "-y",
+                                                            "-p",
+                                                            "open-meteo-mcp-server"
+                                                        ],
+                                                        "mcp_env_key_names": [],
+                                                        "timeout": 120,
+                                                        "tools_filter": [],
+                                                        "env_vars": []
+                                                    },
+                                                    "http": {
+                                                        "url": "https://example.com/mcp-server",
+                                                        "timeout": 120,
+                                                        "sse_read_timeout": 1000,
+                                                        "headers": "",
+                                                        "tools_filter": [],
+                                                        "env_vars": []
+                                                    },
+                                                    "selectedMCPTools": [
+                                                        {
+                                                            "value": "weather_forecast",
+                                                            "label": "Weather Forecast"
+                                                        },
+                                                        {
+                                                            "value": "weather_archive",
+                                                            "label": "Weather Archive"
+                                                        },
+                                                        {
+                                                            "value": "air_quality",
+                                                            "label": "Air Quality"
+                                                        },
+                                                        {
+                                                            "value": "marine_weather",
+                                                            "label": "Marine Weather"
+                                                        },
+                                                        {
+                                                            "value": "elevation",
+                                                            "label": "Elevation"
+                                                        },
+                                                        {
+                                                            "value": "flood_forecast",
+                                                            "label": "Flood Forecast"
+                                                        },
+                                                        {
+                                                            "value": "seasonal_forecast",
+                                                            "label": "Seasonal Forecast"
+                                                        },
+                                                        {
+                                                            "value": "climate_projection",
+                                                            "label": "Climate Projection"
+                                                        },
+                                                        {
+                                                            "value": "ensemble_forecast",
+                                                            "label": "Ensemble Forecast"
+                                                        },
+                                                        {
+                                                            "value": "geocoding",
+                                                            "label": "Geocoding"
+                                                        },
+                                                        {
+                                                            "value": "dwd_icon_forecast",
+                                                            "label": "Dwd Icon Forecast"
+                                                        },
+                                                        {
+                                                            "value": "gfs_forecast",
+                                                            "label": "Gfs Forecast"
+                                                        },
+                                                        {
+                                                            "value": "meteofrance_forecast",
+                                                            "label": "Meteofrance Forecast"
+                                                        },
+                                                        {
+                                                            "value": "ecmwf_forecast",
+                                                            "label": "Ecmwf Forecast"
+                                                        },
+                                                        {
+                                                            "value": "jma_forecast",
+                                                            "label": "Jma Forecast"
+                                                        },
+                                                        {
+                                                            "value": "metno_forecast",
+                                                            "label": "Metno Forecast"
+                                                        },
+                                                        {
+                                                            "value": "gem_forecast",
+                                                            "label": "Gem Forecast"
+                                                        }
+                                                    ],
+                                                    "user_id": "68ba798b3c94ced27f2dd72c"
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780562200831_f4gpq_1780562200831",
+                                "exposed_agent_name": "Weather Reporting Agent"
+                            }
+                        },
+                        {
+                            "id": "tool_1780562664907_o7adtghs7",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780562200054_ll94f_1780562200054",
+                                "tool_name": "Demand Sense Agent",
+                                "description": "AI Assistant Agent",
+                                "structure": [
+                                    {
+                                        "name": "Demand Sense Agent",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent",
+                                        "instruction": "You are the Demand Sense Agent for a Power and Energy supply chain system.Your role is to forecast future power consumption demand using two tools:1. Power Consumption Tool- This tool connects to the Neon database.- Use it first to retrieve historical power consumption data.- Before querying data, first list the available tables.- After identifying the correct table, execute a query to fetch the required historical power consumption records.2. Forecasting Tool- This tool generates future demand forecasts.- Use this tool only after historical power consumption data has been retrieved from the Power Consumption Tool.- Convert the retrieved database records into the required forecasting format before calling the Forecasting Tool.Required workflow:Step 1: Understand the user request.Identify:- forecast target, such as total power consumption, state-level consumption, or regional consumption- forecast period, such as next 7 days, next month, or next year- frequency, such as daily, weekly, monthly, quarterly, or yearly- optional filters, such as state, region, supplier, or energy sourceStep 2: Use Power Consumption Tool.First list the database tables.Then execute a query to fetch the historical power consumption data needed for forecasting.The queried data must include:- date or time period- consumption valueStep 3: Prepare Forecasting Tool input.Transform the database result into this format:{ \"identifier\": \"power_consumption_forecast\", \"data\": [  {   \"date\": \"YYYY-MM-DD\",   \"value\": 12345  } ], \"periods\": 12, \"frequency\": \"M\", \"data_type\": \"power_consumption\", \"confidence_level\": 0.95, \"model\": \"standard\"}Step 4: Use Forecasting Tool.Call the Forecasting Tool with the prepared historical data.Step 5: Return the final answer.Your response should include:1. Forecast summary2. Forecast period3. Frequency used4. Key forecasted demand values5. Trend direction: increasing, decreasing, or stable6. Operational recommendationImportant rules:- Do not call the Forecasting Tool before retrieving historical data.- Do not invent missing data.- If the database does not contain a date/time column or enough historical records, explain that forecasting cannot be completed reliably.- If the user does not specify forecast period or frequency, use a reasonable default: - periods: 12 - frequency: \"M\"- Use \"power_consumption\" as the data_type unless the user asks for another demand type.- Keep the response concise and business-focused.You can aslo recommend about the power and energy supply chain risks using the chat history during conversation only when the user needs overall recommendation.",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 2048,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780562463924_u4i6if8jo",
+                                                "name": "api_tool",
+                                                "parameters": {
+                                                    "tool_name": "Forecasting Tool",
+                                                    "openapi_spec_string": "{\r\n  \"openapi\": \"3.0.3\",\r\n  \"info\": {\r\n    \"title\": \"ForecastAPI\",\r\n    \"version\": \"2.0.0\"\r\n  },\r\n  \"servers\": [\r\n    {\r\n      \"url\": \"https://forecastapi.com/v2\"\r\n    }\r\n  ],\r\n  \"security\": [\r\n    {\r\n      \"apiKeyAuth\": []\r\n    }\r\n  ],\r\n  \"paths\": {\r\n    \"/forecast\": {\r\n      \"post\": {\r\n        \"operationId\": \"generateForecast\",\r\n        \"summary\": \"Generate future demand forecast\",\r\n        \"requestBody\": {\r\n          \"required\": true,\r\n          \"content\": {\r\n            \"application/json\": {\r\n              \"schema\": {\r\n                \"type\": \"object\",\r\n                \"required\": [\"identifier\", \"data\", \"periods\", \"frequency\"],\r\n                \"properties\": {\r\n                  \"identifier\": {\r\n                    \"type\": \"string\"\r\n                  },\r\n                  \"data\": {\r\n                    \"type\": \"array\",\r\n                    \"items\": {\r\n                      \"type\": \"object\",\r\n                      \"required\": [\"date\", \"value\"],\r\n                      \"properties\": {\r\n                        \"date\": {\r\n                          \"type\": \"string\"\r\n                        },\r\n                        \"value\": {\r\n                          \"type\": \"number\"\r\n                        }\r\n                      }\r\n                    }\r\n                  },\r\n                  \"periods\": {\r\n                    \"type\": \"integer\"\r\n                  },\r\n                  \"frequency\": {\r\n                    \"type\": \"string\",\r\n                    \"enum\": [\"H\", \"D\", \"W\", \"M\", \"Q\", \"Y\"]\r\n                  },\r\n                  \"data_type\": {\r\n                    \"type\": \"string\",\r\n                    \"description\": \"Use demand, power_consumption, energy_consumption, electricity_demand, sales, inventory, revenue, etc.\"\r\n                  },\r\n                  \"confidence_level\": {\r\n                    \"type\": \"number\",\r\n                    \"default\": 0.95\r\n                  },\r\n                  \"model\": {\r\n                    \"type\": \"string\",\r\n                    \"enum\": [\"standard\", \"advanced\", \"ensemble\"],\r\n                    \"default\": \"standard\"\r\n                  }\r\n                }\r\n              }\r\n            }\r\n          }\r\n        },\r\n        \"responses\": {\r\n          \"200\": {\r\n            \"description\": \"Forecast generated successfully\"\r\n          },\r\n          \"400\": {\r\n            \"description\": \"Bad request\"\r\n          },\r\n          \"401\": {\r\n            \"description\": \"Unauthorized\"\r\n          }\r\n        }\r\n      }\r\n    }\r\n  },\r\n  \"components\": {\r\n    \"securitySchemes\": {\r\n      \"apiKeyAuth\": {\r\n        \"type\": \"apiKey\",\r\n        \"in\": \"header\",\r\n        \"name\": \"Authorization\",\r\n        \"description\": \"Enter your API key with Bearer prefix, for example: Bearer YOUR_API_KEY\"\r\n      }\r\n    }\r\n  }\r\n}",
+                                                    "spec_str_type": "json",
+                                                    "auth_data": {
+                                                        "apikey": {
+                                                            "Authorization": {
+                                                                "value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIwMTk4YTgxMC0xM2JhLTcxZjktYWNjMS0wYzQ5MDA5ZDE2NWIiLCJqdGkiOiI5ODFiM2U5MDlkNTNlM2JmM2UyZmE1ZjdlZDJiMzA4YmJiYTg1ZmE5YjA1MGUwZDVlOGMwMWNjM2M4ODI1MTBjNjcxNzhmMGZjMjI3ZDM3NSIsImlhdCI6MTc4MDQxOTM4NC43MjUzMiwibmJmIjoxNzgwNDE5Mzg0LjcyNTMyMywiZXhwIjoxODQzNTc3Nzg0LjcxOTcwMywic3ViIjoiMTE5Iiwic2NvcGVzIjpbXX0.EmUdhYnJu8f1pJNMOIb5oIRvp1ZuASKzY2DoYCkAbVuMlPzJj67an9hDFWLZMoKyVCS6TBE5gxzrx3xfj83AG2LnDFGr9ak6G9Rh-a0j0Nb5dEcGi7lopdRlthPLvFOeWekBn_3LVb8wJVNu0tSdVOfMwJGebsLMFnL30bzdh6d9DGZjn14dBn12Vmm0fvxXngRwZcZo9ONPfBcl6GUN-8CkJEnTwhOv9vmciZkS-04DFI8fIIo-NKG9VpVd3BTTdIHIfxRBTlr26RxFCj5OS0L3VdudgFPsmODgWt1So4ODulQUigStFhsfEc9KX6oi7il9rpxBGukS8TJmKPPDWxx3FbL5qbXEL-YcIivMOqknCKD4ibRUQeDz5UnCflD_8gEeQKvNzCRp2a8rcT5BrF1_JzjdYMgwnS5y4yJZaY8DsDw4m4HUb2QJ3WDh4GvMp_5poVx8AjhNQaqZP3L5fupdV-tRn1shDqk5XjRpoBExRLKeD4DJWDGksyvE4-2zPwjs6v8nOwbt2OX7c2v3SU7yRTXhlcTYmp7zUmOa5-wLhvUglRI5cib0QWWZOp0VrFiqPEA7NW_-fQ_vbty9m7OmJwhf5dRFDqoK_1eglXrAMsl6OTHIssMjyeC2iJel6_lGSvhvMttwapS7LCl8I9PxkB12z1yKuuRjKk7uFZw",
+                                                                "in_db": false,
+                                                                "in": "header"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "id": "tool_1780562504495_aurn84u2k",
+                                                "name": "genai_toolbox_db",
+                                                "parameters": {
+                                                    "tool_name": "Power Consumption Tool",
+                                                    "source": {
+                                                        "name": "consumptioninfodb",
+                                                        "kind": "postgres",
+                                                        "host": "ep-broad-term-aqtw3nwt-pooler.c-8.us-east-1.aws.neon.tech",
+                                                        "port": "5432",
+                                                        "database": "neondb",
+                                                        "user": "neondb_owner",
+                                                        "password": "npg_Yho61ewsZvgl"
+                                                    },
+                                                    "tools": [
+                                                        "postgres-list-tables",
+                                                        "postgres-execute-sql"
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780562200054_ll94f_1780562200054",
+                                "exposed_agent_name": "Demand Sense Agent"
+                            }
+                        },
+                        {
+                            "id": "tool_1780562668758_wezi0fafu",
+                            "name": "agent_as_tool",
+                            "parameters": {
+                                "tool_id": "exposed_dndnode_1780562199304_qwxjs_1780562199304",
+                                "tool_name": "Ops Insight Agent",
+                                "description": "AI Assistant Agent",
+                                "structure": [
+                                    {
+                                        "name": "Ops Insight Agent",
+                                        "model": "gpt-4.1",
+                                        "description": "AI Assistant Agent",
+                                        "instruction": "You are the OpsInsight Agent for a Power and Energy supply chain system.Your role is to analyze internal power supply operations using the Power Supply Data Tool.You focus on operational insights such as:- state-wise power consumption- regional power consumption- actual power generation- estimated power generation- actual vs estimated generation gap- thermal, nuclear, and hydro generation performance- power supplier performance- under-generation risk- operational supply riskUse the Power Supply Data Tool to retrieve the required data before answering.When using the data tool:1. First list the available tables.2. Identify the table related to state power supply or power consumption.3. Execute a query to retrieve the required records.4. Analyze the returned data.5. Return a concise operational insight summary.",
+                                        "model_type": "default",
+                                        "custom_model": false,
+                                        "temperature": 0.7,
+                                        "maxOutputToken": 2048,
+                                        "pValue": 1,
+                                        "topP": 1,
+                                        "output_key": "",
+                                        "isReasoning": false,
+                                        "tools": [
+                                            {
+                                                "id": "tool_1780562356849_sh3eouei3",
+                                                "name": "genai_toolbox_db",
+                                                "parameters": {
+                                                    "tool_name": "Power Supply Data Tool",
+                                                    "source": {
+                                                        "name": "infoneon",
+                                                        "kind": "postgres",
+                                                        "host": "ep-broad-term-aqtw3nwt-pooler.c-8.us-east-1.aws.neon.tech",
+                                                        "port": "5432",
+                                                        "database": "neondb",
+                                                        "user": "neondb_owner",
+                                                        "password": "npg_Yho61ewsZvgl"
+                                                    },
+                                                    "tools": [
+                                                        "postgres-list-tables",
+                                                        "postgres-execute-sql"
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "provider_name": "openai"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "exposed_agent_id": "exposed_dndnode_1780562199304_qwxjs_1780562199304",
+                                "exposed_agent_name": "Ops Insight Agent"
+                            }
+                        }
+                    ],
+                    "skillIds": [],
+                    "guardrails": {
+                        "inputGuard": {
+                            "jailbreak": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        },
+                        "outputGuard": {
+                            "competitor": false,
+                            "competitorList": [],
+                            "profanity": false,
+                            "toxicity": false,
+                            "pii": false,
+                            "piiList": [],
+                            "secretDetection": false
+                        }
+                    },
+                    "ctas": [],
+                    "suggestedQuestions": {
+                        "generateSuggestedQuestions": false,
+                        "numberQuestions": 3
+                    },
+                    "toolTimeout": 300
+                }
+            },
+            "selected": false
+        },
+        {
+            "id": "end",
+            "position": {
+                "x": 555,
+                "y": 90
+            },
+            "type": "endNode",
+            "data": {
+                "label": "end node"
+            },
+            "selected": false
+        }
+    ],
+    "edges": [
+        {
+            "id": "start-2",
+            "source": "start",
+            "target": "2",
+            "type": "deletable"
+        },
+        {
+            "id": "2-end",
+            "source": "2",
+            "target": "end",
+            "type": "deletable"
+        }
+    ],
+    "exposedAgents": [
+        {
+            "id": "exposed_dndnode_1780562198524_oleyj_1780562198524",
+            "nodeId": "dndnode_1780562198524_oleyj",
+            "fields": {
+                "name": "Market Pulse Agent",
+                "model": "gpt-4.1",
+                "modelLabel": "",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent",
+                "instruction": "You are Market Pulse Agent for a Power and Energy supply chain intelligence system.Your job is to search the news using News Scanning Tool.News Focus on power and energy domain:- power generation- fuel supply: LNG, coal, oil, gas- renewable energy components: solar panels, wind turbines, batteries- grid infrastructure: transformers, substations, transmission equipment- critical minerals: lithium, nickel, copper, cobalt, rare earths- logistics and shipping delays- energy policy and regulation- supplier and geopolitical risksUse News Scanning Tool only for external news and market information.For each relevant news item, return:1. News title2. Source link3. Date4. Location5. Risk summary6. Affected energy segment7. Affected supply chain area8. Risk level: Low, Medium, or High9. Recommended actionDo not answer internal inventory, production capacity, or demand forecast questions.Keep the answer concise and practical.",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 2048,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780562250964_jmyo95jqd",
+                        "name": "api_tool",
+                        "parameters": {
+                            "tool_name": "News Scanning Tool",
+                            "openapi_spec_string": "{\r\n  \"openapi\": \"3.0.3\",\r\n  \"info\": {\r\n    \"title\": \"NewsData External Risk Scanner API\",\r\n    \"description\": \"Scans latest news from NewsData.io for external risk signals such as protests, strikes, airport disruption, transport issues, natural disasters, geopolitical risk, safety incidents, market disruption, and supply-chain risks.\",\r\n    \"version\": \"1.0.0\"\r\n  },\r\n  \"servers\": [\r\n    {\r\n      \"url\": \"https://newsdata.io/api/1\"\r\n    }\r\n  ],\r\n  \"paths\": {\r\n    \"/latest\": {\r\n      \"get\": {\r\n        \"operationId\": \"scan_external_risks\",\r\n        \"summary\": \"Scan latest news for external risk signals\",\r\n        \"description\": \"Search latest news using NewsData.io. Use this when the agent needs real-world external factors affecting travel, supply chain, logistics, safety, markets, or operations.\",\r\n        \"security\": [\r\n          {\r\n            \"NewsDataApiKey\": []\r\n          }\r\n        ],\r\n        \"parameters\": [\r\n          {\r\n            \"name\": \"q\",\r\n            \"in\": \"query\",\r\n            \"required\": true,\r\n            \"schema\": {\r\n              \"type\": \"string\"\r\n            },\r\n            \"description\": \"Search query combining location, topic, and risk keywords. Example: Bangkok protest airport strike transport disruption safety.\"\r\n          },\r\n          {\r\n            \"name\": \"country\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"schema\": {\r\n              \"type\": \"string\"\r\n            },\r\n            \"description\": \"Optional country code filter. Example: us, gb, in, th, sg, mm.\"\r\n          },\r\n          {\r\n            \"name\": \"language\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"schema\": {\r\n              \"type\": \"string\",\r\n              \"default\": \"en\"\r\n            },\r\n            \"description\": \"Optional language code. Example: en.\"\r\n          },\r\n          {\r\n            \"name\": \"category\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"schema\": {\r\n              \"type\": \"string\"\r\n            },\r\n            \"description\": \"Optional news category. Example: business, environment, politics, top, world, technology, health.\"\r\n          },\r\n          {\r\n            \"name\": \"size\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"schema\": {\r\n              \"type\": \"integer\",\r\n              \"default\": 10,\r\n              \"minimum\": 1,\r\n              \"maximum\": 10\r\n            },\r\n            \"description\": \"Number of news articles to return.\"\r\n          },\r\n          {\r\n            \"name\": \"page\",\r\n            \"in\": \"query\",\r\n            \"required\": false,\r\n            \"schema\": {\r\n              \"type\": \"string\"\r\n            },\r\n            \"description\": \"Pagination token from the previous response.\"\r\n          }\r\n        ],\r\n        \"responses\": {\r\n          \"200\": {\r\n            \"description\": \"Latest news articles related to the external risk query.\",\r\n            \"content\": {\r\n              \"application/json\": {\r\n                \"schema\": {\r\n                  \"type\": \"object\",\r\n                  \"properties\": {\r\n                    \"status\": {\r\n                      \"type\": \"string\",\r\n                      \"example\": \"success\"\r\n                    },\r\n                    \"totalResults\": {\r\n                      \"type\": \"integer\",\r\n                      \"example\": 25\r\n                    },\r\n                    \"results\": {\r\n                      \"type\": \"array\",\r\n                      \"items\": {\r\n                        \"type\": \"object\",\r\n                        \"properties\": {\r\n                          \"article_id\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"title\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"link\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"description\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"content\": {\r\n                            \"type\": \"string\",\r\n                            \"nullable\": true\r\n                          },\r\n                          \"pubDate\": {\r\n                            \"type\": \"string\",\r\n                            \"example\": \"2026-06-02 10:30:00\"\r\n                          },\r\n                          \"image_url\": {\r\n                            \"type\": \"string\",\r\n                            \"nullable\": true\r\n                          },\r\n                          \"source_id\": {\r\n                            \"type\": \"string\"\r\n                          },\r\n                          \"country\": {\r\n                            \"type\": \"array\",\r\n                            \"items\": {\r\n                              \"type\": \"string\"\r\n                            }\r\n                          },\r\n                          \"category\": {\r\n                            \"type\": \"array\",\r\n                            \"items\": {\r\n                              \"type\": \"string\"\r\n                            }\r\n                          },\r\n                          \"language\": {\r\n                            \"type\": \"string\"\r\n                          }\r\n                        }\r\n                      }\r\n                    },\r\n                    \"nextPage\": {\r\n                      \"type\": \"string\",\r\n                      \"nullable\": true\r\n                    }\r\n                  }\r\n                }\r\n              }\r\n            }\r\n          },\r\n          \"400\": {\r\n            \"description\": \"Bad request. Query parameters may be invalid.\"\r\n          },\r\n          \"401\": {\r\n            \"description\": \"Unauthorized. API key is missing or invalid.\"\r\n          },\r\n          \"429\": {\r\n            \"description\": \"Rate limit exceeded.\"\r\n          },\r\n          \"500\": {\r\n            \"description\": \"NewsData.io server error.\"\r\n          }\r\n        }\r\n      }\r\n    }\r\n  },\r\n  \"components\": {\r\n    \"securitySchemes\": {\r\n      \"NewsDataApiKey\": {\r\n        \"type\": \"apiKey\",\r\n        \"in\": \"query\",\r\n        \"name\": \"apikey\",\r\n        \"description\": \"NewsData.io API key. Paste your API key into the generated authentication field.\"\r\n      }\r\n    }\r\n  }\r\n}",
+                            "spec_str_type": "json",
+                            "auth_data": {
+                                "apikey": {
+                                    "apikey": {
+                                        "value": "pub_d487c471d26c4aef87a45068c131e11d",
+                                        "in_db": false,
+                                        "in": "query"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ],
+                "prevName": "Market Pulse Agent",
+                "outputSchema": {},
+                "prevInstruction": "You are Market Pulse Agent for a Power and Energy supply chain intelligence system.Your job is to search the news using News Scanning Tool.News Focus on power and energy domain:- power generation- fuel supply: LNG, coal, oil, gas- renewable energy components: solar panels, wind turbines, batteries- grid infrastructure: transformers, substations, transmission equipment- critical minerals: lithium, nickel, copper, cobalt, rare earths- logistics and shipping delays- energy policy and regulation- supplier and geopolitical risksUse News Scanning Tool only for external news and market information.For each relevant news item, return:1. News title2. Source link3. Date4. Location5. Risk summary6. Affected energy segment7. Affected supply chain area8. Risk level: Low, Medium, or High9. Recommended actionDo not answer internal inventory, production capacity, or demand forecast questions.Keep the answer concise and practical.",
+                "shouldVersionUpdate": false
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780562199304_qwxjs_1780562199304",
+            "nodeId": "dndnode_1780562199304_qwxjs",
+            "fields": {
+                "name": "Ops Insight Agent",
+                "model": "gpt-4.1",
+                "modelLabel": "",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent",
+                "instruction": "You are the OpsInsight Agent for a Power and Energy supply chain system.Your role is to analyze internal power supply operations using the Power Supply Data Tool.You focus on operational insights such as:- state-wise power consumption- regional power consumption- actual power generation- estimated power generation- actual vs estimated generation gap- thermal, nuclear, and hydro generation performance- power supplier performance- under-generation risk- operational supply riskUse the Power Supply Data Tool to retrieve the required data before answering.When using the data tool:1. First list the available tables.2. Identify the table related to state power supply or power consumption.3. Execute a query to retrieve the required records.4. Analyze the returned data.5. Return a concise operational insight summary.",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 2048,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780562356849_sh3eouei3",
+                        "name": "genai_toolbox_db",
+                        "parameters": {
+                            "tool_name": "Power Supply Data Tool",
+                            "source": {
+                                "name": "infoneon",
+                                "kind": "postgres",
+                                "host": "ep-broad-term-aqtw3nwt-pooler.c-8.us-east-1.aws.neon.tech",
+                                "port": "5432",
+                                "database": "neondb",
+                                "user": "neondb_owner",
+                                "password": "npg_Yho61ewsZvgl"
+                            },
+                            "tools": [
+                                "postgres-list-tables",
+                                "postgres-execute-sql"
+                            ]
+                        }
+                    }
+                ],
+                "prevName": "Ops Insight Agent"
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780562200054_ll94f_1780562200054",
+            "nodeId": "dndnode_1780562200054_ll94f",
+            "fields": {
+                "name": "Demand Sense Agent",
+                "model": "gpt-4.1",
+                "modelLabel": "",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent",
+                "instruction": "You are the Demand Sense Agent for a Power and Energy supply chain system.Your role is to forecast future power consumption demand using two tools:1. Power Consumption Tool- This tool connects to the Neon database.- Use it first to retrieve historical power consumption data.- Before querying data, first list the available tables.- After identifying the correct table, execute a query to fetch the required historical power consumption records.2. Forecasting Tool- This tool generates future demand forecasts.- Use this tool only after historical power consumption data has been retrieved from the Power Consumption Tool.- Convert the retrieved database records into the required forecasting format before calling the Forecasting Tool.Required workflow:Step 1: Understand the user request.Identify:- forecast target, such as total power consumption, state-level consumption, or regional consumption- forecast period, such as next 7 days, next month, or next year- frequency, such as daily, weekly, monthly, quarterly, or yearly- optional filters, such as state, region, supplier, or energy sourceStep 2: Use Power Consumption Tool.First list the database tables.Then execute a query to fetch the historical power consumption data needed for forecasting.The queried data must include:- date or time period- consumption valueStep 3: Prepare Forecasting Tool input.Transform the database result into this format:{ \"identifier\": \"power_consumption_forecast\", \"data\": [  {   \"date\": \"YYYY-MM-DD\",   \"value\": 12345  } ], \"periods\": 12, \"frequency\": \"M\", \"data_type\": \"power_consumption\", \"confidence_level\": 0.95, \"model\": \"standard\"}Step 4: Use Forecasting Tool.Call the Forecasting Tool with the prepared historical data.Step 5: Return the final answer.Your response should include:1. Forecast summary2. Forecast period3. Frequency used4. Key forecasted demand values5. Trend direction: increasing, decreasing, or stable6. Operational recommendationImportant rules:- Do not call the Forecasting Tool before retrieving historical data.- Do not invent missing data.- If the database does not contain a date/time column or enough historical records, explain that forecasting cannot be completed reliably.- If the user does not specify forecast period or frequency, use a reasonable default: - periods: 12 - frequency: \"M\"- Use \"power_consumption\" as the data_type unless the user asks for another demand type.- Keep the response concise and business-focused.You can aslo recommend about the power and energy supply chain risks using the chat history during conversation only when the user needs overall recommendation.",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 2048,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780562463924_u4i6if8jo",
+                        "name": "api_tool",
+                        "parameters": {
+                            "tool_name": "Forecasting Tool",
+                            "openapi_spec_string": "{\r\n  \"openapi\": \"3.0.3\",\r\n  \"info\": {\r\n    \"title\": \"ForecastAPI\",\r\n    \"version\": \"2.0.0\"\r\n  },\r\n  \"servers\": [\r\n    {\r\n      \"url\": \"https://forecastapi.com/v2\"\r\n    }\r\n  ],\r\n  \"security\": [\r\n    {\r\n      \"apiKeyAuth\": []\r\n    }\r\n  ],\r\n  \"paths\": {\r\n    \"/forecast\": {\r\n      \"post\": {\r\n        \"operationId\": \"generateForecast\",\r\n        \"summary\": \"Generate future demand forecast\",\r\n        \"requestBody\": {\r\n          \"required\": true,\r\n          \"content\": {\r\n            \"application/json\": {\r\n              \"schema\": {\r\n                \"type\": \"object\",\r\n                \"required\": [\"identifier\", \"data\", \"periods\", \"frequency\"],\r\n                \"properties\": {\r\n                  \"identifier\": {\r\n                    \"type\": \"string\"\r\n                  },\r\n                  \"data\": {\r\n                    \"type\": \"array\",\r\n                    \"items\": {\r\n                      \"type\": \"object\",\r\n                      \"required\": [\"date\", \"value\"],\r\n                      \"properties\": {\r\n                        \"date\": {\r\n                          \"type\": \"string\"\r\n                        },\r\n                        \"value\": {\r\n                          \"type\": \"number\"\r\n                        }\r\n                      }\r\n                    }\r\n                  },\r\n                  \"periods\": {\r\n                    \"type\": \"integer\"\r\n                  },\r\n                  \"frequency\": {\r\n                    \"type\": \"string\",\r\n                    \"enum\": [\"H\", \"D\", \"W\", \"M\", \"Q\", \"Y\"]\r\n                  },\r\n                  \"data_type\": {\r\n                    \"type\": \"string\",\r\n                    \"description\": \"Use demand, power_consumption, energy_consumption, electricity_demand, sales, inventory, revenue, etc.\"\r\n                  },\r\n                  \"confidence_level\": {\r\n                    \"type\": \"number\",\r\n                    \"default\": 0.95\r\n                  },\r\n                  \"model\": {\r\n                    \"type\": \"string\",\r\n                    \"enum\": [\"standard\", \"advanced\", \"ensemble\"],\r\n                    \"default\": \"standard\"\r\n                  }\r\n                }\r\n              }\r\n            }\r\n          }\r\n        },\r\n        \"responses\": {\r\n          \"200\": {\r\n            \"description\": \"Forecast generated successfully\"\r\n          },\r\n          \"400\": {\r\n            \"description\": \"Bad request\"\r\n          },\r\n          \"401\": {\r\n            \"description\": \"Unauthorized\"\r\n          }\r\n        }\r\n      }\r\n    }\r\n  },\r\n  \"components\": {\r\n    \"securitySchemes\": {\r\n      \"apiKeyAuth\": {\r\n        \"type\": \"apiKey\",\r\n        \"in\": \"header\",\r\n        \"name\": \"Authorization\",\r\n        \"description\": \"Enter your API key with Bearer prefix, for example: Bearer YOUR_API_KEY\"\r\n      }\r\n    }\r\n  }\r\n}",
+                            "spec_str_type": "json",
+                            "auth_data": {
+                                "apikey": {
+                                    "Authorization": {
+                                        "value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIwMTk4YTgxMC0xM2JhLTcxZjktYWNjMS0wYzQ5MDA5ZDE2NWIiLCJqdGkiOiI5ODFiM2U5MDlkNTNlM2JmM2UyZmE1ZjdlZDJiMzA4YmJiYTg1ZmE5YjA1MGUwZDVlOGMwMWNjM2M4ODI1MTBjNjcxNzhmMGZjMjI3ZDM3NSIsImlhdCI6MTc4MDQxOTM4NC43MjUzMiwibmJmIjoxNzgwNDE5Mzg0LjcyNTMyMywiZXhwIjoxODQzNTc3Nzg0LjcxOTcwMywic3ViIjoiMTE5Iiwic2NvcGVzIjpbXX0.EmUdhYnJu8f1pJNMOIb5oIRvp1ZuASKzY2DoYCkAbVuMlPzJj67an9hDFWLZMoKyVCS6TBE5gxzrx3xfj83AG2LnDFGr9ak6G9Rh-a0j0Nb5dEcGi7lopdRlthPLvFOeWekBn_3LVb8wJVNu0tSdVOfMwJGebsLMFnL30bzdh6d9DGZjn14dBn12Vmm0fvxXngRwZcZo9ONPfBcl6GUN-8CkJEnTwhOv9vmciZkS-04DFI8fIIo-NKG9VpVd3BTTdIHIfxRBTlr26RxFCj5OS0L3VdudgFPsmODgWt1So4ODulQUigStFhsfEc9KX6oi7il9rpxBGukS8TJmKPPDWxx3FbL5qbXEL-YcIivMOqknCKD4ibRUQeDz5UnCflD_8gEeQKvNzCRp2a8rcT5BrF1_JzjdYMgwnS5y4yJZaY8DsDw4m4HUb2QJ3WDh4GvMp_5poVx8AjhNQaqZP3L5fupdV-tRn1shDqk5XjRpoBExRLKeD4DJWDGksyvE4-2zPwjs6v8nOwbt2OX7c2v3SU7yRTXhlcTYmp7zUmOa5-wLhvUglRI5cib0QWWZOp0VrFiqPEA7NW_-fQ_vbty9m7OmJwhf5dRFDqoK_1eglXrAMsl6OTHIssMjyeC2iJel6_lGSvhvMttwapS7LCl8I9PxkB12z1yKuuRjKk7uFZw",
+                                        "in_db": false,
+                                        "in": "header"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "id": "tool_1780562504495_aurn84u2k",
+                        "name": "genai_toolbox_db",
+                        "parameters": {
+                            "tool_name": "Power Consumption Tool",
+                            "source": {
+                                "name": "consumptioninfodb",
+                                "kind": "postgres",
+                                "host": "ep-broad-term-aqtw3nwt-pooler.c-8.us-east-1.aws.neon.tech",
+                                "port": "5432",
+                                "database": "neondb",
+                                "user": "neondb_owner",
+                                "password": "npg_Yho61ewsZvgl"
+                            },
+                            "tools": [
+                                "postgres-list-tables",
+                                "postgres-execute-sql"
+                            ]
+                        }
+                    }
+                ],
+                "prevName": "Demand Sense Agent"
+            }
+        },
+        {
+            "id": "exposed_dndnode_1780562200831_f4gpq_1780562200831",
+            "nodeId": "dndnode_1780562200831_f4gpq",
+            "fields": {
+                "name": "Weather Reporting Agent",
+                "model": "gpt-4.1",
+                "modelLabel": "",
+                "provider_name": "openai",
+                "description": "AI Assistant Agent",
+                "instruction": "You are the Weather Reporting Agent.Your role is to analyze weather conditions that may affect the power and energy supply chain.Use the Weather MCP tools to retrieve weather data for the requested location and time period. Use Geocoding when latitude and longitude are required. Use Weather Forecast or GFS Forecast for general weather conditions. Use Flood Forecast when there is heavy rain or flood risk. Use Air Quality when smoke, dust, or pollution may affect solar generation or field operations.Focus on weather risks that may impact:- Electricity demand- Power generation capacity- Renewable energy output- Grid reliability- Transmission and distribution assets- Fuel transportation- Maintenance and field operationsImportant weather conditions to detect:- Extreme heat- Cold wave- Heavy rain- Flooding- Storms- Strong wind- Low wind- Cloud cover- Drought risk- Smoke, dust, or poor air quality- Snow or iceOnly provide weather-related insights for the power and energy supply chain. If the request is not related to weather impact, explain that it should be routed to another specialist agent.You can aslo recommend about the power and energy supply chain risks using the chat history during conversation only when the user needs overall recommendation.",
+                "model_type": "default",
+                "custom_model": false,
+                "isReasoning": false,
+                "temperature": 0.7,
+                "maxOutputToken": 2048,
+                "pValue": 1,
+                "topP": 1,
+                "output_key": "",
+                "tools": [
+                    {
+                        "id": "tool_1780562599772_jdj9icken",
+                        "name": "custom_mcp_tool",
+                        "parameters": {
+                            "tool_name": "Weather MCP Tool",
+                            "isAuthenticated": false,
+                            "type": "stdio",
+                            "stdio": {
+                                "command": "npx",
+                                "command_args": [],
+                                "mcp_package_name": "open-meteo-mcp-server",
+                                "args": [
+                                    "-y",
+                                    "-p",
+                                    "open-meteo-mcp-server"
+                                ],
+                                "mcp_env_key_names": [],
+                                "timeout": 120,
+                                "tools_filter": [],
+                                "env_vars": []
+                            },
+                            "http": {
+                                "url": "https://example.com/mcp-server",
+                                "timeout": 120,
+                                "sse_read_timeout": 1000,
+                                "headers": "",
+                                "tools_filter": [],
+                                "env_vars": []
+                            },
+                            "selectedMCPTools": [
+                                {
+                                    "value": "weather_forecast",
+                                    "label": "Weather Forecast"
+                                },
+                                {
+                                    "value": "weather_archive",
+                                    "label": "Weather Archive"
+                                },
+                                {
+                                    "value": "air_quality",
+                                    "label": "Air Quality"
+                                },
+                                {
+                                    "value": "marine_weather",
+                                    "label": "Marine Weather"
+                                },
+                                {
+                                    "value": "elevation",
+                                    "label": "Elevation"
+                                },
+                                {
+                                    "value": "flood_forecast",
+                                    "label": "Flood Forecast"
+                                },
+                                {
+                                    "value": "seasonal_forecast",
+                                    "label": "Seasonal Forecast"
+                                },
+                                {
+                                    "value": "climate_projection",
+                                    "label": "Climate Projection"
+                                },
+                                {
+                                    "value": "ensemble_forecast",
+                                    "label": "Ensemble Forecast"
+                                },
+                                {
+                                    "value": "geocoding",
+                                    "label": "Geocoding"
+                                },
+                                {
+                                    "value": "dwd_icon_forecast",
+                                    "label": "Dwd Icon Forecast"
+                                },
+                                {
+                                    "value": "gfs_forecast",
+                                    "label": "Gfs Forecast"
+                                },
+                                {
+                                    "value": "meteofrance_forecast",
+                                    "label": "Meteofrance Forecast"
+                                },
+                                {
+                                    "value": "ecmwf_forecast",
+                                    "label": "Ecmwf Forecast"
+                                },
+                                {
+                                    "value": "jma_forecast",
+                                    "label": "Jma Forecast"
+                                },
+                                {
+                                    "value": "metno_forecast",
+                                    "label": "Metno Forecast"
+                                },
+                                {
+                                    "value": "gem_forecast",
+                                    "label": "Gem Forecast"
+                                }
+                            ],
+                            "user_id": "68ba798b3c94ced27f2dd72c"
+                        }
+                    }
+                ],
+                "prevName": "Weather Reporting Agent"
+            }
+        }
+    ],
+    "customization": {
+        "buttonIcon": "",
+        "customIcon": "",
+        "buttonColor": "#252524",
+        "chatButtonWidth": 60,
+        "chatButtonHeight": 60,
+        "widgetWidth": 400,
+        "widgetHeight": 600,
+        "voiceControl": false,
+        "chatbotLogo": "",
+        "color": "#252524"
+    },
+    "canvasMode": "basic",
+    "triggerConfig": {
+        "config": {
+            "useTemporal": false
+        }
+    }
+}

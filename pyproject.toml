@@ -6,4 +6,6 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "google-adk>=2.1.0",
+    "langfuse>=4.7.1",
+    "openinference-instrumentation-google-adk>=0.1.15",
 ]
