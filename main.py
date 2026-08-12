@@ -1,5 +1,9 @@
 def main():
-    print("Hello from google-adk-2-0!")
+    under_delegation = False
+    if not under_delegation:
+        print("Not under delegation")
+    else:
+        print("Under delegation")
 
 
 if __name__ == "__main__":

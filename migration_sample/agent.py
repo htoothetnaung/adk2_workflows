@@ -74,11 +74,32 @@ risk_research = Agent(
 
 gather_research = JoinNode(name="gather_research")
 
+research_output = Agent(
+    name="research_output",
+    description="Outputs the research findings.",
+    instruction="Output the research findings for: {topic}. Be concise."
+    "Market: {market_findings}\n"
+    "Tech: {tech_findings}\n"
+    "Risk: {risk_findings}",
+    output_key="research_findings",
+)
+
+market_research = Agent(...)
+
+tech_research = Agent(...)
+
+risk_research = Agent(...)
+
+gather_research = JoinNode(name="gather_research")
+
 parallel_research = Workflow(
     name="parallel_research",
     max_concurrency=3,
     edges=[
-        ("START", (market_research, tech_research, risk_research), gather_research),
+        ("START", market_research, gather_research),
+        ("START", tech_research, gather_research),
+        ("START", risk_research, gather_research),
+        (gather_research, research_output),
     ],
 )
 
@@ -88,31 +109,43 @@ parallel_research = Workflow(
 # A chain is just nodes listed in order. Each reads upstream results from
 # state via {placeholder} and writes its own output_key.
 # ---------------------------------------------------------------------------
-outline_writer = Agent(
-    name="outline_writer",
-    description="Builds a report outline from the research.",
-    instruction=(
-        "Create a tight outline for a report on {topic} using these findings:\n"
-        "- Market: {market_findings}\n"
-        "- Tech: {tech_findings}\n"
-        "- Risk: {risk_findings}"
-    ),
-    output_key="outline",
-)
+# outline_writer = Agent(
+#     name="outline_writer",
+#     description="Builds a report outline from the research.",
+#     instruction=(
+#         "Create a tight outline for a report on {topic} using these findings:\n"
+#         "- Market: {market_findings}\n"
+#         "- Tech: {tech_findings}\n"
+#         "- Risk: {risk_findings}"
+#     ),
+#     output_key="outline",
+# )
 
-draft_writer = Agent(
-    name="draft_writer",
-    description="Writes the first draft from the outline.",
-    instruction="Write a first draft of the report from this outline:\n{outline}",
-    output_key="draft",
-)
+# draft_writer = Agent(
+#     name="draft_writer",
+#     description="Writes the first draft from the outline.",
+#     instruction="Write a first draft of the report from this outline:\n{outline}",
+#     output_key="draft",S
+# )
+
+outline_writer = Agent(...)
+
+draft_writer = Agent(...)
+
+@node()
+async def sequential_writing(input: str, ctx: Context):
+    outline = await ctx.run_node(outline_writer, input)
+    draft = await ctx.run_node(draft_writer, outline)
+    yield Event(state={"outline": outline, "draft": draft})
 
 writing_pipeline = Workflow(
     name="writing_pipeline",
     edges=[
-        ("START", outline_writer, draft_writer),
+        ("START", sequential_writing),
     ],
 )
+
+
 
 
 # ---------------------------------------------------------------------------
