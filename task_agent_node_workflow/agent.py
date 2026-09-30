@@ -67,6 +67,8 @@ def find_orders() -> list[str]:
 
 generate_instruction = Agent(
     name="generate_instruction",
+    mode="task",
+    include_contents="default",
     tools=[FunctionTool(find_orders, require_confirmation=True)],
     instruction="""
 Use the find_orders tool to get the patient's orders.

@@ -52,7 +52,7 @@ export const PALETTE_NODES: Array<{
   {
     type: "hitl",
     label: "HITL",
-    description: "Human input gate",
+    description: "ADK RequestInput gate",
     iconClass: "add-menu__icon--hitl",
   },
 ];

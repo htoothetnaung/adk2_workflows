@@ -18,6 +18,7 @@ from google.adk import Agent
 from google.adk import Event
 from google.adk import Workflow
 from google.adk.events import RequestInput
+from google.adk.workflow import RetryConfig
 from pydantic import BaseModel
 from pydantic import Field
 
@@ -38,12 +39,14 @@ class TimeOffDecision(BaseModel):
 
 process_request = Agent(
     name="process_request",
+    # include_contents="default",
     instruction=(
         "Extract the number of days and the reason from the user's natural"
         " language time off request."
     ),
     output_schema=TimeOffRequest,
     output_key="request",
+    retry_config=RetryConfig(max_attempts=3),
 )
 
 

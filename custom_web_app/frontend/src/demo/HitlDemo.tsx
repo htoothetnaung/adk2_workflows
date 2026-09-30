@@ -76,9 +76,10 @@ function HitlDemoCanvas() {
           nodeTypes={demoNodeTypes}
           fitView
           minZoom={0.4}
+          colorMode="light"
           proOptions={{ hideAttribution: true }}
         >
-          <Background gap={20} color="#1e293b" />
+          <Background gap={20} color="#cbd5e1" />
           <Controls showInteractive={false} />
         </ReactFlow>
       </div>

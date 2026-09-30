@@ -1,4 +1,13 @@
-import type { HitlNodeData } from "./types/hitl";
+import type {
+  ExternalIntegrationConfig,
+  HitlInterruptMode,
+  HitlNodeData,
+  HitlResponseType,
+  HitlRoute,
+  HitlRuntimeState,
+  HitlTargetSystem,
+  InternalTargetConfig,
+} from "./types/hitl";
 
 export type FieldInfo = {
   name: string;
@@ -102,9 +111,27 @@ export type WhileCanvasNodeData = {
   onDelete?: () => void;
 };
 
-export type HitlCanvasNodeData = HitlNodeData & {
+export type HitlCanvasNodeData = Omit<HitlNodeData, "routes" | "name"> & {
   nodeType: "hitl";
-  fieldValues: Record<string, string>;
+  label: string;
+  name: string;
+  message: string;
+  payload: string;
+  responseType: HitlResponseType;
+  responseSchemaName: string | null;
+  responseSchema: object | null;
+  choiceOptions: string[];
+  schemaText: string;
+  targetSystem: HitlTargetSystem;
+  internalTarget: InternalTargetConfig;
+  externalIntegration: ExternalIntegrationConfig;
+  interruptMode: HitlInterruptMode;
+  interruptId: string | "auto";
+  rerunOnResume: boolean;
+  conditional: boolean;
+  condition: string;
+  routes: HitlRoute[];
+  runtime?: HitlRuntimeState;
   onChange?: (patch: Partial<HitlCanvasNodeData>) => void;
   onDelete?: () => void;
 };
@@ -121,34 +148,36 @@ export type CanvasNodeData =
 
 export type CanvasEdgeData = {
   route?: string;
+  loop?: boolean;
 } & Record<string, unknown>;
 
 export type ModelFieldsResponse = Record<string, FieldInfo>;
 
 export const HITL_REQUEST_INPUT_FIELDS: Record<string, FieldInfo> = {
-  interrupt_id: {
-    name: "interrupt_id",
-    annotation: "str",
-    required: false,
-    description: "Correlation ID for the pause (can be auto-generated).",
-  },
-  payload: {
-    name: "payload",
-    annotation: "Optional[Any]",
-    required: false,
-    description: "Arbitrary context object delivered with the request.",
-  },
   message: {
     name: "message",
     annotation: "Optional[str]",
     required: false,
     description: "Prompt shown to the human responder.",
   },
+  payload: {
+    name: "payload",
+    annotation: "Optional[Any]",
+    required: false,
+    description: "Contextual data delivered with the request. Not the response schema.",
+  },
   response_schema: {
     name: "response_schema",
     annotation: "Optional[JSONSchema]",
     required: false,
-    description: "Expected shape of the human response. Null means free text.",
+    description: "Expected shape of the human response. Null means Any.",
+  },
+  interrupt_id: {
+    name: "interrupt_id",
+    annotation: "str",
+    required: false,
+    description:
+      "ADK correlation ID (function_call.id). Leave auto so ADK generates it at runtime.",
   },
 };
 

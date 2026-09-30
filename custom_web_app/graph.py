@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from google.adk.apps.app import App
 from google.adk.cli.utils.agent_loader import AgentLoader
 from google.adk.cli.utils.graph_serialization import serialize_agent
 
@@ -271,8 +272,16 @@ def list_loadable_agents(agents_dir: str) -> list[str]:
   return sorted(agents)
 
 
+def _unwrap_root(loaded: Any) -> Any:
+  if isinstance(loaded, App):
+    return loaded.root_agent
+  return loaded
+
+
 def load_agent_graph(agents_dir: str, agent_name: str) -> dict[str, Any]:
   loader = AgentLoader(agents_dir)
-  root = loader.load_agent(agent_name)
+  root = _unwrap_root(loader.load_agent(agent_name))
   serialized = serialize_agent(root)
   return agent_to_react_flow(serialized, agent_name)
+
+

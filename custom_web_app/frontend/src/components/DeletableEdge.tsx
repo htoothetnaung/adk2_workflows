@@ -3,6 +3,7 @@ import {
   BaseEdge,
   EdgeLabelRenderer,
   getSmoothStepPath,
+  useInternalNode,
   useReactFlow,
   type Edge,
   type EdgeProps,
@@ -15,6 +16,9 @@ type DeletableEdgeType = Edge<CanvasEdgeData, "deletable">;
 
 export function DeletableEdge({
   id,
+  source,
+  target,
+  data,
   sourceX,
   sourceY,
   targetX,
@@ -30,9 +34,11 @@ export function DeletableEdge({
   pathOptions,
 }: EdgeProps<DeletableEdgeType>) {
   const { setEdges } = useReactFlow();
+  const sourceNode = useInternalNode(source);
+  const targetNode = useInternalNode(target);
   const { hoveredEdgeId, pinEdgeHover, unpinEdgeHover } = useEdgeHover();
 
-  const [edgePath, labelX, labelY] = getSmoothStepPath({
+  let [edgePath, labelX, labelY] = getSmoothStepPath({
     sourceX,
     sourceY,
     targetX,
@@ -42,13 +48,32 @@ export function DeletableEdge({
     ...pathOptions,
   });
 
+  if (data?.loop) {
+    // Return outside the endpoint cards, including when both handles share a node.
+    const top = Math.min(
+      sourceNode?.internals.positionAbsolute.y ?? sourceY,
+      targetNode?.internals.positionAbsolute.y ?? targetY,
+    ) - 80;
+    const right = sourceX + 48;
+    const left = targetX - 48;
+    const radius = 16;
+    edgePath = `M ${sourceX} ${sourceY}
+      L ${right - radius} ${sourceY} Q ${right} ${sourceY} ${right} ${sourceY - radius}
+      L ${right} ${top + radius} Q ${right} ${top} ${right - radius} ${top}
+      L ${left + radius} ${top} Q ${left} ${top} ${left} ${top + radius}
+      L ${left} ${targetY - radius} Q ${left} ${targetY} ${left + radius} ${targetY}
+      L ${targetX} ${targetY}`;
+    labelX = (right + left) / 2;
+    labelY = top;
+  }
+
   const onDelete = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     setEdges((edges) => edges.filter((edge) => edge.id !== id));
   };
 
   const showDelete = selected || hoveredEdgeId === id;
-  const controlY = label ? labelY - 22 : labelY;
+  const controlY = label || data?.loop ? labelY - 22 : labelY;
 
   return (
     <>
@@ -57,9 +82,9 @@ export function DeletableEdge({
         path={edgePath}
         labelX={labelX}
         labelY={labelY}
-        label={label}
-        labelStyle={labelStyle}
-        style={style}
+        label={data?.loop ? (label ? `${label} · Repeat` : "Repeat") : label}
+        labelStyle={data?.loop ? { ...labelStyle, fill: "#0e7490", fontWeight: 600 } : labelStyle}
+        style={data?.loop ? { ...style, stroke: "#0891b2", strokeDasharray: "7 5" } : style}
         markerEnd={markerEnd}
         markerStart={markerStart}
         interactionWidth={24}

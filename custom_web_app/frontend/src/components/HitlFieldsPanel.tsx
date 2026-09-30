@@ -1,5 +1,20 @@
 import { HITL_REQUEST_INPUT_FIELDS, type HitlCanvasNodeData } from "../types";
-import type { HitlChannel } from "../types/hitl";
+import type { HitlInterruptMode, HitlResponseType, HitlTargetSystem } from "../types/hitl";
+import { HitlExternalIntegrationFields } from "./HitlExternalIntegrationFields";
+import { HitlInternalRecipientFields } from "./HitlInternalRecipientFields";
+import {
+  ADK_REQUEST_INPUT_FUNCTION_NAME,
+  DEFAULT_OBJECT_SCHEMA,
+  HITL_RESPONSE_TYPE_LABELS,
+  buildHitlResponseSchema,
+  createDefaultExternalIntegration,
+  createDefaultInternalTarget,
+  createHitlRoute,
+  formatHumanInputContractPreview,
+  formatRequestInputPreview,
+  hitlConfigHints,
+  tryParseJson,
+} from "./hitl/hitlConfig";
 
 type HitlFieldsPanelProps = {
   node: HitlCanvasNodeData;
@@ -7,85 +22,119 @@ type HitlFieldsPanelProps = {
   onClose: () => void;
 };
 
-function shortenAnnotation(annotation: string): string {
-  return annotation
-    .replaceAll("typing.", "")
-    .replaceAll("google.adk.", "")
-    .replaceAll("google.genai.types.", "genai.");
-}
+const RESPONSE_TYPES = Object.keys(HITL_RESPONSE_TYPE_LABELS) as HitlResponseType[];
 
-function formatRequestInputPreview(node: HitlCanvasNodeData): string {
-  const interruptId =
-    node.interruptId === "auto"
-      ? "<auto>"
-      : `"${node.fieldValues.interrupt_id || node.interruptId}"`;
-  const parts = [`interrupt_id=${interruptId}`];
+function patchSchemaFromNode(
+  node: HitlCanvasNodeData,
+  next: Partial<
+    Pick<HitlCanvasNodeData, "responseType" | "choiceOptions" | "schemaText">
+  >,
+): Partial<HitlCanvasNodeData> {
+  const responseType = next.responseType ?? node.responseType;
+  const choiceOptions = next.choiceOptions ?? node.choiceOptions;
+  let schemaText = next.schemaText ?? node.schemaText;
 
-  const message = node.fieldValues.message?.trim();
-  if (message) parts.push(`message="${message}"`);
-
-  const payload = node.fieldValues.payload?.trim();
-  if (payload) parts.push(`payload=${payload}`);
-
-  if (node.responseSchemaName) {
-    parts.push(`response_schema=${node.responseSchemaName}`);
+  if (next.responseType === "object" && !schemaText.trim()) {
+    schemaText = JSON.stringify(DEFAULT_OBJECT_SCHEMA, null, 2);
   }
-
-  return `RequestInput(${parts.join(", ")})`;
-}
-
-function parseResponseSchema(
-  raw: string,
-): { responseSchema: object | null; responseSchemaName: string | null } {
-  const trimmed = raw.trim();
-  if (!trimmed) {
-    return { responseSchema: null, responseSchemaName: null };
+  if (
+    next.responseType === "custom" &&
+    !schemaText.trim() &&
+    node.responseSchema
+  ) {
+    schemaText = JSON.stringify(node.responseSchema, null, 2);
   }
-
-  try {
-    const parsed = JSON.parse(trimmed) as { title?: string };
-    return {
-      responseSchema: parsed,
-      responseSchemaName:
-        typeof parsed.title === "string" ? parsed.title : "CustomSchema",
-    };
-  } catch {
-    return {
-      responseSchema: null,
-      responseSchemaName: null,
-    };
-  }
-}
-
-function parseRoutes(raw: string): string[] {
-  return raw
-    .split(/[\n,]+/)
-    .map((route) => route.trim())
-    .filter(Boolean);
-}
-
-export function HitlFieldsPanel({
-  node,
-  onChange,
-  onClose,
-}: HitlFieldsPanelProps) {
-  const requestFieldEntries = Object.entries(HITL_REQUEST_INPUT_FIELDS);
-  const routesText = node.routes.join("\n");
-
-  const updateFieldValue = (fieldName: string, value: string) => {
-    const nextValues = { ...node.fieldValues, [fieldName]: value };
-    const patch: Partial<HitlCanvasNodeData> = { fieldValues: nextValues };
-
-    if (fieldName === "interrupt_id") {
-      const trimmed = value.trim();
-      patch.interruptId = !trimmed || trimmed === "auto" ? "auto" : trimmed;
+  if (
+    next.responseType === "choice" ||
+    next.responseType === "multiple_choice"
+  ) {
+    if (choiceOptions.length === 0) {
+      const seeded = ["option_1"];
+      const built = buildHitlResponseSchema(responseType, seeded, schemaText);
+      return {
+        ...next,
+        choiceOptions: seeded,
+        schemaText,
+        responseSchema: built.schema,
+        responseSchemaName: built.name,
+      };
     }
+  }
 
-    if (fieldName === "response_schema") {
-      Object.assign(patch, parseResponseSchema(value));
-    }
+  const built = buildHitlResponseSchema(responseType, choiceOptions, schemaText);
+  return {
+    ...next,
+    schemaText,
+    responseSchema: built.schema,
+    responseSchemaName: built.name,
+  };
+}
 
-    onChange(patch);
+export function HitlFieldsPanel({ node, onChange, onClose }: HitlFieldsPanelProps) {
+  const internalTarget = node.internalTarget ?? createDefaultInternalTarget();
+  const externalIntegration =
+    node.externalIntegration ?? createDefaultExternalIntegration();
+  const hints = hitlConfigHints({
+    ...node,
+    internalTarget,
+    externalIntegration,
+  });
+  const contract = formatHumanInputContractPreview(node);
+  const showChoiceOptions =
+    node.responseType === "choice" || node.responseType === "multiple_choice";
+  const showSchemaEditor =
+    node.responseType === "object" || node.responseType === "custom";
+
+  const updateChoiceOption = (index: number, value: string) => {
+    const choiceOptions = node.choiceOptions.map((option, optionIndex) =>
+      optionIndex === index ? value : option,
+    );
+    onChange(patchSchemaFromNode(node, { choiceOptions }));
+  };
+
+  const addChoiceOption = () => {
+    onChange(
+      patchSchemaFromNode(node, {
+        choiceOptions: [...node.choiceOptions, `option_${node.choiceOptions.length + 1}`],
+      }),
+    );
+  };
+
+  const removeChoiceOption = (index: number) => {
+    onChange(
+      patchSchemaFromNode(node, {
+        choiceOptions: node.choiceOptions.filter((_, optionIndex) => optionIndex !== index),
+      }),
+    );
+  };
+
+  const addRoute = () => {
+    onChange({
+      routes: [
+        ...node.routes,
+        createHitlRoute({
+          route: `route_${node.routes.length + 1}`,
+          label: `Route ${node.routes.length + 1}`,
+        }),
+      ],
+    });
+  };
+
+  const updateRoute = (
+    routeId: string,
+    patch: Partial<Pick<(typeof node.routes)[number], "route" | "label">>,
+  ) => {
+    onChange({
+      routes: node.routes.map((route) =>
+        route.id === routeId ? { ...route, ...patch } : route,
+      ),
+    });
+  };
+
+  const removeRoute = (routeId: string) => {
+    onChange({
+      routes: node.routes.filter((route) => route.id !== routeId),
+    });
   };
 
   return (
@@ -94,8 +143,8 @@ export function HitlFieldsPanel({
       <aside className="fields-panel" role="dialog" aria-label="Human input configuration">
         <header className="fields-panel__header">
           <div>
-            <p className="fields-panel__eyebrow">Human input</p>
-            <h2>{node.label}</h2>
+            <p className="fields-panel__eyebrow">RequestInput</p>
+            <h2>{node.name}</h2>
           </div>
           <button type="button" className="fields-panel__close" onClick={onClose}>
             ×
@@ -104,141 +153,285 @@ export function HitlFieldsPanel({
 
         <div className="fields-panel__body">
           <section className="router-panel__section">
+            <h3>HITL Request</h3>
             <label className="router-panel__field">
-              <span>Label</span>
+              <span>Function name</span>
               <input
-                value={node.label}
-                onChange={(event) => onChange({ label: event.target.value })}
-                placeholder="manager_approval"
+                value={node.name}
+                onChange={(event) =>
+                  onChange({
+                    name: event.target.value,
+                    label: event.target.value,
+                  })
+                }
+                placeholder="human_review"
+              />
+            </label>
+
+            <label className="router-panel__field">
+              <span>Message</span>
+              <textarea
+                value={node.message}
+                onChange={(event) => onChange({ message: event.target.value })}
+                rows={4}
+                placeholder="Please provide the customer's preferred delivery date."
               />
             </label>
           </section>
 
           <section className="router-panel__section">
-            <h3>RequestInput fields</h3>
+            <h3>Response type</h3>
             <p className="router-panel__hint">
-              Configure the ADK pause event emitted by this gate.
+              Stored as JSON Schema for ADK <code>response_schema</code>. Null / Any is
+              represented by empty custom schema.
             </p>
 
-            {requestFieldEntries.map(([fieldName, field]) => (
-              <section key={fieldName} className="fields-panel__field">
-                <div className="fields-panel__field-meta">
-                  <strong>{fieldName}</strong>
-                  {field.required ? (
-                    <span className="fields-panel__badge fields-panel__badge--required">
-                      required
-                    </span>
-                  ) : (
-                    <span className="fields-panel__badge">optional</span>
-                  )}
-                </div>
-                <code>{shortenAnnotation(field.annotation)}</code>
-                {field.description ? <p>{field.description}</p> : null}
-                {fieldName === "payload" || fieldName === "response_schema" ? (
-                  <textarea
-                    rows={fieldName === "response_schema" ? 8 : 4}
-                    value={node.fieldValues[fieldName] ?? ""}
-                    onChange={(event) => updateFieldValue(fieldName, event.target.value)}
-                    placeholder={
-                      fieldName === "payload"
-                        ? '{"days": 3, "reason": "family trip"}'
-                        : '{"title": "TimeOffDecision", "properties": {...}}'
-                    }
-                  />
-                ) : (
-                  <input
-                    value={node.fieldValues[fieldName] ?? ""}
-                    onChange={(event) => updateFieldValue(fieldName, event.target.value)}
-                    placeholder={
-                      fieldName === "interrupt_id"
-                        ? "auto or manager_approval"
-                        : `Enter ${fieldName}`
-                    }
-                  />
-                )}
-              </section>
-            ))}
-
-            <code className="router-panel__preview">{formatRequestInputPreview(node)}</code>
-          </section>
-
-          <section className="router-panel__section">
-            <h3>Gate settings</h3>
-
             <label className="router-panel__field">
-              <span>Channel</span>
+              <span>Type</span>
               <select
-                value={node.channel}
+                value={node.responseType}
                 onChange={(event) =>
-                  onChange({ channel: event.target.value as HitlChannel })
+                  onChange(
+                    patchSchemaFromNode(node, {
+                      responseType: event.target.value as HitlResponseType,
+                    }),
+                  )
                 }
               >
-                <option value="chat">chat</option>
-                <option value="dashboard">dashboard</option>
+                {RESPONSE_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {HITL_RESPONSE_TYPE_LABELS[type]}
+                  </option>
+                ))}
               </select>
             </label>
 
-            {node.channel === "dashboard" ? (
+            {showChoiceOptions ? (
+              <div className="router-panel__section">
+                <div className="router-panel__section-header">
+                  <h3>Options</h3>
+                  <button type="button" className="router-panel__add" onClick={addChoiceOption}>
+                    + Add option
+                  </button>
+                </div>
+                {node.choiceOptions.map((option, index) => (
+                  <article key={`option-${index}`} className="router-panel__route-card">
+                    <div className="router-panel__route-header">
+                      <strong>Option {index + 1}</strong>
+                      <button
+                        type="button"
+                        className="router-panel__remove"
+                        onClick={() => removeChoiceOption(index)}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    <label className="router-panel__field">
+                      <span>Value</span>
+                      <input
+                        value={option}
+                        onChange={(event) => updateChoiceOption(index, event.target.value)}
+                        placeholder="approve"
+                      />
+                    </label>
+                  </article>
+                ))}
+              </div>
+            ) : null}
+
+            {showSchemaEditor ? (
               <label className="router-panel__field">
-                <span>Assignee role</span>
-                <input
-                  value={node.assigneeRole ?? ""}
-                  onChange={(event) =>
-                    onChange({
-                      assigneeRole: event.target.value || undefined,
-                    })
-                  }
-                  placeholder="manager"
+                <span>
+                  {node.responseType === "object" ? "Object schema" : "Custom JSON Schema"}
+                </span>
+                <textarea
+                  rows={10}
+                  value={node.schemaText}
+                  onChange={(event) => {
+                    const schemaText = event.target.value;
+                    const parsed = tryParseJson(schemaText);
+                    if (schemaText.trim() && parsed.error) {
+                      onChange({ schemaText });
+                      return;
+                    }
+                    onChange(patchSchemaFromNode(node, { schemaText }));
+                  }}
+                  placeholder={JSON.stringify(DEFAULT_OBJECT_SCHEMA, null, 2)}
                 />
               </label>
             ) : null}
 
-            <label className="router-panel__field hitl-panel__checkbox">
-              <input
-                type="checkbox"
-                checked={node.rerunOnResume}
-                onChange={(event) => onChange({ rerunOnResume: event.target.checked })}
-              />
-              <span>Re-entrant gate (rerun on resume)</span>
-            </label>
+            <code className="router-panel__preview">
+              {JSON.stringify(node.responseSchema ?? null, null, 2)}
+            </code>
+          </section>
 
-            <label className="router-panel__field hitl-panel__checkbox">
-              <input
-                type="checkbox"
-                checked={node.conditional}
-                onChange={(event) => onChange({ conditional: event.target.checked })}
-              />
-              <span>May pause (conditional)</span>
-            </label>
-
+          <section className="router-panel__section">
             <label className="router-panel__field">
-              <span>Response schema name</span>
-              <input
-                value={node.responseSchemaName ?? ""}
-                onChange={(event) =>
-                  onChange({
-                    responseSchemaName: event.target.value || null,
-                  })
-                }
-                placeholder="TimeOffDecision or free text"
-              />
-            </label>
-
-            <label className="router-panel__field">
-              <span>Outgoing routes</span>
+              <span>Payload (JSON)</span>
               <textarea
-                rows={4}
-                value={routesText}
-                onChange={(event) =>
-                  onChange({ routes: parseRoutes(event.target.value) })
-                }
-                placeholder={"approved\nrejected\nrevise"}
+                rows={5}
+                value={node.payload}
+                onChange={(event) => onChange({ payload: event.target.value })}
+                placeholder={'{"customer": {"name": "Alice"}, "amount": 1500}'}
               />
             </label>
             <p className="router-panel__hint">
-              One route per line. Leave empty for a single default successor.
+              Context for the human/UI. Not the response schema, and not external
+              integration metadata.
             </p>
           </section>
+
+          <section className="router-panel__section">
+            <h3>Target system</h3>
+            <p className="router-panel__hint">
+              Integration metadata. Both targets are the same ADK{" "}
+              <code>RequestInput</code>.
+            </p>
+            <label className="router-panel__field">
+              <span>Target System</span>
+              <select
+                value={node.targetSystem}
+                onChange={(event) => {
+                  const targetSystem = event.target.value as HitlTargetSystem;
+                  onChange({
+                    targetSystem,
+                    internalTarget:
+                      node.internalTarget ?? createDefaultInternalTarget(),
+                    externalIntegration:
+                      node.externalIntegration ?? createDefaultExternalIntegration(),
+                  });
+                }}
+              >
+                <option value="internal">Internal</option>
+                <option value="external">External</option>
+              </select>
+            </label>
+          </section>
+
+          {node.targetSystem === "internal" ? (
+            <HitlInternalRecipientFields
+              value={internalTarget}
+              onChange={(next) => onChange({ internalTarget: next })}
+            />
+          ) : (
+            <HitlExternalIntegrationFields
+              value={externalIntegration}
+              onChange={(next) => onChange({ externalIntegration: next })}
+            />
+          )}
+
+          <section className="router-panel__section">
+            <h3>Interrupt ID</h3>
+            <p className="router-panel__hint">
+              This is not the canvas node id. Auto lets ADK set{" "}
+              <code>function_call.id</code> at runtime.
+            </p>
+            <label className="router-panel__field">
+              <span>Mode</span>
+              <select
+                value={node.interruptMode}
+                onChange={(event) => {
+                  const interruptMode = event.target.value as HitlInterruptMode;
+                  onChange({
+                    interruptMode,
+                    interruptId: interruptMode === "auto" ? "auto" : "",
+                  });
+                }}
+              >
+                <option value="auto">Auto</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+            {node.interruptMode === "custom" ? (
+              <label className="router-panel__field">
+                <span>ADK interrupt_id</span>
+                <input
+                  value={node.interruptId === "auto" ? "" : node.interruptId}
+                  onChange={(event) => onChange({ interruptId: event.target.value })}
+                  placeholder="human_review"
+                />
+              </label>
+            ) : null}
+          </section>
+
+          <section className="router-panel__section">
+            <div className="router-panel__section-header">
+              <h3>Outgoing routes</h3>
+              <button type="button" className="router-panel__add" onClick={addRoute}>
+                + Add route
+              </button>
+            </div>
+            <p className="router-panel__hint">
+              Optional. Empty means a single unlabeled successor. Routes describe a later{" "}
+              <code>Event(route=…)</code>, not RequestInput itself.
+            </p>
+            {node.routes.map((route) => (
+              <article key={route.id} className="router-panel__route-card">
+                <div className="router-panel__route-header">
+                  <strong>{route.label || route.route || "Unnamed route"}</strong>
+                  <button
+                    type="button"
+                    className="router-panel__remove"
+                    onClick={() => removeRoute(route.id)}
+                  >
+                    Remove
+                  </button>
+                </div>
+                <label className="router-panel__field">
+                  <span>Route value</span>
+                  <input
+                    value={route.route}
+                    onChange={(event) => updateRoute(route.id, { route: event.target.value })}
+                    placeholder="approve"
+                  />
+                </label>
+                <label className="router-panel__field">
+                  <span>Label</span>
+                  <input
+                    value={route.label}
+                    onChange={(event) => updateRoute(route.id, { label: event.target.value })}
+                    placeholder="Approve"
+                  />
+                </label>
+              </article>
+            ))}
+          </section>
+
+          <section className="router-panel__section">
+            <h3>ADK RequestInput fields</h3>
+            <div className="router-panel__ref-grid">
+              {Object.values(HITL_REQUEST_INPUT_FIELDS).map((field) => (
+                <div key={field.name} className="router-panel__ref-item">
+                  <strong>{field.name}</strong>
+                  <span>{field.description}</span>
+                </div>
+              ))}
+            </div>
+            <code className="router-panel__preview">{formatRequestInputPreview(node)}</code>
+          </section>
+
+          <section className="router-panel__section">
+            <h3>Runtime contract</h3>
+            <p className="router-panel__hint">
+              Eventual integration identifies <code>{ADK_REQUEST_INPUT_FUNCTION_NAME}</code>{" "}
+              and uses <code>function_call.id</code> as <code>interrupt_id</code>. The
+              builder does not execute this.
+            </p>
+            <code className="router-panel__preview">
+              {JSON.stringify(contract, null, 2)}
+            </code>
+          </section>
+
+          {hints.length > 0 ? (
+            <section className="router-panel__section">
+              {hints.map((hint) => (
+                <p key={hint} className="router-panel__hint hitl-panel__hint">
+                  {hint}
+                </p>
+              ))}
+            </section>
+          ) : null}
         </div>
       </aside>
     </>

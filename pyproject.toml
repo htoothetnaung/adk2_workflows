@@ -5,7 +5,8 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "google-adk[mcp]>=2.1.0",
+    "docker>=7.2.0",
+    "google-adk[extensions,mcp]",
     "langfuse>=4.7.1",
     "openinference-instrumentation-google-adk>=0.1.15",
 ]

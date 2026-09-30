@@ -11,6 +11,7 @@ import {
   Background,
   Controls,
   MiniMap,
+  MarkerType,
   ReactFlow,
   ReactFlowProvider,
   addEdge,
@@ -45,6 +46,10 @@ import { AddNodeMenu } from "./AddNodeMenu";
 import { AgentFieldsPanel } from "./AgentFieldsPanel";
 import { EdgeHoverProvider, useEdgeHover } from "./EdgeHoverContext";
 import { HitlFieldsPanel } from "./HitlFieldsPanel";
+import {
+  createDefaultExternalIntegration,
+  createDefaultInternalTarget,
+} from "./hitl/hitlConfig";
 import { DRAG_NODE_TYPE_KEY, type PaletteNodeType } from "./nodePalette";
 import { edgeTypes } from "./edgeTypes";
 import { nodeTypes } from "./nodeTypes";
@@ -56,7 +61,8 @@ const defaultEdgeOptions = {
   type: "deletable",
   animated: true,
   deletable: true,
-  style: { stroke: "#38bdf8", strokeWidth: 2 },
+  markerEnd: { type: MarkerType.ArrowClosed, color: "#0284c7" },
+  style: { stroke: "#0284c7", strokeWidth: 2 },
 };
 
 function createStartNode(
@@ -162,17 +168,6 @@ function createWhileNode(
   };
 }
 
-function createDefaultHitlFieldValues(
-  interruptId: string | "auto" = "auto",
-): Record<string, string> {
-  return {
-    interrupt_id: interruptId === "auto" ? "auto" : interruptId,
-    message: "",
-    payload: "",
-    response_schema: "",
-  };
-}
-
 function createHitlNode(
   position: { x: number; y: number },
   index: number,
@@ -185,15 +180,24 @@ function createHitlNode(
     data: {
       nodeType: "hitl",
       label: defaultName,
+      name: defaultName,
+      message: "",
+      payload: "",
+      responseType: "text",
+      responseSchemaName: "Text",
+      responseSchema: { type: "string" },
+      choiceOptions: [],
+      schemaText: "",
+      targetSystem: "internal",
+      internalTarget: createDefaultInternalTarget(),
+      externalIntegration: createDefaultExternalIntegration(),
+      interruptMode: "auto",
       interruptId: "auto",
-      responseSchemaName: null,
-      responseSchema: null,
-      rerunOnResume: false,
+      rerunOnResume: true,
       conditional: false,
+      condition: "",
       routes: [],
-      channel: "chat",
       runtime: { status: "idle" },
-      fieldValues: createDefaultHitlFieldValues(),
     },
   };
 }
@@ -286,7 +290,7 @@ function isHitlNode(
 
 function CanvasBuilder() {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const { screenToFlowPosition, getNode } = useReactFlow();
+  const { screenToFlowPosition, getNode, fitView } = useReactFlow();
   const { onEdgeHoverStart, onEdgeHoverEnd } = useEdgeHover();
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
@@ -360,23 +364,29 @@ function CanvasBuilder() {
   );
 
   const syncHitlEdges = useCallback(
-    (nodeId: string, routes: string[]) => {
-      const validHandles = new Set(routes);
+    (nodeId: string, routes: HitlCanvasNodeData["routes"]) => {
+      const validHandles = new Set(routes.map((route) => `route-${route.id}`));
+      const routeById = new Map(routes.map((route) => [route.id, route]));
 
       setEdges((current) =>
         current
           .filter((edge) => {
-            if (edge.source !== nodeId || !edge.sourceHandle) return true;
+            if (edge.source !== nodeId) return true;
+            if (!edge.sourceHandle) return routes.length === 0;
             return validHandles.has(edge.sourceHandle);
           })
           .map((edge) => {
-            if (edge.source !== nodeId || !edge.sourceHandle) return edge;
-            if (!validHandles.has(edge.sourceHandle)) return edge;
+            if (edge.source !== nodeId || !edge.sourceHandle?.startsWith("route-")) {
+              return edge;
+            }
+            const routeId = edge.sourceHandle.replace("route-", "");
+            const routeDef = routeById.get(routeId);
+            if (!routeDef) return edge;
             return {
               ...edge,
-              label: edge.sourceHandle,
+              label: routeDef.route,
               style: { stroke: "#14b8a6", strokeWidth: 2 },
-              data: { route: edge.sourceHandle },
+              data: { route: routeDef.route },
             };
           }),
       );
@@ -566,13 +576,11 @@ function CanvasBuilder() {
         }
 
         if (withDelete.data.nodeType === "hitl") {
-          const hitlData = withDelete.data as HitlCanvasNodeData;
           return {
             ...withDelete,
             data: {
-              ...hitlData,
-              fieldValues:
-                hitlData.fieldValues ?? createDefaultHitlFieldValues(hitlData.interruptId),
+              ...withDelete.data,
+              rerunOnResume: true,
               onChange: (patch: Partial<HitlCanvasNodeData>) => {
                 setNodes((current) =>
                   current.map((entry) =>
@@ -582,22 +590,10 @@ function CanvasBuilder() {
                           data: {
                             ...entry.data,
                             ...patch,
-                            label: patch.label ?? entry.data.label,
-                            fieldValues: patch.fieldValues ?? entry.data.fieldValues,
-                            interruptId: patch.interruptId ?? entry.data.interruptId,
-                            responseSchemaName:
-                              patch.responseSchemaName ?? entry.data.responseSchemaName,
-                            responseSchema:
-                              patch.responseSchema ?? entry.data.responseSchema,
+                            label: patch.name ?? patch.label ?? entry.data.label,
+                            name: patch.name ?? entry.data.name,
                             routes: patch.routes ?? entry.data.routes,
-                            channel: patch.channel ?? entry.data.channel,
-                            assigneeRole:
-                              patch.assigneeRole !== undefined
-                                ? patch.assigneeRole
-                                : entry.data.assigneeRole,
-                            rerunOnResume:
-                              patch.rerunOnResume ?? entry.data.rerunOnResume,
-                            conditional: patch.conditional ?? entry.data.conditional,
+                            rerunOnResume: true,
                           },
                         }
                       : entry,
@@ -649,6 +645,31 @@ function CanvasBuilder() {
     [addNodeAt, getSpawnPosition],
   );
 
+  const addLoopExample = useCallback(() => {
+    const y = Math.max(0, ...nodes.map((node) => node.position.y + (node.measured?.height ?? 160))) + 240;
+    const start = createStartNode({ x: 80, y: y + 20 });
+    const loop = createWhileNode({ x: 320, y }, 0);
+    const agent = createAgentNode({ x: 720, y }, nodes.length);
+    const end = createEndNode({ x: 720, y: y + 240 });
+    const exampleNodes: Node<CanvasNodeData>[] = [start, loop, agent, end];
+    const connections = [
+      { source: start.id, target: loop.id },
+      { source: loop.id, sourceHandle: "body", target: agent.id, label: "body" },
+      { source: agent.id, target: loop.id, data: { loop: true } },
+      { source: loop.id, sourceHandle: "exit", target: end.id, label: "exit" },
+    ];
+    setNodes((current) => [...current, ...attachNodeHandlers(exampleNodes)]);
+    setEdges((current) => [...current, ...connections.map((connection) => ({
+      ...defaultEdgeOptions,
+      ...connection,
+      id: crypto.randomUUID(),
+    }))]);
+    setMenuOpen(false);
+    requestAnimationFrame(() => {
+      void fitView({ nodes: exampleNodes, padding: 0.3, duration: 400 });
+    });
+  }, [nodes, setNodes, setEdges, attachNodeHandlers, fitView]);
+
   const onDragOver = useCallback((event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     event.dataTransfer.dropEffect = "move";
@@ -699,12 +720,12 @@ function CanvasBuilder() {
         route = routeDef?.route;
         label = route;
         style = { stroke: "#a855f7", strokeWidth: 2 };
-      } else if (
-        hitlSource &&
-        connection.sourceHandle &&
-        hitlSource.data.routes.includes(connection.sourceHandle)
-      ) {
-        route = connection.sourceHandle;
+      } else if (hitlSource && connection.sourceHandle?.startsWith("route-")) {
+        const routeId = connection.sourceHandle.replace("route-", "");
+        const routeDef = hitlSource.data.routes.find(
+          (entry) => entry.id === routeId,
+        );
+        route = routeDef?.route;
         label = route;
         style = { stroke: "#14b8a6", strokeWidth: 2 };
       } else if (
@@ -716,18 +737,29 @@ function CanvasBuilder() {
         style = { stroke: "#06b6d4", strokeWidth: 2 };
       }
 
-      setEdges((current) =>
-        addEdge(
+      setEdges((current) => {
+        // A return edge closes a path from its target back to its source.
+        const pending = [connection.target];
+        const visited = new Set<string>();
+        while (pending.length) {
+          const nodeId = pending.pop()!;
+          if (visited.has(nodeId)) continue;
+          visited.add(nodeId);
+          current.filter((edge) => edge.source === nodeId)
+            .forEach((edge) => pending.push(edge.target));
+        }
+        const loop = visited.has(connection.source);
+        return addEdge(
           {
             ...connection,
             ...defaultEdgeOptions,
             label,
             style,
-            data: { route },
+            data: { route, loop },
           },
           current,
-        ),
-      );
+        );
+      });
     },
     [getNode, setEdges],
   );
@@ -868,6 +900,12 @@ function CanvasBuilder() {
         </div>
 
         <div className="canvas-toolbar__actions">
+          <button type="button" className="canvas-toolbar__link" onClick={addLoopExample}>
+            ↻ Add loop example
+          </button>
+          <a className="canvas-toolbar__link" href="/explorer/resume.html">
+            Resume demo
+          </a>
           <span
             className={
               error
@@ -922,9 +960,10 @@ function CanvasBuilder() {
             connectOnClick={false}
             fitView={nodes.length > 0}
             minZoom={0.25}
+            colorMode="light"
             proOptions={{ hideAttribution: true }}
           >
-            <Background gap={20} color="#1e293b" />
+            <Background gap={20} color="#cbd5e1" />
             <MiniMap
               nodeColor={(node) => {
                 if (node.type === "action") return "#f97316";
@@ -936,7 +975,7 @@ function CanvasBuilder() {
                 if (node.type === "end") return "#f43f5e";
                 return "#6366f1";
               }}
-              maskColor="rgba(2, 6, 23, 0.75)"
+              maskColor="rgba(241, 245, 249, 0.72)"
             />
             <Controls showInteractive={false} />
           </ReactFlow>
