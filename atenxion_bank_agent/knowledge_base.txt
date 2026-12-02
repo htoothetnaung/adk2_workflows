@@ -1,0 +1,52 @@
+# Atenxion Bank research knowledge base
+#
+# This is deliberately a small, local, inspectable corpus for the ADK2 + Jev
+# research demo. It is not a real bank policy source and must not be treated as
+# production policy. The RAG simulator supplies the RAG passages below to its
+# retrieval-model call, and the extraction simulator uses the invoice source.
+
+## RAG passage
+Source: atenxion-bank://policies/card-disputes/duplicate-charges
+Title: Duplicate card charges
+Content:
+A customer who sees the same card transaction more than once should first
+confirm that both entries are posted, not pending. Atenxion Bank opens a
+duplicate-charge dispute after identity verification and transaction lookup.
+Eligible refunds are normally returned within 30 calendar days.
+
+## RAG passage
+Source: atenxion-bank://policies/transfers/status-and-investigation
+Title: Transfer status and investigation
+Content:
+For an unreceived transfer, support must verify the transfer reference, status,
+recipient details, and settlement date. Pending transfers are monitored; failed
+or reversed transfers require a transaction investigation before refund action.
+
+## RAG passage
+Source: atenxion-bank://products/cards/credit-card-overview
+Title: Credit card overview
+Content:
+Atenxion Bank credit cards include purchase alerts, monthly statements, and card
+controls. Product eligibility and fees depend on the selected card programme.
+
+## RAG passage
+Source: atenxion-bank://security/account-access
+Title: Account access security
+Content:
+Locked online-banking accounts require identity verification. Support must never
+ask a customer to disclose a password, PIN, one-time password, or full card
+number.
+
+## Extraction document
+Name: Default invoice source
+Content:
+Invoice INV-104 from Brillar Supplies to Atenxion Bank. Subtotal SGD 90.00.
+Tax SGD 9.00. Total payable SGD 99.00. Payment due 30 November 2026.
+
+## Sandbox facts
+# These are inputs used by simulated API Action nodes. They make it clear which
+# facts are invented for the research sandbox rather than read from a database.
+Account state when the request says "locked": locked
+Account state otherwise: active
+Known transaction: TX-104 is settled for SGD 120.00
+Refund-process fact: A duplicate-charge refund requires verification and dispute review

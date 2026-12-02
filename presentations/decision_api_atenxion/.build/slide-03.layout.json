@@ -1,0 +1,9 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/ggwsa2","index":2,"layout":{"id":"ly/14ra9krq","name":"Title Only"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/ex8ne18f","kind":"shape","name":"Footer Placeholder 3","position":{"left":41.33,"top":659.31,"width":374.67,"height":25.33},"style":{"fontSize":13.33,"typeface":"Helvetica Neue","color":"#000000","alignment":"left"}},
+{"id":"sh/wb25wvul","kind":"textbox","name":"Google Shape;532;p58","position":{"left":1184.18,"top":659.24,"width":54.48,"height":25.33},"text":"3","style":{"fontSize":13.33,"typeface":"Helvetica Neue","color":"#000000","alignment":"right"}},
+{"id":"sh/xcb65gb6","kind":"textbox","name":"Google Shape;533;p58","position":{"left":41.33,"top":36.12,"width":1197.33,"height":109.97},"text":"What a decision API returns","style":{"fontSize":38.67,"typeface":"Helvetica Neue","color":"#000000","alignment":"left"}},
+{"id":"sh/m50nq1cj","kind":"textbox","name":"Google Shape;534;p58","position":{"left":41.33,"top":353.33,"width":374.67,"height":276},"text":"Binary / predicate\nProbability that a condition holds\nExample: enough evidence to answer?","style":{"fontSize":24,"typeface":"Helvetica Neue","color":"#000000","alignment":"left"},"geometry":"rect"},
+{"id":"sh/o3apkb6h","kind":"textbox","name":"Content Placeholder 1","position":{"left":864,"top":353.33,"width":374.67,"height":276},"text":"Score\nA rating against defined levels\nExample: impact or completeness","style":{"fontSize":24,"typeface":"Helvetica Neue","color":"#000000","alignment":"left"}},
+{"id":"sh/p4j6tg72","kind":"textbox","name":"Content Placeholder 2","position":{"left":452.67,"top":353.33,"width":374.67,"height":276},"text":"Choice\nOne label from a fixed set\nExample: answer, review or retry","style":{"fontSize":24,"typeface":"Helvetica Neue","color":"#000000","alignment":"left"}}
+]}

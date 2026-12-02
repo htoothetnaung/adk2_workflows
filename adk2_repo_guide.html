@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADK 2 — Two Repos, One Mental Model</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c2330; --line:#2a3441;
+    --text:#d7dee8; --muted:#8b97a8; --accent:#7aa2f7; --accent2:#bb9af7;
+    --ok:#9ece6a; --bad:#f7768e; --warn:#e0af68;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  header{position:sticky;top:0;z-index:20;display:flex;gap:16px;align-items:center;
+         padding:10px 20px;background:rgba(14,17,22,.95);border-bottom:1px solid var(--line);
+         backdrop-filter:blur(8px)}
+  .brand{font-weight:700;letter-spacing:.2px}
+  .brand span{color:var(--accent)}
+  .grow{flex:1}
+  .pbar{width:180px;height:8px;background:var(--panel2);border-radius:99px;overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+  .count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+  button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);
+         border-radius:8px;padding:7px 12px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;max-width:1180px;margin:0 auto;padding:28px 20px 90px}
+  nav{position:sticky;top:64px;align-self:start;font-size:14px}
+  nav ol{list-style:none;margin:0;padding:0}
+  nav li{margin:2px 0}
+  nav a{display:block;padding:6px 10px;border-radius:7px;color:var(--muted);border-left:2px solid transparent}
+  nav a:hover{color:var(--text);background:var(--panel)}
+  nav a.active{color:var(--text);background:var(--panel);border-left-color:var(--accent)}
+  main{min-width:0}
+  section{margin:0 0 54px;scroll-margin-top:80px}
+  h1{font-size:30px;margin:0 0 6px;letter-spacing:-.4px}
+  h2{font-size:22px;margin:0 0 14px;letter-spacing:-.2px}
+  h3{font-size:16px;margin:26px 0 8px;color:var(--accent)}
+  p{margin:10px 0}
+  .lede{color:var(--muted);font-size:17px;max-width:70ch}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}nav{display:none}.grid2{grid-template-columns:1fr}}
+  code{font-family:var(--mono);font-size:13.5px;background:#0b0f14;border:1px solid var(--line);
+       padding:1px 5px;border-radius:5px}
+  pre{background:#0b0f14;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+      overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.55;margin:12px 0}
+  pre code{background:none;border:0;padding:0}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+  tr:hover td{background:var(--panel)}
+  .tag{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{color:var(--ok);border-color:#2f4a2a;background:#141d13}
+  .tag.bad{color:var(--bad);border-color:#4a2a30;background:#1d1416}
+  .callout{border-left:3px solid var(--warn);background:#1a1710;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+  .callout.info{border-left-color:var(--accent);background:#101722}
+  .callout.good{border-left-color:var(--ok);background:#111a10}
+  ul,ol{padding-left:22px}
+  li{margin:5px 0}
+  .kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-bottom-width:2px;
+       padding:1px 5px;border-radius:5px;background:var(--panel2)}
+  /* quiz */
+  .quiz-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .score{font-variant-numeric:tabular-nums}
+  .q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .q.done{border-color:#2c3a2a}
+  .q.wrong{border-color:#4a2a30}
+  .q .prompt{font-weight:600;margin:0 0 10px}
+  .q .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .opts{display:grid;gap:8px}
+  .opt{text-align:left;padding:9px 12px;border-radius:8px;background:#0f141b;border:1px solid var(--line)}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{border-color:var(--ok);background:#122012}
+  .opt.incorrect{border-color:var(--bad);background:#201214}
+  .opt:disabled{cursor:default;opacity:.95}
+  .why{margin-top:10px;font-size:14px;color:var(--muted);display:none}
+  .why.show{display:block}
+  .why b{color:var(--text)}
+  footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ADK 2 <span>·</span> Two Repos, One Mental Model</div>
+  <div class="grow"></div>
+  <div class="pbar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="count" id="count">0 / 0</div>
+  <button id="reset" title="Clear saved answers">Reset</button>
+</header>
+
+<div class="layout">
+<nav id="toc">
+  <ol>
+    <li><a href="#start">1 · Start here</a></li>
+    <li><a href="#model">2 · The ADK 2 model</a></li>
+    <li><a href="#primitives">3 · Primitives</a></li>
+    <li><a href="#anatomy">4 · Anatomy of a run</a></li>
+    <li><a href="#prod">5 · Production compiler</a></li>
+    <li><a href="#research">6 · Research repo</a></li>
+    <li><a href="#compare">7 · Differences &amp; gaps</a></li>
+    <li><a href="#glossary">8 · Glossary</a></li>
+    <li><a href="#quiz">9 · Quiz (26)</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="start">
+  <h1>Two repos, one mental model</h1>
+  <p class="lede">Everything below is grounded in the code you actually have: the production backend
+  <code>atenxion-agentic-gemini-2.0</code> and the lab <code>google-adk-2.0</code>. Goal: after ~20 minutes
+  you can explain how an ADK 2 workflow is compiled and run, what each primitive is for, and where the two
+  codebases genuinely diverge.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">Production</h3>
+      <p><b>atenxion-agentic-gemini-2.0</b></p>
+      <ul>
+        <li>ADK <b>2.8.0</b></li>
+        <li>Canvas → <code>Workflow</code>, two compilers</li>
+        <li>Postgres / Mongo sessions</li>
+        <li><b>Temporal</b> for durability</li>
+        <li>Auth, guardrails, tools, Langfuse/OTel</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Research</h3>
+      <p><b>google-adk-2.0</b></p>
+      <ul>
+        <li>ADK <b>2.9.2</b></li>
+        <li>~30 single-purpose agents</li>
+        <li><code>translator/</code> IR compiler</li>
+        <li><b>ADK resume</b> (event-log replay)</li>
+        <li>HITL experiments + Jev integration</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <b>How to use this page.</b> Read sections 2–7, then take the quiz. Every question explains itself
+    after you answer, and progress is saved in this browser. The quiz is the point: if you can answer
+    all 26, you can hold your own in a design review about either repo.
+  </div>
+</section>
+
+<section id="model">
+  <h2>The ADK 2 model in one page</h2>
+  <p>ADK 2 replaces "an agent that decides what to do next" with <b>a graph that decides</b>. The agent
+  is one kind of node; control flow is explicit.</p>
+
+  <div class="card">
+    <p><b>1. A <code>Workflow</code> is a graph.</b> It has a name, typed input and output schemas, and a
+    list of edges. <code>"START"</code> is a sentinel source. Execution walks the graph.</p>
+    <p><b>2. Nodes are functions or agents.</b> A function node is an async function decorated with
+    <code>@node</code>. An agent node is an <code>Agent(...)</code> with a model and instruction.
+    Both receive the previous node's output and return an <code>Event</code>.</p>
+    <p><b>3. Events carry the data.</b> <code>Event(output=...)</code> is the value the next node receives.
+    Events can also carry a <code>route</code>, state updates, or an interrupt.</p>
+    <p><b>4. State is the session.</b> Anything you need across turns lives in session state; node outputs
+    are just the pipe between nodes.</p>
+    <p><b>5. Typed I/O is enforced.</b> Production generates Pydantic models from the canvas schemas and
+    validates input before the run and output after it. A node returning the wrong shape fails loudly.</p>
+  </div>
+
+  <div class="callout">
+    <b>The one sentence to remember:</b> in ADK 1 the model chose the next agent
+    (<code>transfer_to_agent</code>); in ADK 2 the <i>edge list</i> chooses, and the model only fills in
+    a node's output.
+  </div>
+
+  <h3>A minimal workflow</h3>
+<pre><code>from google.adk import Agent, Event, Workflow
+from google.adk.workflow import node
+
+writer = Agent(
+    name="writer",
+    model="gemini-2.5-flash",
+    instruction="Answer the query. Return JSON with one text field.",
+    input_schema=WorkflowInput,
+    output_schema=TextOutput,
+    mode="single_turn",
+)
+
+@node(name="end")
+def end(node_input):
+    return Event(output=node_input)
+
+workflow = Workflow(
+    name="simple",
+    input_schema=WorkflowInput,
+    output_schema=TextOutput,
+    edges=[("START", writer), (writer, end)],
+)</code></pre>
+</section>
+
+<section id="primitives">
+  <h2>The primitives, and what each one is for</h2>
+  <table>
+    <thead><tr><th>Primitive</th><th>Job</th><th>Where you see it</th></tr></thead>
+    <tbody>
+      <tr><td><code>Workflow</code></td><td>Graph container: schemas + edges</td><td>both compilers</td></tr>
+      <tr><td><code>Edge</code> / tuple</td><td>Connection between nodes; <code>"START"</code> is the entry</td><td><code>adk.py:292-331</code></td></tr>
+      <tr><td><code>@node</code></td><td>Wrap an async function as a graph node</td><td>routers, loops, termination</td></tr>
+      <tr><td><code>JoinNode</code></td><td>Fan-in: wait for parallel branches</td><td><code>adk.py:60</code></td></tr>
+      <tr><td><code>Agent</code></td><td>LLM node with typed input/output, mode, timeout</td><td><code>build_llm_agent()</code></td></tr>
+      <tr><td><code>Event</code></td><td>What a node returns; carries <code>output</code>, <code>route</code>, state</td><td>every node</td></tr>
+      <tr><td><code>ctx.run_node</code></td><td>Call a node imperatively from inside another node</td><td>routers, cycles, dynamic</td></tr>
+      <tr><td><code>RequestInput</code></td><td>Pause for a human, resume with an answer</td><td>HITL</td></tr>
+      <tr><td><code>DatabaseSessionService</code></td><td>Persist sessions/events</td><td>Postgres/Mongo subclasses</td></tr>
+      <tr><td><code>MCPToolset</code> / <code>BaseTool</code></td><td>Bind external tools to an agent</td><td>tool nodes, agent tools</td></tr>
+      <tr><td><code>LiteLlm</code></td><td>Non-Gemini models behind the same interface</td><td>model resolver</td></tr>
+      <tr><td><code>App</code> + <code>ResumabilityConfig</code></td><td>ADK-native resume packaging</td><td>research only</td></tr>
+    </tbody>
+  </table>
+  <p class="tag">Exam hint: <code>Workflow</code> is the graph, <code>Agent</code> is a node, <code>Event</code> is the payload, <code>ctx.run_node</code> is the escape hatch.</p>
+</section>
+
+<section id="anatomy">
+  <h2>Anatomy of a run</h2>
+  <ol>
+    <li><b>Validate input</b> — the caller's dict is checked against the generated input model.</li>
+    <li><b>Compile</b> — canvas JSON becomes a <code>Workflow</code> object (next section).</li>
+    <li><b>Run</b> — a <code>Runner</code> streams events through the graph. Each node gets the previous
+    node's output; function nodes run inline, agents call the model.</li>
+    <li><b>Capture</b> — productions collects per-node outputs for the transcript; the final value is
+    validated against the output schema and returned.</li>
+  </ol>
+<pre><code>validated = input_model.model_validate(input_data).model_dump()
+workflow_node = AdkWorkflowCompiler(plan).compile()
+result = await run_adk_node(
+    workflow_node, validated,
+    app_name=root.id, user_id=user_id, session_id=session_id,
+)
+return output_model.model_validate(result).model_dump()</code></pre>
+  <div class="callout">
+    <b>Gotcha worth knowing:</b> <code>run_adk_node</code> creates a fresh
+    <code>InMemorySessionService</code> per call. In the workflow lane, state does not survive between
+    node executions; durable persistence lives in the agent-chain lane
+    (<code>PostgresSessionService</code>).
+  </div>
+</section>
+
+<section id="prod">
+  <h2>How production compiles a canvas</h2>
+  <p><code>AdkWorkflowCompiler.compile()</code> in <code>app/runtime/adk.py</code> is the heart of the
+  ADK 2 lane. It runs <b>three passes</b>.</p>
+
+  <h3>Pass 1 — materialise nodes</h3>
+  <table>
+    <thead><tr><th>Canvas type</th><th>Becomes</th></tr></thead>
+    <tbody>
+      <tr><td><code>start</code></td><td>skipped; the <code>"START"</code> sentinel in edges</td></tr>
+      <tr><td><code>llm</code></td><td><code>Agent(...)</code> with typed input/output and <code>mode="single_turn"</code></td></tr>
+      <tr><td><code>join</code></td><td><code>JoinNode</code></td></tr>
+      <tr><td><code>sub_workflow</code></td><td>recursively compiled child, renamed to the node id</td></tr>
+      <tr><td><code>termination</code></td><td>a function returning <code>Event(output=node_input)</code></td></tr>
+      <tr><td><code>tool</code></td><td><code>_build_tool_node(...)</code> — <b>currently broken</b></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Pass 2 — routers become functions</h3>
+  <p>A router is <i>not</i> an edge predicate. It compiles to a node that evaluates conditions and calls
+  the chosen branch itself:</p>
+<pre><code>async def _router_fn(ctx, node_input=None):
+    text = json.dumps(node_input) if not isinstance(node_input, str) else node_input
+    target = default_agent
+    for expr, agent_name in conditions:
+        if evaluate_condition(resolve_router_expression(expr, text, data)):
+            target = agent_name
+            break
+    return await ctx.run_node(sub_map[target], node_input=data)</code></pre>
+  <p>Then every branch target is <b>removed from the edge list</b>. That is what makes it a true
+  if/else: if the targets stayed in the graph, every branch would execute.</p>
+
+  <h3>Pass 3 — cycles and dynamic nodes</h3>
+  <p>ADK graphs are acyclic, so a router with an <code>exit_condition</code> is detected by walking
+  edges back to itself and lowered into a single loop node:</p>
+<pre><code>for cycle_index in range(loop_limit):
+    if evaluate_exit_condition(exit_condition, state):
+        return state
+    for body_node in body_nodes:
+        state.update(await ctx.run_node(body_node, node_input=state))
+    if target not in body_ids:
+        return state</code></pre>
+  <p>A <code>dynamic</code> node is the same idea around one worker agent; it returns the state plus a
+  <code>_steps</code> transcript.</p>
+
+  <div class="callout info">
+    <b>Why it's built this way:</b> the canvas allows loops and branches, but ADK 2 graphs don't. So
+    branches become <i>off-graph calls</i> and loops become <i>bounded functions</i>. Correct, but it
+    means ADK cannot see inside those constructs — a fact that matters for resume and tracing.
+  </div>
+</section>
+
+<section id="research">
+  <h2>What the research repo adds</h2>
+
+  <h3>1. A cleaner compiler: canvas → IR → Workflow</h3>
+  <p><code>translator/</code> defines a typed IR (<code>AgentNode</code>) and lowers it in explicit stages:</p>
+<pre><code>compile_canvas(canvas_json)
+  → canvas_to_structure()      # canvas JSON → nested agents[] structure
+  → normalize_structure()      # flatten, sanitise ids, resolve nesting
+  → lower_structure()          # AgentNode IR → Workflow / Agent / RequestInput nodes</code></pre>
+  <p>Where production has two compilers (workflow.json and agent chains), research has one IR with two
+  front doors — a plausible convergence target.</p>
+
+  <h3>2. ADK-native HITL and resume</h3>
+<pre><code>@node(rerun_on_resume=True)
+def human_review(draft: str, ctx: Context):
+    resume_input = ctx.resume_inputs.get("human_review")
+    if not resume_input:
+        yield RequestInput(...)   # pause here
+    ...</code></pre>
+  <p>Two details production doesn't use: <code>ctx.resume_inputs</code> to read the human's answer, and
+  <code>rerun_on_resume=True</code> to control replay behaviour per node.</p>
+
+  <h3>3. The durability distinction, stated plainly</h3>
+  <div class="callout good">
+    From <code>durable_resume_demo.py</code>: <i>"This is not Temporal. Durability is the session event
+    log. Resume always replays from START and fast-forwards completed <code>node_name@run_id</code>
+    executions."</i>
+  </div>
+  <p>Production gets durability from <b>Temporal</b>. Research proves what ADK's own resume does — replay,
+  not durable execution. Both are legitimate; they answer different questions.</p>
+
+  <h3>4. Things the lab proves that prod lacks</h3>
+  <ul>
+    <li><b>Working tool nodes</b> (<code>tool_node_agent</code>, <code>node_tool_agent</code>) — prod's builder is commented out.</li>
+    <li><b>Dynamic parallel fan-out</b> (<code>test_dynamic_parallel_agent</code>, <code>parallel_story</code>).</li>
+    <li><b>Agent-as-tool</b> (<code>agents_from_agent_exercise</code>).</li>
+    <li><b>Jev integration</b> (<code>jev_policy_workflow</code>, <code>jev_research_suite</code>) — none in prod.</li>
+  </ul>
+</section>
+
+<section id="compare">
+  <h2>Differences that matter</h2>
+  <table>
+    <thead><tr><th>Concept</th><th>Production</th><th>Research</th></tr></thead>
+    <tbody>
+      <tr><td>ADK version</td><td>2.8.0</td><td>2.9.2</td></tr>
+      <tr><td>Compiler</td><td>two: workflow.json + agent chain</td><td>one: IR + lowering</td></tr>
+      <tr><td>Routers</td><td>function node + <code>ctx.run_node</code>, targets off-graph</td><td>lowered patterns (classifier/delegator)</td></tr>
+      <tr><td>Cycles</td><td>emulated with a counter</td><td>native loop / dynamic agents</td></tr>
+      <tr><td>Durability</td><td>Temporal</td><td>ADK session-log replay</td></tr>
+      <tr><td>Resume API</td><td>custom approval API + worker</td><td><code>ctx.resume_inputs</code>, <code>rerun_on_resume</code></td></tr>
+      <tr><td>Sessions</td><td>Postgres / Mongo</td><td>in-memory / SQLite</td></tr>
+      <tr><td>Tool nodes</td><td>broken</td><td>working</td></tr>
+      <tr><td>Jev</td><td>none</td><td>six scenarios</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The five gaps I'd actually write down</h3>
+  <ol>
+    <li><b>Tool nodes.</b> <code>_build_tool_node</code> is called at line 70 but its definition is
+    commented out at line 415 — a <code>type:"tool"</code> node raises <code>NameError</code>.</li>
+    <li><b>Version drift.</b> <code>Context</code>, <code>App</code>, <code>ResumabilityConfig</code>,
+    <code>create_request_input_response</code> are 2.9 features; check before porting to 2.8.</li>
+    <li><b>Two compilers, two semantics.</b> <code>adk.py</code> and <code>agent_generator.py</code> implement
+    routers/loops separately; they will drift.</li>
+    <li><b>Off-graph branches.</b> Removing router targets from edges is correct for if/else, but ADK can't
+    checkpoint or trace what it can't see.</li>
+    <li><b>Durability is split.</b> Temporal owns the durable lane; ADK's own resume is untested in prod.</li>
+  </ol>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <table>
+    <tbody>
+      <tr><td><b>Node</b></td><td>A unit of work: a decorated function or an <code>Agent</code>.</td></tr>
+      <tr><td><b>Edge</b></td><td>A directed connection. <code>"START"</code> is the entry sentinel.</td></tr>
+      <tr><td><b>Event</b></td><td>The value a node emits; carries output, route, state, interrupts.</td></tr>
+      <tr><td><b>Session</b></td><td>Persistent conversation state and event log.</td></tr>
+      <tr><td><b>Resume</b></td><td>Restart from START, skip completed <code>node@run_id</code> units.</td></tr>
+      <tr><td><b>HITL</b></td><td>Human-in-the-loop: pause via <code>RequestInput</code>, continue with an answer.</td></tr>
+      <tr><td><b>IR</b></td><td>Intermediate representation — the typed structure between canvas JSON and a Workflow.</td></tr>
+      <tr><td><b>Route</b></td><td>A labelled outgoing edge (<code>Event(route=...)</code>) selecting a branch.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="quiz">
+  <h2>Quiz — 26 questions</h2>
+  <div class="quiz-head">
+    <span class="score" id="score">Score: 0 / 0</span>
+    <button id="retryWrong">Retry wrong answers</button>
+    <span class="tag">Saved in this browser</span>
+  </div>
+  <div id="questions"></div>
+</section>
+
+<footer>
+  Built from a direct read of <code>atenxion-agentic-gemini-2.0/app/runtime/adk.py</code>,
+  <code>agent_node.py</code>, <code>agent_chain/</code>, and the research repo's
+  <code>translator/</code>, <code>durable_resume_demo.py</code>, <code>hitl_rerun_agent/</code>.
+  Claims about runtime behaviour were verified by running the code; claims about intent are inference.
+</footer>
+
+</main>
+</div>
+
+<script>
+const QUESTIONS = [
+  {s:"Model", q:"Which object is the graph container in ADK 2?", o:["Agent","Workflow","Runner","Session"], a:1,
+   why:"A Workflow holds the schemas and the edge list. Agent is a node type inside it."},
+  {s:"Model", q:"What does the @node decorator do?", o:["Turns a function into a graph node","Registers a tool","Creates a session","Compiles a canvas"], a:0,
+   why:"It wraps an async function so the workflow can execute it and receive its Event."},
+  {s:"Model", q:"A node returns its result to the next node as…", o:["A dict only","An Event","A Pydantic model","A string"], a:1,
+   why:"Nodes return Event objects; Event(output=...) carries the payload."},
+  {s:"Model", q:"What does Agent(input_schema=..., output_schema=...) buy you?", o:["Faster model calls","Typed, validated structured I/O","Automatic tool selection","Long-term memory"], a:1,
+   why:"Production validates node input and output against generated Pydantic models, so shape errors fail loudly."},
+  {s:"Model", q:"Which primitive pauses a workflow for a human decision?", o:["RequestInput","JoinNode","Event(route=...)","ToolContext"], a:0,
+   why:"RequestInput is the ADK interrupt; the run resumes with the human's answer."},
+  {s:"Model", q:"JoinNode exists to…", o:["Merge two models","Join parallel branches (fan-in)","Retry a node","End a workflow"], a:1,
+   why:"It waits for multiple incoming branches before continuing."},
+  {s:"Model", q:"ctx.run_node(other, node_input=...) is used when…", o:["You want parallelism","You need to invoke a node imperatively from inside another node","You want to persist state","You need a new session"], a:1,
+   why:"Production uses it for routers, cycles and dynamic nodes — control flow ADK's edges can't express."},
+  {s:"Model", q:"In the production workflow lane, which session service does run_adk_node create?", o:["PostgresSessionService","InMemorySessionService","SqliteSessionService","MongoSessionService"], a:1,
+   why:"It creates an in-memory session per call; durable persistence is in the agent-chain lane."},
+
+  {s:"Production", q:"How many passes does AdkWorkflowCompiler.compile() run?", o:["1","2","3","4"], a:2,
+   why:"Pass 1 materialises nodes, pass 2 compiles routers, pass 3 compiles cycles and dynamic nodes."},
+  {s:"Production", q:"Why are router targets removed from the edge list?", o:["To reduce graph size","So unselected branches don't execute","To enable retries","To avoid name clashes"], a:1,
+   why:"If targets stayed as edges, every branch would run. Removing them makes it a true if/else."},
+  {s:"Production", q:"How are cycles implemented?", o:["Native ADK cycles","A loop node with a counter and loop_limit","Recursive workflows","A while_agent subclass"], a:1,
+   why:"ADK graphs are acyclic, so the cycle is lowered into one function node that runs body nodes up to loop_limit."},
+  {s:"Production", q:"A sub_workflow node is handled by…", o:["Inlining its JSON","Recursively compiling it and renaming it","Ignoring it","Converting it to a tool"], a:1,
+   why:"The child plan is compiled, then model_copy renames it to the node id."},
+  {s:"Production", q:"Which canvas node type currently fails at runtime?", o:["llm","router","tool","join"], a:2,
+   why:"_build_tool_node is called at line 70, but its definition is commented out at line 415."},
+  {s:"Production", q:"run_adk_workflow validates…", o:["Only the input","Only the output","Input before compile and output after run","Nothing"], a:2,
+   why:"Both sides use Pydantic models generated from the workflow's schemas."},
+  {s:"Production", q:"In a router, if no condition matches, what runs?", o:["Nothing","The default_agent","The first condition's target","An exception is raised"], a:1,
+   why:"target starts as default_agent and is overwritten by the first matching condition."},
+  {s:"Production", q:"What does capture_all=True return?", o:["Only the final answer","All node outputs, with infra noise filtered","The session log","The compiled graph"], a:1,
+   why:"It returns per-node outputs, dropping dynamic internals and consecutive duplicates."},
+
+  {s:"Research", q:"Which type is the research repo's compiler IR?", o:["WorkflowNode","AgentNode","CanvasNode","EdgeSpec"], a:1,
+   why:"translator/ir.py defines AgentNode, covering default, delegator, ifelse, humanapproval, loop and remote_agent."},
+  {s:"Research", q:"Correct compile order in translator/", o:["canvas → lower → normalize → IR","canvas → IR → normalize → lower → Workflow","IR → canvas → normalize","normalize → canvas → lower"], a:1,
+   why:"canvas_to_structure → normalize_structure → lower_structure → Workflow."},
+  {s:"Research", q:"ADK version in research vs production?", o:["2.8.0 vs 2.8.0","2.9.2 vs 2.8.0","2.8.0 vs 2.9.2","3.0 vs 2.9"], a:1,
+   why:"Research runs 2.9.2; production pins 2.8.0."},
+  {s:"Research", q:"durable_resume_demo.py says durability is…", o:["Temporal","The session event log","Redis","A checkpoint file"], a:1,
+   why:"Resume replays from START and skips completed node@run_id units — replay, not durable execution."},
+  {s:"Research", q:"Which flag makes a node re-run on resume?", o:["rerun_on_resume=True","retry_on_resume=True","resume=True","idempotent=True"], a:0,
+   why:"It appears on @node(...) in hitl_rerun_agent and is a per-node replay decision."},
+  {s:"Research", q:"How does a node read the human's HITL answer?", o:["ctx.state['answer']","ctx.resume_inputs","RequestInput.value","session.last_event"], a:1,
+   why:"ctx.resume_inputs.get('human_review') returns the resume payload."},
+  {s:"Research", q:"Working tool nodes exist in…", o:["Production only","Research only","Both","Neither"], a:1,
+   why:"Research has tool_node_agent and node_tool_agent; production's builder is commented out."},
+  {s:"Compare", q:"The biggest architectural difference in durability is…", o:["Postgres vs SQLite","Temporal vs ADK replay","Sync vs async","Gemini vs OpenAI"], a:1,
+   why:"Production outsources durability to Temporal; research uses ADK's event-log replay."},
+  {s:"Compare", q:"Production has how many compilers?", o:["One","Two","Three","None"], a:1,
+   why:"app/runtime/adk.py for workflow.json, and agent_chain/agent_generator.py for agent chains."},
+  {s:"Compare", q:"Which is a real risk of the two-compiler setup?", o:["Slower startup","Router and loop semantics drifting apart","Larger Docker images","More model calls"], a:1,
+   why:"The same control-flow concepts are implemented twice, in different files, with no shared IR."}
+];
+
+const KEY = "adk2-guide-progress-v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { saved = {}; }
+
+const wrap = document.getElementById("questions");
+const bar = document.getElementById("bar");
+const count = document.getElementById("count");
+const score = document.getElementById("score");
+
+function total(){ return QUESTIONS.length; }
+function correctCount(){ return Object.values(saved).filter(Boolean).length; }
+
+function render(){
+  wrap.innerHTML = "";
+  let lastSection = "";
+  QUESTIONS.forEach((q, i) => {
+    if (q.s !== lastSection){
+      lastSection = q.s;
+      const h = document.createElement("h3");
+      h.textContent = q.s;
+      wrap.appendChild(h);
+    }
+    const card = document.createElement("div");
+    card.className = "q";
+    card.id = "q" + i;
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = "Question " + (i+1) + " of " + total();
+    card.appendChild(meta);
+
+    const p = document.createElement("p");
+    p.className = "prompt";
+    p.textContent = q.q;
+    card.appendChild(p);
+
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    q.o.forEach((text, j) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.textContent = text;
+      b.dataset.q = i;
+      b.dataset.j = j;
+      b.addEventListener("click", () => answer(i, j, card, opts, why));
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+
+    const why = document.createElement("div");
+    why.className = "why";
+    why.innerHTML = "<b>Why:</b> " + q.why;
+    card.appendChild(why);
+
+    wrap.appendChild(card);
+    if (saved[i] !== undefined) restore(i, card, opts, why);
+  });
+  updateProgress();
+}
+
+function answer(i, j, card, opts, why){
+  if (card.dataset.answered === "1") return;
+  card.dataset.answered = "1";
+  const right = QUESTIONS[i].a;
+  [...opts.children].forEach((btn, k) => {
+    btn.disabled = true;
+    if (k === right) btn.classList.add("correct");
+    if (k === j && k !== right) btn.classList.add("incorrect");
+  });
+  why.classList.add("show");
+  card.classList.add(j === right ? "done" : "wrong");
+  saved[i] = (j === right);
+  persist();
+  updateProgress();
+}
+
+function restore(i, card, opts, why){
+  card.dataset.answered = "1";
+  const right = QUESTIONS[i].a;
+  [...opts.children].forEach((btn, k) => {
+    btn.disabled = true;
+    if (k === right) btn.classList.add("correct");
+  });
+  why.classList.add("show");
+  card.classList.add(saved[i] ? "done" : "wrong");
+}
+
+function persist(){
+  try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+}
+
+function updateProgress(){
+  const c = correctCount();
+  const pct = total() ? Math.round(c * 100 / total()) : 0;
+  bar.style.width = pct + "%";
+  count.textContent = c + " / " + total();
+  score.textContent = "Score: " + c + " / " + total() + " (" + pct + "%)";
+}
+
+document.getElementById("reset").addEventListener("click", () => {
+  saved = {};
+  persist();
+  render();
+});
+
+document.getElementById("retryWrong").addEventListener("click", () => {
+  Object.keys(saved).forEach(k => { if (!saved[k]) delete saved[k]; });
+  persist();
+  render();
+});
+
+render();
+
+// Active-section highlight
+const links = [...document.querySelectorAll("#toc a")];
+const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+
+// Anchor navigation happens before the quiz is rendered, so re-scroll after render.
+if (location.hash) {
+  requestAnimationFrame(() => {
+    const target = document.querySelector(location.hash);
+    if (target) target.scrollIntoView({ block: "start" });
+  });
+}
+</script>
+</body>
+</html>

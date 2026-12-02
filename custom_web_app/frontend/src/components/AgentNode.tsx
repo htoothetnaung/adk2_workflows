@@ -18,7 +18,7 @@ export function AgentNode({ data }: NodeProps & { data: AgentCanvasNodeData }) {
         </div>
         <div className="canvas-node__label">
           <span className="canvas-node__type">Agent</span>
-          <strong>{data.name}</strong>
+          <strong title={data.name}>{data.displayLabel ?? data.name}</strong>
         </div>
       </div>
     </NodeShell>

@@ -1,0 +1,967 @@
+{
+  "id": "764050b1-ae89-4d66-92f2-5b1f34ea5ee8",
+  "created": 1793780355.3320239,
+  "status": "complete",
+  "config": {
+    "mode": "replay",
+    "case_ids": [
+      "python_json"
+    ],
+    "variants": [
+      "llm_verifier",
+      "openai",
+      "gemini",
+      "jev"
+    ],
+    "evidence_mode": "text",
+    "repetitions": 1,
+    "seed": 17,
+    "budget_usd": 1.0,
+    "replay_run_id": "19808143-3873-4b04-9897-044b64af9865"
+  },
+  "report": {
+    "run_id": "764050b1-ae89-4d66-92f2-5b1f34ea5ee8",
+    "status": "complete",
+    "config": {
+      "mode": "replay",
+      "case_ids": [
+        "python_json"
+      ],
+      "variants": [
+        "llm_verifier",
+        "openai",
+        "gemini",
+        "jev"
+      ],
+      "evidence_mode": "text",
+      "repetitions": 1,
+      "seed": 17,
+      "budget_usd": 1.0,
+      "replay_run_id": "19808143-3873-4b04-9897-044b64af9865"
+    },
+    "summary": [
+      {
+        "variant": "llm_verifier",
+        "evidence_mode": "text",
+        "scope": "replay",
+        "attempts": 1,
+        "graded_attempts": 0,
+        "successes": 0,
+        "success_rate": null,
+        "success_95ci": null,
+        "field_accuracy": null,
+        "false_completions": 0,
+        "false_completion_rate": null,
+        "environment_failures": 0,
+        "provider_failures": 1,
+        "mean_browser_actions": null,
+        "recovery_attempts": 0,
+        "errors": 1,
+        "median_ms": null,
+        "p95_ms": null,
+        "estimated_usd": null,
+        "cost_per_attempt_usd": null,
+        "actor_estimated_usd": 0,
+        "verifier_estimated_usd": null,
+        "cost_per_success_usd": null
+      },
+      {
+        "variant": "gemini",
+        "evidence_mode": "text",
+        "scope": "replay",
+        "attempts": 1,
+        "graded_attempts": 1,
+        "successes": 1,
+        "success_rate": 1.0,
+        "success_95ci": [
+          0.20654329147389294,
+          1
+        ],
+        "field_accuracy": 1.0,
+        "false_completions": 0,
+        "false_completion_rate": null,
+        "environment_failures": 0,
+        "provider_failures": 0,
+        "mean_browser_actions": 0,
+        "recovery_attempts": 0,
+        "errors": 0,
+        "median_ms": 2813.44,
+        "p95_ms": 2813.44,
+        "estimated_usd": 0.002957,
+        "cost_per_attempt_usd": 0.002957,
+        "actor_estimated_usd": 0,
+        "verifier_estimated_usd": 0.002957,
+        "cost_per_success_usd": 0.002957
+      },
+      {
+        "variant": "openai",
+        "evidence_mode": "text",
+        "scope": "replay",
+        "attempts": 1,
+        "graded_attempts": 0,
+        "successes": 0,
+        "success_rate": null,
+        "success_95ci": null,
+        "field_accuracy": null,
+        "false_completions": 0,
+        "false_completion_rate": null,
+        "environment_failures": 0,
+        "provider_failures": 1,
+        "mean_browser_actions": null,
+        "recovery_attempts": 0,
+        "errors": 1,
+        "median_ms": null,
+        "p95_ms": null,
+        "estimated_usd": null,
+        "cost_per_attempt_usd": null,
+        "actor_estimated_usd": 0,
+        "verifier_estimated_usd": null,
+        "cost_per_success_usd": null
+      },
+      {
+        "variant": "jev",
+        "evidence_mode": "text",
+        "scope": "replay",
+        "attempts": 1,
+        "graded_attempts": 1,
+        "successes": 1,
+        "success_rate": 1.0,
+        "success_95ci": [
+          0.20654329147389294,
+          1
+        ],
+        "field_accuracy": 1.0,
+        "false_completions": 0,
+        "false_completion_rate": null,
+        "environment_failures": 0,
+        "provider_failures": 0,
+        "mean_browser_actions": 0,
+        "recovery_attempts": 0,
+        "errors": 0,
+        "median_ms": 1309.71,
+        "p95_ms": 1309.71,
+        "estimated_usd": 0.00043218,
+        "cost_per_attempt_usd": 0.00043218,
+        "actor_estimated_usd": 0,
+        "verifier_estimated_usd": 0.00043218,
+        "cost_per_success_usd": 0.00043218
+      }
+    ],
+    "recorded_trials": 4,
+    "calls": 4,
+    "accounted_budget_usd": 0.022920930000000003,
+    "measured_usage_calls": 2,
+    "cost_notice": "USD values are standard list-price estimates from measured usage. Unknown usage stays unavailable; conservative call reservations still count against the scheduling budget. Local browser time is reported separately, not priced as an API tool fee.",
+    "accuracy_notice": "Independent source-backed grading; public-site failures are reported separately. Single runs and small samples do not establish superiority.",
+    "replay_notice": "Captured-evidence replay runs real endpoints. Initial-page/no-answer checkpoints are easy negative examples; inspect provenance and sample balance before interpreting accuracy.",
+    "adk_version": "2.13.0"
+  },
+  "trials": [
+    {
+      "id": "ce8abd95-b938-40c8-a847-10e78be67807",
+      "case_id": "python_json",
+      "variant": "llm_verifier",
+      "evidence_mode": "text",
+      "scope": "replay",
+      "status": "provider_failure",
+      "error": "RuntimeError: Provider authentication failed (HTTP 401). Replace the server API key and confirm account access; no fallback was used.",
+      "route": null,
+      "gold_route": "incomplete",
+      "evidence_hash": "5190f8c53c1fa0e0759d0ee74502c5b3fa817a7fe76e6ed6edcda1d77b4e56e4",
+      "provenance": "actual_initial_page_no_answer",
+      "source_run": "19808143-3873-4b04-9897-044b64af9865",
+      "source_trial": "a1ef255e-5dcd-49ba-b67a-987230ece735",
+      "grade": {
+        "success": false,
+        "field_accuracy": 0.0
+      },
+      "claimed_complete": false,
+      "calls": [
+        {
+          "id": 1,
+          "role": "verifier",
+          "model": "openai/gpt-6-luna",
+          "resolved_model": null,
+          "status": "error",
+          "usage": null,
+          "estimated_usd": null,
+          "pricing": {
+            "input": 0.1,
+            "output": 0.5,
+            "cached": 0.01,
+            "write_30m": 0.125,
+            "write_12h": 0.25,
+            "source": "https://developers.openai.com/api/docs/pricing",
+            "checked": "2026-11-04"
+          },
+          "reservation_usd": 0.01017575,
+          "latency_ms": 3391.57,
+          "error_type": "AuthenticationError"
+        }
+      ],
+      "estimated_usd": null,
+      "latency_ms": 3502.49,
+      "verifier_latency_ms": 3391.57
+    },
+    {
+      "id": "4d08fd4d-7f31-46e2-a34f-5e67ed0b7020",
+      "case_id": "python_json",
+      "variant": "gemini",
+      "evidence_mode": "text",
+      "scope": "replay",
+      "status": "complete",
+      "error": null,
+      "route": "incomplete",
+      "gold_route": "incomplete",
+      "evidence_hash": "5190f8c53c1fa0e0759d0ee74502c5b3fa817a7fe76e6ed6edcda1d77b4e56e4",
+      "provenance": "actual_initial_page_no_answer",
+      "source_run": "19808143-3873-4b04-9897-044b64af9865",
+      "source_trial": "a1ef255e-5dcd-49ba-b67a-987230ece735",
+      "grade": {
+        "success": true,
+        "field_accuracy": 1.0
+      },
+      "claimed_complete": false,
+      "calls": [
+        {
+          "id": 2,
+          "role": "verifier",
+          "model": "gemini-3.5-flash-lite",
+          "resolved_model": "gemini-3.5-flash-lite",
+          "status": "complete",
+          "usage": {
+            "input_tokens": 9515,
+            "output_tokens": 41,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_12h_tokens": 0,
+            "raw": {
+              "candidates_token_count": 41,
+              "prompt_token_count": 9515,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 9515
+                }
+              ],
+              "total_token_count": 9556
+            }
+          },
+          "estimated_usd": 0.002957,
+          "pricing": {
+            "input": 0.3,
+            "output": 2.5,
+            "cached": 0.03,
+            "write_30m": 0.3,
+            "write_12h": 0.3,
+            "source": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+            "checked": "2026-11-04"
+          },
+          "reservation_usd": 0.014271699999999998,
+          "latency_ms": 2703.81
+        }
+      ],
+      "estimated_usd": 0.002957,
+      "latency_ms": 2813.44,
+      "verifier_latency_ms": 2703.81
+    },
+    {
+      "id": "f784600e-2b8a-47bd-9f05-08a1df77c2a0",
+      "case_id": "python_json",
+      "variant": "openai",
+      "evidence_mode": "text",
+      "scope": "replay",
+      "status": "provider_failure",
+      "error": "RuntimeError: Provider authentication failed (HTTP 401). Replace the server API key and confirm account access; no fallback was used.",
+      "route": null,
+      "gold_route": "incomplete",
+      "evidence_hash": "5190f8c53c1fa0e0759d0ee74502c5b3fa817a7fe76e6ed6edcda1d77b4e56e4",
+      "provenance": "actual_initial_page_no_answer",
+      "source_run": "19808143-3873-4b04-9897-044b64af9865",
+      "source_trial": "a1ef255e-5dcd-49ba-b67a-987230ece735",
+      "grade": {
+        "success": false,
+        "field_accuracy": 0.0
+      },
+      "claimed_complete": false,
+      "calls": [
+        {
+          "id": 3,
+          "role": "verifier",
+          "model": "gpt-6-luna",
+          "resolved_model": null,
+          "status": "error",
+          "usage": null,
+          "estimated_usd": null,
+          "pricing": {
+            "input": 0.1,
+            "output": 0,
+            "cached": 0.01,
+            "write_30m": 0.125,
+            "write_12h": 0.25,
+            "source": "https://developers.openai.com/api/docs/guides/decisions",
+            "checked": "2026-11-04"
+          },
+          "reservation_usd": 0.009356,
+          "latency_ms": 1344.07,
+          "error_type": "DecisionProviderError"
+        }
+      ],
+      "estimated_usd": null,
+      "latency_ms": 1433.69,
+      "verifier_latency_ms": 1344.07
+    },
+    {
+      "id": "c972fd30-40c4-478f-ab17-ad78be07661c",
+      "case_id": "python_json",
+      "variant": "jev",
+      "evidence_mode": "text",
+      "scope": "replay",
+      "status": "complete",
+      "error": null,
+      "route": "incomplete",
+      "gold_route": "incomplete",
+      "evidence_hash": "5190f8c53c1fa0e0759d0ee74502c5b3fa817a7fe76e6ed6edcda1d77b4e56e4",
+      "provenance": "actual_initial_page_no_answer",
+      "source_run": "19808143-3873-4b04-9897-044b64af9865",
+      "source_trial": "a1ef255e-5dcd-49ba-b67a-987230ece735",
+      "grade": {
+        "success": true,
+        "field_accuracy": 1.0
+      },
+      "claimed_complete": false,
+      "calls": [
+        {
+          "id": 4,
+          "role": "verifier",
+          "model": "jev-1.14.0",
+          "resolved_model": "jev-1.14.0",
+          "status": "complete",
+          "usage": {
+            "input_tokens": 10290,
+            "output_tokens": 42,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_12h_tokens": 0,
+            "raw": {
+              "input_tokens": 10290,
+              "output_tokens": 42
+            }
+          },
+          "estimated_usd": 0.00043218,
+          "pricing": {
+            "input": 0.042,
+            "output": 0,
+            "cached": 0.042,
+            "write_30m": 0.042,
+            "write_12h": 0.042,
+            "source": "https://docs.typesafe.ai/models",
+            "checked": "2026-11-04"
+          },
+          "reservation_usd": 0.001571808,
+          "latency_ms": 1210.19
+        }
+      ],
+      "estimated_usd": 0.00043218,
+      "latency_ms": 1309.71,
+      "verifier_latency_ms": 1210.19
+    }
+  ],
+  "events": [
+    {
+      "seq": 51,
+      "created": 1793780355.3512647,
+      "type": "run_status",
+      "status": "queued"
+    },
+    {
+      "seq": 52,
+      "created": 1793780355.3908875,
+      "type": "run_status",
+      "status": "running"
+    },
+    {
+      "seq": 53,
+      "created": 1793780355.418787,
+      "type": "schedule",
+      "total_trials": 4,
+      "budget_usd": 1.0
+    },
+    {
+      "seq": 54,
+      "created": 1793780355.4358912,
+      "type": "progress",
+      "index": 1,
+      "total": 4
+    },
+    {
+      "seq": 55,
+      "created": 1793780355.453501,
+      "trial_id": "ce8abd95-b938-40c8-a847-10e78be67807",
+      "case_id": "python_json",
+      "variant": "llm_verifier",
+      "type": "trial_started",
+      "trial": {
+        "id": "ce8abd95-b938-40c8-a847-10e78be67807",
+        "case_id": "python_json",
+        "variant": "llm_verifier",
+        "scope": "replay"
+      }
+    },
+    {
+      "seq": 56,
+      "created": 1793780355.4926527,
+      "trial_id": "ce8abd95-b938-40c8-a847-10e78be67807",
+      "case_id": "python_json",
+      "variant": "llm_verifier",
+      "type": "adk_event",
+      "node": "captured_public_evidence",
+      "route": null,
+      "error": false,
+      "state_keys": []
+    },
+    {
+      "seq": 57,
+      "created": 1793780358.9174614,
+      "type": "model_call",
+      "call": {
+        "id": 1,
+        "role": "verifier",
+        "model": "openai/gpt-6-luna",
+        "resolved_model": null,
+        "status": "error",
+        "usage": null,
+        "estimated_usd": null,
+        "pricing": {
+          "input": 0.1,
+          "output": 0.5,
+          "cached": 0.01,
+          "write_30m": 0.125,
+          "write_12h": 0.25,
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "checked": "2026-11-04"
+        },
+        "reservation_usd": 0.01017575,
+        "latency_ms": 3391.57,
+        "error_type": "AuthenticationError"
+      },
+      "accounted_usd": 0.01017575
+    },
+    {
+      "seq": 58,
+      "created": 1793780358.9385598,
+      "trial_id": "ce8abd95-b938-40c8-a847-10e78be67807",
+      "case_id": "python_json",
+      "variant": "llm_verifier",
+      "type": "adk_event",
+      "node": "llm_completion_verifier",
+      "route": null,
+      "error": true,
+      "state_keys": []
+    },
+    {
+      "seq": 59,
+      "created": 1793780358.9730027,
+      "type": "trial_complete",
+      "trial": {
+        "id": "ce8abd95-b938-40c8-a847-10e78be67807",
+        "case_id": "python_json",
+        "variant": "llm_verifier",
+        "evidence_mode": "text",
+        "scope": "replay",
+        "status": "provider_failure",
+        "error": "RuntimeError: Provider authentication failed (HTTP 401). Replace the server API key and confirm account access; no fallback was used.",
+        "route": null,
+        "gold_route": "incomplete",
+        "evidence_hash": "5190f8c53c1fa0e0759d0ee74502c5b3fa817a7fe76e6ed6edcda1d77b4e56e4",
+        "provenance": "actual_initial_page_no_answer",
+        "source_run": "19808143-3873-4b04-9897-044b64af9865",
+        "source_trial": "a1ef255e-5dcd-49ba-b67a-987230ece735",
+        "grade": {
+          "success": false,
+          "field_accuracy": 0.0
+        },
+        "claimed_complete": false,
+        "calls": [
+          {
+            "id": 1,
+            "role": "verifier",
+            "model": "openai/gpt-6-luna",
+            "resolved_model": null,
+            "status": "error",
+            "usage": null,
+            "estimated_usd": null,
+            "pricing": {
+              "input": 0.1,
+              "output": 0.5,
+              "cached": 0.01,
+              "write_30m": 0.125,
+              "write_12h": 0.25,
+              "source": "https://developers.openai.com/api/docs/pricing",
+              "checked": "2026-11-04"
+            },
+            "reservation_usd": 0.01017575,
+            "latency_ms": 3391.57,
+            "error_type": "AuthenticationError"
+          }
+        ],
+        "estimated_usd": null,
+        "latency_ms": 3502.49,
+        "verifier_latency_ms": 3391.57
+      }
+    },
+    {
+      "seq": 60,
+      "created": 1793780358.9901435,
+      "type": "progress",
+      "index": 2,
+      "total": 4
+    },
+    {
+      "seq": 61,
+      "created": 1793780359.0122263,
+      "trial_id": "4d08fd4d-7f31-46e2-a34f-5e67ed0b7020",
+      "case_id": "python_json",
+      "variant": "gemini",
+      "type": "trial_started",
+      "trial": {
+        "id": "4d08fd4d-7f31-46e2-a34f-5e67ed0b7020",
+        "case_id": "python_json",
+        "variant": "gemini",
+        "scope": "replay"
+      }
+    },
+    {
+      "seq": 62,
+      "created": 1793780359.034425,
+      "trial_id": "4d08fd4d-7f31-46e2-a34f-5e67ed0b7020",
+      "case_id": "python_json",
+      "variant": "gemini",
+      "type": "adk_event",
+      "node": "captured_public_evidence",
+      "route": null,
+      "error": false,
+      "state_keys": []
+    },
+    {
+      "seq": 63,
+      "created": 1793780361.7671888,
+      "type": "model_call",
+      "call": {
+        "id": 2,
+        "role": "verifier",
+        "model": "gemini-3.5-flash-lite",
+        "resolved_model": "gemini-3.5-flash-lite",
+        "status": "complete",
+        "usage": {
+          "input_tokens": 9515,
+          "output_tokens": 41,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "raw": {
+            "candidates_token_count": 41,
+            "prompt_token_count": 9515,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 9515
+              }
+            ],
+            "total_token_count": 9556
+          }
+        },
+        "estimated_usd": 0.002957,
+        "pricing": {
+          "input": 0.3,
+          "output": 2.5,
+          "cached": 0.03,
+          "write_30m": 0.3,
+          "write_12h": 0.3,
+          "source": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+          "checked": "2026-11-04"
+        },
+        "reservation_usd": 0.014271699999999998,
+        "latency_ms": 2703.81
+      },
+      "accounted_usd": 0.01313275
+    },
+    {
+      "seq": 64,
+      "created": 1793780361.7863019,
+      "trial_id": "4d08fd4d-7f31-46e2-a34f-5e67ed0b7020",
+      "case_id": "python_json",
+      "variant": "gemini",
+      "type": "adk_event",
+      "node": "browser_completion_check",
+      "route": "incomplete",
+      "error": false,
+      "state_keys": [
+        "browser_completion"
+      ]
+    },
+    {
+      "seq": 65,
+      "created": 1793780361.8062668,
+      "trial_id": "4d08fd4d-7f31-46e2-a34f-5e67ed0b7020",
+      "case_id": "python_json",
+      "variant": "gemini",
+      "type": "adk_event",
+      "node": "replay_incomplete",
+      "route": null,
+      "error": false,
+      "state_keys": []
+    },
+    {
+      "seq": 66,
+      "created": 1793780361.8442018,
+      "type": "trial_complete",
+      "trial": {
+        "id": "4d08fd4d-7f31-46e2-a34f-5e67ed0b7020",
+        "case_id": "python_json",
+        "variant": "gemini",
+        "evidence_mode": "text",
+        "scope": "replay",
+        "status": "complete",
+        "error": null,
+        "route": "incomplete",
+        "gold_route": "incomplete",
+        "evidence_hash": "5190f8c53c1fa0e0759d0ee74502c5b3fa817a7fe76e6ed6edcda1d77b4e56e4",
+        "provenance": "actual_initial_page_no_answer",
+        "source_run": "19808143-3873-4b04-9897-044b64af9865",
+        "source_trial": "a1ef255e-5dcd-49ba-b67a-987230ece735",
+        "grade": {
+          "success": true,
+          "field_accuracy": 1.0
+        },
+        "claimed_complete": false,
+        "calls": [
+          {
+            "id": 2,
+            "role": "verifier",
+            "model": "gemini-3.5-flash-lite",
+            "resolved_model": "gemini-3.5-flash-lite",
+            "status": "complete",
+            "usage": {
+              "input_tokens": 9515,
+              "output_tokens": 41,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "cache_write_12h_tokens": 0,
+              "raw": {
+                "candidates_token_count": 41,
+                "prompt_token_count": 9515,
+                "prompt_tokens_details": [
+                  {
+                    "modality": "TEXT",
+                    "token_count": 9515
+                  }
+                ],
+                "total_token_count": 9556
+              }
+            },
+            "estimated_usd": 0.002957,
+            "pricing": {
+              "input": 0.3,
+              "output": 2.5,
+              "cached": 0.03,
+              "write_30m": 0.3,
+              "write_12h": 0.3,
+              "source": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+              "checked": "2026-11-04"
+            },
+            "reservation_usd": 0.014271699999999998,
+            "latency_ms": 2703.81
+          }
+        ],
+        "estimated_usd": 0.002957,
+        "latency_ms": 2813.44,
+        "verifier_latency_ms": 2703.81
+      }
+    },
+    {
+      "seq": 67,
+      "created": 1793780361.8618658,
+      "type": "progress",
+      "index": 3,
+      "total": 4
+    },
+    {
+      "seq": 68,
+      "created": 1793780361.8796866,
+      "trial_id": "f784600e-2b8a-47bd-9f05-08a1df77c2a0",
+      "case_id": "python_json",
+      "variant": "openai",
+      "type": "trial_started",
+      "trial": {
+        "id": "f784600e-2b8a-47bd-9f05-08a1df77c2a0",
+        "case_id": "python_json",
+        "variant": "openai",
+        "scope": "replay"
+      }
+    },
+    {
+      "seq": 69,
+      "created": 1793780361.9128659,
+      "trial_id": "f784600e-2b8a-47bd-9f05-08a1df77c2a0",
+      "case_id": "python_json",
+      "variant": "openai",
+      "type": "adk_event",
+      "node": "captured_public_evidence",
+      "route": null,
+      "error": false,
+      "state_keys": []
+    },
+    {
+      "seq": 70,
+      "created": 1793780363.2767189,
+      "type": "model_call",
+      "call": {
+        "id": 3,
+        "role": "verifier",
+        "model": "gpt-6-luna",
+        "resolved_model": null,
+        "status": "error",
+        "usage": null,
+        "estimated_usd": null,
+        "pricing": {
+          "input": 0.1,
+          "output": 0,
+          "cached": 0.01,
+          "write_30m": 0.125,
+          "write_12h": 0.25,
+          "source": "https://developers.openai.com/api/docs/guides/decisions",
+          "checked": "2026-11-04"
+        },
+        "reservation_usd": 0.009356,
+        "latency_ms": 1344.07,
+        "error_type": "DecisionProviderError"
+      },
+      "accounted_usd": 0.022488750000000002
+    },
+    {
+      "seq": 71,
+      "created": 1793780363.2976935,
+      "trial_id": "f784600e-2b8a-47bd-9f05-08a1df77c2a0",
+      "case_id": "python_json",
+      "variant": "openai",
+      "type": "adk_event",
+      "node": "browser_completion_check",
+      "route": null,
+      "error": true,
+      "state_keys": []
+    },
+    {
+      "seq": 72,
+      "created": 1793780363.3282037,
+      "type": "trial_complete",
+      "trial": {
+        "id": "f784600e-2b8a-47bd-9f05-08a1df77c2a0",
+        "case_id": "python_json",
+        "variant": "openai",
+        "evidence_mode": "text",
+        "scope": "replay",
+        "status": "provider_failure",
+        "error": "RuntimeError: Provider authentication failed (HTTP 401). Replace the server API key and confirm account access; no fallback was used.",
+        "route": null,
+        "gold_route": "incomplete",
+        "evidence_hash": "5190f8c53c1fa0e0759d0ee74502c5b3fa817a7fe76e6ed6edcda1d77b4e56e4",
+        "provenance": "actual_initial_page_no_answer",
+        "source_run": "19808143-3873-4b04-9897-044b64af9865",
+        "source_trial": "a1ef255e-5dcd-49ba-b67a-987230ece735",
+        "grade": {
+          "success": false,
+          "field_accuracy": 0.0
+        },
+        "claimed_complete": false,
+        "calls": [
+          {
+            "id": 3,
+            "role": "verifier",
+            "model": "gpt-6-luna",
+            "resolved_model": null,
+            "status": "error",
+            "usage": null,
+            "estimated_usd": null,
+            "pricing": {
+              "input": 0.1,
+              "output": 0,
+              "cached": 0.01,
+              "write_30m": 0.125,
+              "write_12h": 0.25,
+              "source": "https://developers.openai.com/api/docs/guides/decisions",
+              "checked": "2026-11-04"
+            },
+            "reservation_usd": 0.009356,
+            "latency_ms": 1344.07,
+            "error_type": "DecisionProviderError"
+          }
+        ],
+        "estimated_usd": null,
+        "latency_ms": 1433.69,
+        "verifier_latency_ms": 1344.07
+      }
+    },
+    {
+      "seq": 73,
+      "created": 1793780363.3422902,
+      "type": "progress",
+      "index": 4,
+      "total": 4
+    },
+    {
+      "seq": 74,
+      "created": 1793780363.3565345,
+      "trial_id": "c972fd30-40c4-478f-ab17-ad78be07661c",
+      "case_id": "python_json",
+      "variant": "jev",
+      "type": "trial_started",
+      "trial": {
+        "id": "c972fd30-40c4-478f-ab17-ad78be07661c",
+        "case_id": "python_json",
+        "variant": "jev",
+        "scope": "replay"
+      }
+    },
+    {
+      "seq": 75,
+      "created": 1793780363.380138,
+      "trial_id": "c972fd30-40c4-478f-ab17-ad78be07661c",
+      "case_id": "python_json",
+      "variant": "jev",
+      "type": "adk_event",
+      "node": "captured_public_evidence",
+      "route": null,
+      "error": false,
+      "state_keys": []
+    },
+    {
+      "seq": 76,
+      "created": 1793780364.6073773,
+      "type": "model_call",
+      "call": {
+        "id": 4,
+        "role": "verifier",
+        "model": "jev-1.14.0",
+        "resolved_model": "jev-1.14.0",
+        "status": "complete",
+        "usage": {
+          "input_tokens": 10290,
+          "output_tokens": 42,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "raw": {
+            "input_tokens": 10290,
+            "output_tokens": 42
+          }
+        },
+        "estimated_usd": 0.00043218,
+        "pricing": {
+          "input": 0.042,
+          "output": 0,
+          "cached": 0.042,
+          "write_30m": 0.042,
+          "write_12h": 0.042,
+          "source": "https://docs.typesafe.ai/models",
+          "checked": "2026-11-04"
+        },
+        "reservation_usd": 0.001571808,
+        "latency_ms": 1210.19
+      },
+      "accounted_usd": 0.022920930000000003
+    },
+    {
+      "seq": 77,
+      "created": 1793780364.6279454,
+      "trial_id": "c972fd30-40c4-478f-ab17-ad78be07661c",
+      "case_id": "python_json",
+      "variant": "jev",
+      "type": "adk_event",
+      "node": "browser_completion_check",
+      "route": "incomplete",
+      "error": false,
+      "state_keys": [
+        "browser_completion"
+      ]
+    },
+    {
+      "seq": 78,
+      "created": 1793780364.647638,
+      "trial_id": "c972fd30-40c4-478f-ab17-ad78be07661c",
+      "case_id": "python_json",
+      "variant": "jev",
+      "type": "adk_event",
+      "node": "replay_incomplete",
+      "route": null,
+      "error": false,
+      "state_keys": []
+    },
+    {
+      "seq": 79,
+      "created": 1793780364.6840484,
+      "type": "trial_complete",
+      "trial": {
+        "id": "c972fd30-40c4-478f-ab17-ad78be07661c",
+        "case_id": "python_json",
+        "variant": "jev",
+        "evidence_mode": "text",
+        "scope": "replay",
+        "status": "complete",
+        "error": null,
+        "route": "incomplete",
+        "gold_route": "incomplete",
+        "evidence_hash": "5190f8c53c1fa0e0759d0ee74502c5b3fa817a7fe76e6ed6edcda1d77b4e56e4",
+        "provenance": "actual_initial_page_no_answer",
+        "source_run": "19808143-3873-4b04-9897-044b64af9865",
+        "source_trial": "a1ef255e-5dcd-49ba-b67a-987230ece735",
+        "grade": {
+          "success": true,
+          "field_accuracy": 1.0
+        },
+        "claimed_complete": false,
+        "calls": [
+          {
+            "id": 4,
+            "role": "verifier",
+            "model": "jev-1.14.0",
+            "resolved_model": "jev-1.14.0",
+            "status": "complete",
+            "usage": {
+              "input_tokens": 10290,
+              "output_tokens": 42,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "cache_write_12h_tokens": 0,
+              "raw": {
+                "input_tokens": 10290,
+                "output_tokens": 42
+              }
+            },
+            "estimated_usd": 0.00043218,
+            "pricing": {
+              "input": 0.042,
+              "output": 0,
+              "cached": 0.042,
+              "write_30m": 0.042,
+              "write_12h": 0.042,
+              "source": "https://docs.typesafe.ai/models",
+              "checked": "2026-11-04"
+            },
+            "reservation_usd": 0.001571808,
+            "latency_ms": 1210.19
+          }
+        ],
+        "estimated_usd": 0.00043218,
+        "latency_ms": 1309.71,
+        "verifier_latency_ms": 1210.19
+      }
+    },
+    {
+      "seq": 80,
+      "created": 1793780364.7203581,
+      "type": "run_status",
+      "status": "complete"
+    }
+  ]
+}

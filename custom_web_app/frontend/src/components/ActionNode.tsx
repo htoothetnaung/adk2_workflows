@@ -20,10 +20,16 @@ export function ActionNode({ data }: NodeProps & { data: ActionCanvasNodeData })
           </svg>
         </div>
         <div className="canvas-node__label">
-          <span className="canvas-node__type">
-            Action · {data.kind === "tool" ? "Tool" : "Function"}
+          <span className={`canvas-node__type${data.classifierCall ? " canvas-node__type--classifier-call" : ""}`} title={data.classifierCall?.method}>
+            {data.classifierCall
+              ? "FunctionNode · classify()"
+              : data.kind === "tool"
+                ? "Action · Tool"
+                : data.kind === "jev"
+                  ? "Action · Jev policy"
+                  : "FunctionNode"}
           </span>
-          <strong>{data.name}</strong>
+          <strong title={data.name}>{data.displayLabel ?? data.name}</strong>
         </div>
       </div>
     </NodeShell>

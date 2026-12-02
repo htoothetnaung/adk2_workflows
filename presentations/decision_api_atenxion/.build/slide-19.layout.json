@@ -1,0 +1,6 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/jttagm","index":18,"layout":{"id":"ly/ux4ruhcv","name":"Title Slide"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/4betsnyl","kind":"textbox","name":"Title 3","position":{"left":41.33,"top":182.55,"width":992,"height":261.57},"text":"A measured pilot\nfor Atenxion","style":{"fontSize":96,"typeface":"Helvetica Neue","color":"#000000","alignment":"left"}},
+{"id":"sh/5cnulsz6","kind":"textbox","name":"Subtitle 4","position":{"left":41.33,"top":522.13,"width":374.67,"height":113.41},"text":"Three providers\nOne Agent Node baseline\nMeasured product value","style":{"fontSize":26.67,"typeface":"Helvetica Neue","color":"#000000","alignment":"left"}},
+{"id":"sh/ipwbqdgf","kind":"textbox","name":"Subtitle 4","position":{"left":41.33,"top":41.18,"width":169.33,"height":68.15},"text":"Discussion","style":{"fontSize":24,"typeface":"Helvetica Neue","color":"#000000","alignment":"left"},"geometry":"rect"}
+]}

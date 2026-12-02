@@ -1,0 +1,369 @@
+.canvas-classifier{position:relative;min-width:260px;max-width:320px;padding:18px 20px;border:2px solid #0f766e;border-radius:12px;background:#fff;box-shadow:0 7px 20px #0f766e12;cursor:pointer}.canvas-classifier>strong,.canvas-classifier>small,.canvas-classifier__kind{display:block}.canvas-classifier>strong{font-size:14px;margin:6px 0}.canvas-classifier>small{font-size:10px;color:#64748b;overflow-wrap:anywhere}.canvas-classifier__kind{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#0f766e;font-weight:800}.canvas-classifier__routes{margin-top:13px;border-top:1px solid #e2e8f0;padding-top:4px}.canvas-classifier__routes>div{position:relative;text-align:right;padding:4px 1px;font-size:10px;color:#28534e}.canvas-classifier__routes .react-flow__handle{right:-26px;background:#0f766e}.classifier-panel{width:min(530px,96vw)}.classifier-tabs{display:flex;gap:6px;padding:12px 20px;border-bottom:1px solid #e2e8f0}.classifier-tabs button{border:0;border-radius:6px;padding:8px 16px;background:#f1f5f9;cursor:pointer;text-transform:capitalize}.classifier-tabs button.active{background:#dff2ed;color:#115c53}.classifier-panel__hint,.classifier-panel__footer p{font-size:12px;line-height:1.6;color:#64748b}.classifier-panel__footer{padding:12px 20px 16px;border-top:1px solid #e2e8f0;background:#f8fafc}.classifier-panel__footer p{margin:4px 0 10px}.classifier-panel__primary{border:0;border-radius:6px;padding:10px 14px;background:#0f766e;color:white;cursor:pointer;font-weight:700}.classifier-panel__primary:disabled{opacity:.45;cursor:not-allowed}.classifier-panel__error{padding:9px 12px;background:#fff1f2;color:#a13345;font-size:12px;border-radius:6px;margin:8px 0}.classifier-panel__result{max-height:430px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#0f172a;color:#e2e8f0;padding:14px;border-radius:6px;font-size:11px}
+
+/* Render the classifier editor over the full viewport, independent of canvas height. */
+.fields-panel__backdrop.classifier-panel__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.24);
+}
+
+.fields-panel.classifier-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 1001;
+  width: min(520px, 100vw);
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-left: 1px solid #e2e8f0;
+  box-shadow: -20px 0 45px rgba(15, 23, 42, 0.16);
+}
+
+.classifier-panel__summary {
+  margin: 0 0 0.75rem;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.classifier-panel__notice {
+  margin: 0.5rem 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.5rem;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.classifier-data-flow {
+  margin: 0.8rem 0;
+  padding: 0.65rem 0.8rem;
+}
+
+.classifier-data-flow summary {
+  color: #115c53;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.classifier-data-flow p {
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.classifier-panel__footer small {
+  display: block;
+  margin-top: 0.55rem;
+  color: #64748b;
+  font-size: 0.7rem;
+}
+
+.classifier-panel__instructions-field {
+  gap: 0.5rem;
+}
+
+.classifier-panel__instructions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.classifier-panel__instructions-heading label {
+  color: #64748b;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.classifier-panel__expand-instructions {
+  flex: 0 0 auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.45rem;
+  padding: 0.35rem 0.55rem;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.classifier-panel__expand-instructions:hover {
+  border-color: #0f766e;
+  color: #0f766e;
+}
+
+.classifier-panel__instructions-field textarea {
+  min-height: 13rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.classifier-call-panel__body h3 {
+  margin: 0 0 0.65rem;
+  color: #1e293b;
+  font-size: 0.92rem;
+}
+
+.classifier-call-panel__source-note,
+.classifier-call-panel__overview p,
+.classifier-call-panel__instructions {
+  color: #475569;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.classifier-call-panel__overview {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.8rem 0 1.2rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #dbe7e5;
+  border-radius: 0.65rem;
+  background: #f4faf8;
+}
+
+.classifier-call-panel__overview > div {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.classifier-call-panel__overview > div > span,
+.classifier-call-panel__criteria-label {
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.classifier-call-panel__overview strong {
+  color: #0f172a;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.classifier-call-panel__overview p {
+  margin: 0;
+}
+
+.classifier-call-panel__overview code {
+  display: inline-block;
+  margin: 0 0.3rem 0.15rem 0;
+}
+
+.classifier-call-panel__questions > ol {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: question;
+}
+
+.classifier-call-panel__question {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.65rem;
+  background: #fff;
+  counter-increment: question;
+}
+
+.classifier-call-panel__question-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.classifier-call-panel__question-heading h4 {
+  margin: 0;
+  color: #0f766e;
+  font-size: 0.8rem;
+}
+
+.classifier-call-panel__question-heading h4::before {
+  content: counter(question);
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #e0f2ef;
+  color: #115c53;
+  font-size: 0.68rem;
+}
+
+.classifier-call-panel__question-heading > span {
+  flex: 0 0 auto;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.classifier-call-panel__instructions {
+  margin: 0.6rem 0;
+  white-space: pre-wrap;
+}
+
+.classifier-call-panel__criteria-label {
+  margin: 0.65rem 0 0.35rem;
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+}
+
+.classifier-call-panel__criteria {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.classifier-call-panel__criteria li,
+.classifier-call-panel__scale li {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.38fr) 1fr;
+  gap: 0.5rem;
+  align-items: start;
+  color: #475569;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.classifier-call-panel__criteria code,
+.classifier-call-panel__scale code {
+  overflow-wrap: anywhere;
+  color: #334155;
+}
+
+.classifier-call-panel__criterion-text {
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.45rem;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.classifier-call-panel__scale {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: level;
+}
+
+.classifier-call-panel__scale li {
+  grid-template-columns: 2rem 1fr;
+  counter-increment: level;
+}
+
+.classifier-call-panel__scale code::before {
+  content: "Level ";
+  font-family: inherit;
+}
+
+.classifier-instructions-editor__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.classifier-instructions-editor {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(1200px, 100%);
+  height: min(920px, 100%);
+  min-height: 0;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  border: 1px solid #dbe3eb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 28px 90px rgba(15, 23, 42, 0.3);
+}
+
+.classifier-instructions-editor__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.classifier-instructions-editor__header h2 {
+  margin: 0.25rem 0 0;
+  color: #172033;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+}
+
+.classifier-instructions-editor__hint {
+  margin: 0.9rem 0;
+  color: #64748b;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.classifier-instructions-editor__textarea {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  color: #172033;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.65;
+  resize: none;
+}
+
+.classifier-instructions-editor__textarea:focus {
+  outline: 2px solid rgba(0, 169, 149, 0.2);
+  border-color: #00a995;
+}
+
+.classifier-instructions-editor__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .fields-panel.classifier-panel {
+    width: 100vw;
+  }
+
+  .classifier-instructions-editor__backdrop {
+    padding: 0.5rem;
+  }
+
+  .classifier-instructions-editor {
+    height: 100%;
+    border-radius: 10px;
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "id": "7db9b10e-4532-4268-94a8-6dbd79767706",
+  "created": 1793780422.0172765,
+  "status": "complete",
+  "config": {
+    "mode": "replay",
+    "case_ids": [
+      "python_json"
+    ],
+    "variants": [
+      "gemini"
+    ],
+    "evidence_mode": "vision",
+    "repetitions": 1,
+    "seed": 17,
+    "budget_usd": 1.0,
+    "replay_run_id": "19808143-3873-4b04-9897-044b64af9865"
+  },
+  "report": {
+    "run_id": "7db9b10e-4532-4268-94a8-6dbd79767706",
+    "status": "complete",
+    "config": {
+      "mode": "replay",
+      "case_ids": [
+        "python_json"
+      ],
+      "variants": [
+        "gemini"
+      ],
+      "evidence_mode": "vision",
+      "repetitions": 1,
+      "seed": 17,
+      "budget_usd": 1.0,
+      "replay_run_id": "19808143-3873-4b04-9897-044b64af9865"
+    },
+    "summary": [
+      {
+        "variant": "gemini",
+        "evidence_mode": "vision",
+        "scope": "replay",
+        "attempts": 1,
+        "graded_attempts": 1,
+        "successes": 1,
+        "success_rate": 1.0,
+        "success_95ci": [
+          0.20654329147389294,
+          1
+        ],
+        "field_accuracy": 1.0,
+        "false_completions": 0,
+        "false_completion_rate": null,
+        "environment_failures": 0,
+        "provider_failures": 0,
+        "mean_browser_actions": 0,
+        "recovery_attempts": 0,
+        "errors": 0,
+        "median_ms": 3349.94,
+        "p95_ms": 3349.94,
+        "estimated_usd": 0.0032846,
+        "cost_per_attempt_usd": 0.0032846,
+        "actor_estimated_usd": 0,
+        "verifier_estimated_usd": 0.0032846,
+        "cost_per_success_usd": 0.0032846
+      }
+    ],
+    "recorded_trials": 1,
+    "calls": 1,
+    "accounted_budget_usd": 0.0032846,
+    "measured_usage_calls": 1,
+    "cost_notice": "USD values are standard list-price estimates from measured usage. Unknown usage stays unavailable; conservative call reservations still count against the scheduling budget. Local browser time is reported separately, not priced as an API tool fee.",
+    "accuracy_notice": "Independent source-backed grading; public-site failures are reported separately. Single runs and small samples do not establish superiority.",
+    "replay_notice": "Captured-evidence replay runs real endpoints. Initial-page/no-answer checkpoints are easy negative examples; inspect provenance and sample balance before interpreting accuracy.",
+    "adk_version": "2.13.0"
+  },
+  "trials": [
+    {
+      "id": "9b236229-6a6a-4fcc-bbe3-7f679b410514",
+      "case_id": "python_json",
+      "variant": "gemini",
+      "evidence_mode": "vision",
+      "scope": "replay",
+      "status": "complete",
+      "error": null,
+      "route": "incomplete",
+      "gold_route": "incomplete",
+      "evidence_hash": "5190f8c53c1fa0e0759d0ee74502c5b3fa817a7fe76e6ed6edcda1d77b4e56e4",
+      "provenance": "actual_initial_page_no_answer",
+      "source_run": "19808143-3873-4b04-9897-044b64af9865",
+      "source_trial": "a1ef255e-5dcd-49ba-b67a-987230ece735",
+      "grade": {
+        "success": true,
+        "field_accuracy": 1.0
+      },
+      "claimed_complete": false,
+      "calls": [
+        {
+          "id": 1,
+          "role": "verifier",
+          "model": "gemini-3.5-flash-lite",
+          "resolved_model": "gemini-3.5-flash-lite",
+          "status": "complete",
+          "usage": {
+            "input_tokens": 10607,
+            "output_tokens": 41,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_12h_tokens": 0,
+            "raw": {
+              "candidates_token_count": 41,
+              "prompt_token_count": 10607,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 9515
+                },
+                {
+                  "modality": "IMAGE",
+                  "token_count": 1092
+                }
+              ],
+              "total_token_count": 10648
+            }
+          },
+          "estimated_usd": 0.0032846,
+          "pricing": {
+            "input": 0.3,
+            "output": 2.5,
+            "cached": 0.03,
+            "write_30m": 0.3,
+            "write_12h": 0.3,
+            "source": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+            "checked": "2026-11-04"
+          },
+          "reservation_usd": 0.019186899999999996,
+          "latency_ms": 3231.73
+        }
+      ],
+      "estimated_usd": 0.0032846,
+      "latency_ms": 3349.94,
+      "verifier_latency_ms": 3231.73
+    }
+  ],
+  "events": [
+    {
+      "seq": 81,
+      "created": 1793780422.0357475,
+      "type": "run_status",
+      "status": "queued"
+    },
+    {
+      "seq": 82,
+      "created": 1793780422.0694246,
+      "type": "run_status",
+      "status": "running"
+    },
+    {
+      "seq": 83,
+      "created": 1793780422.0966563,
+      "type": "schedule",
+      "total_trials": 1,
+      "budget_usd": 1.0
+    },
+    {
+      "seq": 84,
+      "created": 1793780422.1136682,
+      "type": "progress",
+      "index": 1,
+      "total": 1
+    },
+    {
+      "seq": 85,
+      "created": 1793780422.1375952,
+      "trial_id": "9b236229-6a6a-4fcc-bbe3-7f679b410514",
+      "case_id": "python_json",
+      "variant": "gemini",
+      "type": "trial_started",
+      "trial": {
+        "id": "9b236229-6a6a-4fcc-bbe3-7f679b410514",
+        "case_id": "python_json",
+        "variant": "gemini",
+        "scope": "replay"
+      }
+    },
+    {
+      "seq": 86,
+      "created": 1793780422.1744611,
+      "trial_id": "9b236229-6a6a-4fcc-bbe3-7f679b410514",
+      "case_id": "python_json",
+      "variant": "gemini",
+      "type": "adk_event",
+      "node": "captured_public_evidence",
+      "route": null,
+      "error": false,
+      "state_keys": []
+    },
+    {
+      "seq": 87,
+      "created": 1793780425.4309564,
+      "type": "model_call",
+      "call": {
+        "id": 1,
+        "role": "verifier",
+        "model": "gemini-3.5-flash-lite",
+        "resolved_model": "gemini-3.5-flash-lite",
+        "status": "complete",
+        "usage": {
+          "input_tokens": 10607,
+          "output_tokens": 41,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "raw": {
+            "candidates_token_count": 41,
+            "prompt_token_count": 10607,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 9515
+              },
+              {
+                "modality": "IMAGE",
+                "token_count": 1092
+              }
+            ],
+            "total_token_count": 10648
+          }
+        },
+        "estimated_usd": 0.0032846,
+        "pricing": {
+          "input": 0.3,
+          "output": 2.5,
+          "cached": 0.03,
+          "write_30m": 0.3,
+          "write_12h": 0.3,
+          "source": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+          "checked": "2026-11-04"
+        },
+        "reservation_usd": 0.019186899999999996,
+        "latency_ms": 3231.73
+      },
+      "accounted_usd": 0.0032846
+    },
+    {
+      "seq": 88,
+      "created": 1793780425.4499156,
+      "trial_id": "9b236229-6a6a-4fcc-bbe3-7f679b410514",
+      "case_id": "python_json",
+      "variant": "gemini",
+      "type": "adk_event",
+      "node": "browser_completion_check",
+      "route": "incomplete",
+      "error": false,
+      "state_keys": [
+        "browser_completion"
+      ]
+    },
+    {
+      "seq": 89,
+      "created": 1793780425.4696531,
+      "trial_id": "9b236229-6a6a-4fcc-bbe3-7f679b410514",
+      "case_id": "python_json",
+      "variant": "gemini",
+      "type": "adk_event",
+      "node": "replay_incomplete",
+      "route": null,
+      "error": false,
+      "state_keys": []
+    },
+    {
+      "seq": 90,
+      "created": 1793780425.5051794,
+      "type": "trial_complete",
+      "trial": {
+        "id": "9b236229-6a6a-4fcc-bbe3-7f679b410514",
+        "case_id": "python_json",
+        "variant": "gemini",
+        "evidence_mode": "vision",
+        "scope": "replay",
+        "status": "complete",
+        "error": null,
+        "route": "incomplete",
+        "gold_route": "incomplete",
+        "evidence_hash": "5190f8c53c1fa0e0759d0ee74502c5b3fa817a7fe76e6ed6edcda1d77b4e56e4",
+        "provenance": "actual_initial_page_no_answer",
+        "source_run": "19808143-3873-4b04-9897-044b64af9865",
+        "source_trial": "a1ef255e-5dcd-49ba-b67a-987230ece735",
+        "grade": {
+          "success": true,
+          "field_accuracy": 1.0
+        },
+        "claimed_complete": false,
+        "calls": [
+          {
+            "id": 1,
+            "role": "verifier",
+            "model": "gemini-3.5-flash-lite",
+            "resolved_model": "gemini-3.5-flash-lite",
+            "status": "complete",
+            "usage": {
+              "input_tokens": 10607,
+              "output_tokens": 41,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "cache_write_12h_tokens": 0,
+              "raw": {
+                "candidates_token_count": 41,
+                "prompt_token_count": 10607,
+                "prompt_tokens_details": [
+                  {
+                    "modality": "TEXT",
+                    "token_count": 9515
+                  },
+                  {
+                    "modality": "IMAGE",
+                    "token_count": 1092
+                  }
+                ],
+                "total_token_count": 10648
+              }
+            },
+            "estimated_usd": 0.0032846,
+            "pricing": {
+              "input": 0.3,
+              "output": 2.5,
+              "cached": 0.03,
+              "write_30m": 0.3,
+              "write_12h": 0.3,
+              "source": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+              "checked": "2026-11-04"
+            },
+            "reservation_usd": 0.019186899999999996,
+            "latency_ms": 3231.73
+          }
+        ],
+        "estimated_usd": 0.0032846,
+        "latency_ms": 3349.94,
+        "verifier_latency_ms": 3231.73
+      }
+    },
+    {
+      "seq": 91,
+      "created": 1793780425.5404286,
+      "type": "run_status",
+      "status": "complete"
+    }
+  ]
+}

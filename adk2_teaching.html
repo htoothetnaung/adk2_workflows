@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ADK2 + Jev — Atenxion Teaching Guide</title>
+  <style>
+    :root {
+      --ink: #162033;
+      --muted: #657086;
+      --line: #dfe5ee;
+      --paper: #ffffff;
+      --wash: #f5f7fb;
+      --adk: #2563eb;
+      --adk-soft: #eaf1ff;
+      --jev: #6d3ee8;
+      --jev-soft: #f1edff;
+      --good: #138a60;
+      --good-soft: #e8f8f1;
+      --warn: #b66a0a;
+      --warn-soft: #fff5df;
+      --danger: #bd3d4b;
+      --danger-soft: #fff0f2;
+      --shadow: 0 18px 50px rgba(25, 38, 64, .09);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 7% 0%, rgba(109, 62, 232, .09), transparent 25rem),
+        radial-gradient(circle at 95% 8%, rgba(37, 99, 235, .08), transparent 28rem),
+        var(--wash);
+      font: 16px/1.62 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--adk); }
+    code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    code { font-size: .91em; }
+    pre {
+      margin: 0;
+      padding: 18px;
+      overflow: auto;
+      color: #e8edf8;
+      background: #111827;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      max-width: 1480px;
+      min-height: 100vh;
+      margin: 0 auto;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      background: rgba(255, 255, 255, .78);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      margin-bottom: 32px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      color: white;
+      background: linear-gradient(135deg, var(--adk), var(--jev));
+      border-radius: 11px;
+      box-shadow: 0 8px 20px rgba(76, 68, 210, .25);
+    }
+
+    nav a {
+      display: block;
+      margin: 3px 0;
+      padding: 9px 11px;
+      color: #465066;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    nav a:hover { color: var(--adk); background: var(--adk-soft); }
+    .aside-note {
+      position: absolute;
+      right: 22px;
+      bottom: 24px;
+      left: 22px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    main { min-width: 0; padding: 42px clamp(24px, 5vw, 76px) 80px; }
+    section { max-width: 1120px; margin: 0 auto 70px; scroll-margin-top: 24px; }
+
+    .hero {
+      padding: clamp(32px, 6vw, 70px);
+      color: white;
+      background: linear-gradient(128deg, #121a2d 0%, #1f3163 54%, #5939b8 100%);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -90px;
+      top: -100px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 45px rgba(255,255,255,.04), 0 0 0 90px rgba(255,255,255,.025);
+    }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #b9c9ff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+    .hero p { max-width: 760px; margin: 22px 0 0; color: #dce5ff; font-size: 18px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .hero-tags span {
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      font-size: 12px;
+    }
+
+    h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.04em; line-height: 1.12; }
+    h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.015em; }
+    .lead { max-width: 840px; margin: 0 0 28px; color: var(--muted); font-size: 18px; }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      padding: 23px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 30px rgba(25, 38, 64, .045);
+    }
+    .card p { margin: 6px 0 0; color: var(--muted); }
+    .card ul { margin: 12px 0 0; padding-left: 20px; }
+    .number {
+      display: inline-grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      margin-bottom: 14px;
+      color: white;
+      background: var(--adk);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      color: #414c62;
+      background: #edf1f7;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .tag.adk { color: var(--adk); background: var(--adk-soft); }
+    .tag.jev { color: var(--jev); background: var(--jev-soft); }
+    .tag.good { color: var(--good); background: var(--good-soft); }
+    .tag.warn { color: var(--warn); background: var(--warn-soft); }
+
+    .callout {
+      margin: 22px 0;
+      padding: 18px 20px;
+      border-left: 4px solid var(--adk);
+      background: var(--adk-soft);
+      border-radius: 0 13px 13px 0;
+    }
+    .callout strong { display: block; margin-bottom: 4px; }
+    .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+    .callout.jev { border-color: var(--jev); background: var(--jev-soft); }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin: 24px 0;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+    }
+    .flow .node {
+      flex: 1 0 150px;
+      min-width: 145px;
+      padding: 16px;
+      text-align: center;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .flow .node small { display: block; margin-top: 5px; color: var(--muted); }
+    .flow .node.jev { color: var(--jev); border: 2px solid #9a7af0; background: var(--jev-soft); }
+    .arrow { display: grid; place-items: center; flex: 0 0 24px; color: #8d97aa; font-weight: 900; }
+
+    .ecosystem {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .layer { padding: 18px; border-radius: 15px; border: 1px solid var(--line); background: white; }
+    .layer b { display: block; margin-bottom: 5px; }
+    .layer span { color: var(--muted); font-size: 13px; }
+    .layer:nth-child(1) { border-top: 4px solid #6d3ee8; }
+    .layer:nth-child(2) { border-top: 4px solid #2563eb; }
+    .layer:nth-child(3) { border-top: 4px solid #0c9a7b; }
+    .layer:nth-child(4) { border-top: 4px solid #e28a21; }
+
+    .truth-table { width: 100%; border-collapse: collapse; background: white; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); }
+    .truth-table th, .truth-table td { padding: 15px 17px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .truth-table th { color: #536078; background: #f3f6fa; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; }
+    .truth-table tr:last-child td { border-bottom: 0; }
+    .yes { color: var(--good); font-weight: 800; }
+    .partial { color: var(--warn); font-weight: 800; }
+    .no { color: var(--danger); font-weight: 800; }
+
+    details { margin: 10px 0; background: white; border: 1px solid var(--line); border-radius: 14px; }
+    summary { cursor: pointer; padding: 17px 19px; font-weight: 750; }
+    details > div { padding: 0 19px 19px; color: var(--muted); }
+
+    .decision {
+      position: relative;
+      padding: 28px;
+      border: 2px solid #9b7bf0;
+      background: linear-gradient(145deg, #fff, var(--jev-soft));
+      border-radius: 22px;
+    }
+    .decision::before {
+      content: "RECOMMENDED UI ABSTRACTION";
+      position: absolute;
+      top: -11px;
+      left: 20px;
+      padding: 4px 9px;
+      color: white;
+      background: var(--jev);
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .split > div { padding: 18px; background: rgba(255,255,255,.75); border: 1px solid #ded5fb; border-radius: 14px; }
+
+    .checklist { list-style: none; padding: 0; margin: 12px 0 0; }
+    .checklist li { position: relative; padding: 7px 0 7px 26px; }
+    .checklist li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 900; }
+
+    footer { max-width: 1120px; margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      nav { display: flex; gap: 4px; overflow-x: auto; }
+      nav a { white-space: nowrap; }
+      .aside-note { display: none; }
+      .grid-3, .ecosystem { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      main { padding: 22px 15px 60px; }
+      .hero { padding: 30px 23px; border-radius: 20px; }
+      .grid-2, .grid-3, .ecosystem, .split { grid-template-columns: 1fr; }
+      .truth-table { display: block; overflow-x: auto; }
+    }
+    @media print {
+      aside { display: none; }
+      .layout { display: block; }
+      main { padding: 0; }
+      section { break-inside: avoid; margin-bottom: 36px; }
+      body { background: white; }
+      .hero { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand"><span class="brand-mark">A2</span> ADK2 Teaching Guide</div>
+      <nav aria-label="Page sections">
+        <a href="#mental-model">1. Mental model</a>
+        <a href="#ecosystem">2. ADK2 ecosystem</a>
+        <a href="#capabilities">3. Capabilities</a>
+        <a href="#going-back">4. Going backward</a>
+        <a href="#repo-reality">5. Repo reality</a>
+        <a href="#jev-placement">6. Where Jev fits</a>
+        <a href="#rag">7. RAG workflow</a>
+        <a href="#extraction">8. Extraction workflow</a>
+        <a href="#validation">9. Tool validation</a>
+        <a href="#execution">10. Execution walkthrough</a>
+        <a href="#adk1">11. ADK1 portability</a>
+        <a href="#dev-questions">12. Developer Q&amp;A</a>
+        <a href="#decision">13. Current status</a>
+      </nav>
+      <div class="aside-note">Based on this repository’s Google ADK 2.9.2 lockfile and TypeSafe’s current System One documentation.</div>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Atenxion Architecture • Research Teaching Artifact</p>
+        <h1>ADK2 workflows, clearly—and where Jev belongs.</h1>
+        <p>ADK2 is a graph runtime for composing agents, functions, tools, state, routing, loops, parallel work, interruptions, and durable resume. Jev should enter that graph as typed decision intelligence—not as another chat agent.</p>
+        <div class="hero-tags">
+          <span>Google ADK 2.x</span><span>Workflow graphs</span><span>Jev / System One</span><span>RAG</span><span>Document extraction</span><span>Tool validation</span>
+        </div>
+      </section>
+
+      <section id="mental-model">
+        <p class="eyebrow">01 • The mental model</p>
+        <h2>ADK2 is a directed execution graph.</h2>
+        <p class="lead">A workflow is not a conversation transcript. It is a graph where nodes do work, events carry results and routing signals, and shared state carries durable context across the run.</p>
+
+        <div class="flow" aria-label="ADK2 execution model">
+          <div class="node"><b>Input</b><small>User, API, trigger</small></div><div class="arrow">→</div>
+          <div class="node"><b>Node</b><small>Agent, function, tool, workflow</small></div><div class="arrow">→</div>
+          <div class="node"><b>Event</b><small>output + state + route</small></div><div class="arrow">→</div>
+          <div class="node"><b>Next edge</b><small>sequence, branch, loop, join</small></div><div class="arrow">→</div>
+          <div class="node"><b>Result</b><small>message or typed output</small></div>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card"><span class="tag adk">Agent</span><h3>Uses a model</h3><p>Understands or generates language, may call tools, and can return a typed schema. Best for planning, synthesis, and user-facing answers.</p></article>
+          <article class="card"><span class="tag good">Function node</span><h3>Runs application logic</h3><p>A Python callable in the graph. It can read state, call services, emit output, update state, request human input, or choose a route.</p></article>
+          <article class="card"><span class="tag warn">Tool / ToolNode</span><h3>Performs a capability</h3><p>A callable or ADK tool executed directly as a workflow step—or exposed to an agent so the agent may choose when to call it.</p></article>
+        </div>
+
+        <div class="callout"><strong>The essential separation</strong>An agent decides or explains with a generative model. A tool changes or retrieves something. A function node coordinates deterministic workflow behavior. A router selects an edge from an already-known value.</div>
+      </section>
+
+      <section id="ecosystem">
+        <p class="eyebrow">02 • Ecosystem</p>
+        <h2>Four layers work together.</h2>
+        <p class="lead">“ADK2” is more than an agent class. The research repo shows an application model, workflow runtime, services, and builder layer.</p>
+
+        <div class="ecosystem">
+          <div class="layer"><b>Experience layer</b><span>ADK Web, Atenxion canvas, custom React Flow builder, Test Agent, event visualization.</span></div>
+          <div class="layer"><b>Composition layer</b><span>Agent, Workflow, function node, ToolNode, JoinNode, nested workflow, Event routes.</span></div>
+          <div class="layer"><b>Runtime layer</b><span>Runner, Context, session state, run-node dispatch, interrupts, replay, cancellation, concurrency.</span></div>
+          <div class="layer"><b>Integration layer</b><span>Functions, ADK tools, MCP toolsets, model providers, storage, observability, external APIs.</span></div>
+        </div>
+
+        <div class="callout warn"><strong>ADK Web versus Atenxion canvas</strong>ADK runtime capability does not automatically become a canvas feature. The UI needs a schema, ports, validation, serialization, compiler lowering, runtime implementation, and event rendering for every node type.</div>
+      </section>
+
+      <section id="capabilities">
+        <p class="eyebrow">03 • What this repository proves</p>
+        <h2>ADK2 supports much more than a linear chain.</h2>
+
+        <div class="grid grid-3">
+          <article class="card"><span class="number">1</span><h3>Sequential execution</h3><p>A tuple such as <code>("START", intake, enrich, finish)</code> passes execution through ordered nodes.</p></article>
+          <article class="card"><span class="number">2</span><h3>Conditional routing</h3><p>A node emits <code>Event(route="review")</code>; a route map selects the matching downstream branch.</p></article>
+          <article class="card"><span class="number">3</span><h3>Cycles and revision loops</h3><p>A branch can point back to an earlier node. State and a maximum-iteration policy must prevent endless loops.</p></article>
+          <article class="card"><span class="number">4</span><h3>Parallel fan-out / fan-in</h3><p>Multiple nodes run from the same source; <code>JoinNode</code> waits for the required branches before continuing.</p></article>
+          <article class="card"><span class="number">5</span><h3>Dynamic work</h3><p>A function node can call <code>ctx.run_node</code> at runtime and dynamically create parallel work for a list of items.</p></article>
+          <article class="card"><span class="number">6</span><h3>Nested workflows</h3><p>A workflow can be used as a node inside another workflow, creating reusable sub-workflows without another chat layer.</p></article>
+          <article class="card"><span class="number">7</span><h3>Human-in-the-loop</h3><p><code>RequestInput</code> pauses execution with a correlation ID and optional response schema, then resumes on human input.</p></article>
+          <article class="card"><span class="number">8</span><h3>Durable resume</h3><p>Sessions and events persist progress. On resume, completed nodes can be replayed/fast-forwarded and incomplete nodes retried.</p></article>
+          <article class="card"><span class="number">9</span><h3>Typed data flow</h3><p>Pydantic input/output schemas and state keys let downstream nodes receive structured values instead of parsing prose.</p></article>
+        </div>
+
+        <details><summary>Agents as nodes, nodes as tools—what is the difference?</summary><div>An agent can be a static workflow node. Separately, a function node or nested workflow can be exposed as a tool to an agent, allowing the agent to invoke it. Static graph placement means the workflow decides execution. Tool exposure means the agent decides execution.</div></details>
+        <details><summary>What does <code>mode="single_turn"</code> mean in this repo?</summary><div>The workflow visits the agent for one model turn and expects it to finish so the graph can advance. The repository notes that chat/task modes have different waiting and transfer behavior; multi-turn clarification inside a workflow is demonstrated with <code>RequestInput</code> rather than assuming a chat node will automatically hand control onward.</div></details>
+      </section>
+
+      <section id="going-back">
+        <p class="eyebrow">04 • The “can we go back?” question</p>
+        <h2>Yes, through an explicit back-edge. No, there is no automatic undo.</h2>
+        <p class="lead">The runtime supports cycles. The workflow designer must define what “go back” means, what state is preserved, and which side effects are safe to repeat.</p>
+
+        <div class="flow" aria-label="Revision loop">
+          <div class="node"><b>Draft</b><small>write output</small></div><div class="arrow">→</div>
+          <div class="node"><b>Review</b><small>typed decision</small></div><div class="arrow">→</div>
+          <div class="node"><b>Route</b><small>done / revise</small></div><div class="arrow">↙</div>
+          <div class="node"><b>Revise</b><small>back to Draft</small></div>
+        </div>
+
+        <table class="truth-table">
+          <thead><tr><th>Question</th><th>Answer</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><td>Can an edge point to a previous node?</td><td class="yes">Yes</td><td><code>loop_story</code>, <code>task_agent_node_workflow</code>, and <code>travel_concierge_agent</code> all demonstrate it.</td></tr>
+            <tr><td>Can a node rerun with updated state?</td><td class="yes">Yes</td><td>The earlier node is visited again and can read feedback or incremented counters from state.</td></tr>
+            <tr><td>Does ADK automatically reverse a payment, email, or API mutation?</td><td class="no">No</td><td>External actions need idempotency keys, compensation logic, confirmation, or a separate rollback node.</td></tr>
+            <tr><td>Does the current canvas fully compile every arbitrary cyclic graph?</td><td class="partial">Not yet</td><td>The React canvas detects and displays return edges, but the separate translator only handles selected shapes and documents partial parallel lowering.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout warn"><strong>Safe loop rule</strong>Every loop needs a maximum iteration count, a changed-state check, an explicit exit, and a policy for repeated external side effects.</div>
+      </section>
+
+      <section id="repo-reality">
+        <p class="eyebrow">05 • Research repo reality</p>
+        <h2>Runtime evidence is strong; builder compilation is exploratory.</h2>
+        <div class="grid grid-2">
+          <article class="card"><span class="tag good">Implemented examples</span><h3>What can be taught confidently</h3><ul><li>Sequential and routed workflows</li><li>Back-edge loops</li><li>Parallel branches with joins</li><li>Dynamic <code>ctx.run_node</code> fan-out</li><li>HITL interruption and resume</li><li>SQLite-backed replay and cancellation</li><li>Nodes/workflows exposed as tools</li></ul></article>
+          <article class="card"><span class="tag warn">Builder gaps</span><h3>What should not be oversold</h3><ul><li>The canvas palette is not the full runtime API</li><li>Canvas-to-workflow translation supports selected graph shapes</li><li>Top-level parallel lowering is explicitly unfinished</li><li>Arbitrary loop persistence/compilation is not proven end-to-end</li><li>Generic save/compile/deploy is not exposed by the custom API routes shown here</li></ul></article>
+        </div>
+      </section>
+
+      <section id="jev-placement">
+        <p class="eyebrow">06 • Jev placement</p>
+        <h2>One implementation, two product surfaces.</h2>
+        <p class="lead">Jev returns typed semantic judgments and probabilities. Code should own the workflow policy. This maps naturally to an ADK2 function node that emits state and routes.</p>
+
+        <div class="decision">
+          <h3>Jev Decision Node</h3>
+          <p>Use a first-class node in the Atenxion canvas, backed at runtime by a normal ADK2 function node calling TypeSafe.</p>
+          <div class="split">
+            <div><span class="tag adk">Runtime identity</span><b>ADK2 function node</b><p>Receives state, calls Jev, stores raw answers/confidence, applies versioned thresholds in code, and emits <code>Event(route=...)</code>.</p></div>
+            <div><span class="tag jev">Canvas identity</span><b>Decision node</b><p>Shows State mapping, Choice/Noul/Score questions, model, thresholds, output keys, and named route handles such as pass/retry/review/block.</p></div>
+          </div>
+        </div>
+
+        <div class="grid grid-3" style="margin-top:18px">
+          <article class="card"><span class="tag">Use a Tool</span><h3>When no graph branch is needed</h3><p>Expose Jev as a tool only when an agent requests a judgment and consumes the result inside the same agent step.</p></article>
+          <article class="card"><span class="tag jev">Use a Decision node</span><h3>When workflow control changes</h3><p>Use it when confidence determines pass, retry, fallback, human review, or which node runs next. This is the recommended Atenxion default.</p></article>
+          <article class="card"><span class="tag adk">Use an Agent</span><h3>When generation is required</h3><p>Place an LLM agent after the decision when the system must explain, rewrite, reason deeply, or converse with the user.</p></article>
+        </div>
+
+        <pre><code>@node
+async def jev_decision(ctx: Context, node_input: dict):
+    answers = await ask_jev(state=node_input, questions=QUESTIONS)
+    route = apply_policy(answers)   # thresholds and precedence stay in code
+    yield Event(
+        state={"jev.validation": answers, "jev.route": route},
+        route=route,
+    )</code></pre>
+      </section>
+
+      <section id="rag">
+        <p class="eyebrow">07 • RAG</p>
+        <h2>Jev belongs after retrieval and before generation.</h2>
+        <p class="lead">Jev does not replace the vector database or BM25 retriever. It judges the semantic usefulness of the shortlist and gives code signals for reranking, filtering, or escalation.</p>
+
+        <div class="flow">
+          <div class="node"><b>User query</b></div><div class="arrow">→</div>
+          <div class="node"><b>Retrieve</b><small>top 20–50 candidates</small></div><div class="arrow">→</div>
+          <div class="node jev"><b>Jev RAG Decision</b><small>relevance + answer evidence + contradiction</small></div><div class="arrow">→</div>
+          <div class="node"><b>Code policy</b><small>rank / filter / fallback</small></div><div class="arrow">→</div>
+          <div class="node"><b>Answer agent</b><small>grounded context only</small></div>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card"><h3>Jev should evaluate</h3><ul><li>Passage relevance to the user’s exact question</li><li>Whether it contains answer-bearing evidence</li><li>Whether it contradicts the query premise or another selected source</li><li>Whether the evidence is sufficient to answer</li></ul></article>
+          <article class="card"><h3>Code should evaluate</h3><ul><li>Empty results, duplicates, permissions and tenant boundaries</li><li>Source allowlists, timestamps, HTTP status, checksum</li><li>Score thresholds and final top-k selection</li><li>Fallback to broader retrieval or human review</li></ul></article>
+        </div>
+        <div class="callout jev"><strong>Recommended canvas shape</strong><code>RAG Action → Jev Decision → [answer | retrieve again | reasoning fallback | review]</code>. Keep it visible because it changes graph control and is valuable for tracing.</div>
+      </section>
+
+      <section id="extraction">
+        <p class="eyebrow">08 • Document extraction</p>
+        <h2>Use Jev to select and verify—not to pretend the parser never failed.</h2>
+
+        <div class="flow">
+          <div class="node"><b>OCR / parser</b><small>Mistral OCR, Docling</small></div><div class="arrow">→</div>
+          <div class="node"><b>Candidates</b><small>spans + schema fields</small></div><div class="arrow">→</div>
+          <div class="node jev"><b>Jev Extraction Decision</b><small>select value + verify role</small></div><div class="arrow">→</div>
+          <div class="node"><b>Normalize</b><small>dates, currency, IDs</small></div><div class="arrow">→</div>
+          <div class="node"><b>Confidence route</b><small>accept / retry / reason / review</small></div>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card"><span class="tag good">Stage 1</span><h3>Find candidates</h3><p>OCR, parser, regex, tables, or an extraction model over-find possible values and preserve source spans.</p></article>
+          <article class="card"><span class="tag jev">Stage 2</span><h3>Semantic selection</h3><p>Jev chooses which candidate is the total payable, invoice date, policy number, or requested field—and can verify field meaning.</p></article>
+          <article class="card"><span class="tag warn">Stage 3</span><h3>Escalation cascade</h3><p>Low confidence, missing candidates, or contradictions route to another parser, a reasoning model, or human review.</p></article>
+        </div>
+        <div class="callout"><strong>Important</strong>If you ask “Is this the total payable rather than tax?”, the Jev state must include the parsed document evidence and the candidate value. Typed output does not compensate for missing evidence.</div>
+      </section>
+
+      <section id="validation">
+        <p class="eyebrow">09 • Tool-response validation</p>
+        <h2>Combine deterministic checks with semantic checks.</h2>
+        <p class="lead">A 200 response only proves transport success. It does not prove that the result answers the task, includes required evidence, or supports the next action.</p>
+
+        <table class="truth-table">
+          <thead><tr><th>Validation</th><th>Best owner</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>HTTP status, timeout, JSON schema, required key</td><td class="yes">Code</td><td>Retry on 500; reject malformed JSON.</td></tr>
+            <tr><td>Result relevance to the requested task</td><td style="color:var(--jev);font-weight:800">Jev</td><td>The web-search result is about card marketing, not the disputed transaction.</td></tr>
+            <tr><td>Required semantic information is present</td><td style="color:var(--jev);font-weight:800">Jev</td><td>The extraction contains an amount but it is a subtotal, not the payable total.</td></tr>
+            <tr><td>Authorization, tenant boundary, side-effect permission</td><td class="yes">Code</td><td>Never let model confidence override access control.</td></tr>
+            <tr><td>Pass / retry / fallback / review policy</td><td class="yes">Code using Jev signals</td><td>Retry below evidence threshold; review conflicting fields.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout jev"><strong>Two deployment modes</strong>Use an internal Jev validator inside an Action node when the result is local and the graph need not branch. Promote it to a visible Decision node when builders need reusable policies, audit traces, thresholds, or multiple outgoing routes.</div>
+      </section>
+
+      <section id="execution">
+        <p class="eyebrow">10 • What actually runs</p>
+        <h2>The canvas node is a product abstraction. ADK2 executes a FunctionNode.</h2>
+        <p class="lead">Jev does not replace ADK2 and ADK2 does not know what a Jev primitive is. Atenxion translates the builder configuration into one server-side function that reads workflow state, asks Jev narrow questions, applies deterministic policy, and emits an ordinary ADK2 event.</p>
+
+        <div class="flow" aria-label="Jev Decision execution lifecycle">
+          <div class="node"><b>Upstream node</b><small>writes named output/state</small></div><div class="arrow">→</div>
+          <div class="node"><b>State mapper</b><small>safe paths → Jev state</small></div><div class="arrow">→</div>
+          <div class="node jev"><b>Jev</b><small>Choice / Noul / Score</small></div><div class="arrow">→</div>
+          <div class="node"><b>Policy code</b><small>ordered rules + fallback</small></div><div class="arrow">→</div>
+          <div class="node"><b>ADK2 Event</b><small>output + route</small></div>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card"><span class="tag adk">1 · ADK state</span><h3>Collect observable facts</h3><p>The user request, an agent answer, a tool result, retrieved passages, or a checkpoint is stored under named keys. The Decision node maps only the fields it needs.</p></article>
+          <article class="card"><span class="tag jev">2 · Jev judgment</span><h3>Supply semantic signals</h3><p>Jev returns typed values and probabilities. It does not execute tools, mutate a bank account, choose graph edges by itself, or write the customer-facing answer.</p></article>
+          <article class="card"><span class="tag good">3 · ADK policy</span><h3>Control execution</h3><p>Atenxion code compares the signals with ordered rules. The resulting route selects a normal ADK2 edge such as <code>pass</code>, <code>retry</code>, <code>review</code>, or <code>block</code>.</p></article>
+        </div>
+
+        <pre><code># Canvas config is validated once, then compiled to an ordinary ADK2 node.
+decision = make_jev_decision_node(config)
+
+# Inside the adapter:
+resolved_state = resolve_state(ctx.state, config.state_mappings)
+answers = await system_one(resolved_state, config.questions)
+route = first_matching_policy(answers, config.policy_rules)
+return Event(
+    output={"answers": answers, "route": route},
+    route=route,
+)</code></pre>
+
+        <div class="callout jev"><strong>The shortest explanation for the team</strong>ADK2 is the railway. Nodes are stations and edges are tracks. Jev is a fast signal box that interprets messy semantic evidence. Atenxion policy code reads that signal and switches the track.</div>
+
+        <h3 style="margin-top:30px">Atenxion Bank example: tool validation and local recovery</h3>
+        <div class="flow" aria-label="Atenxion Bank tool recovery">
+          <div class="node"><b>Specialist</b><small>selects task</small></div><div class="arrow">→</div>
+          <div class="node"><b>Action</b><small>API / RAG / extraction</small></div><div class="arrow">→</div>
+          <div class="node jev"><b>Tool Decision</b><small>relevant + complete + safe</small></div><div class="arrow">→</div>
+          <div class="node"><b>Route</b><small>pass / retry / review / block</small></div>
+        </div>
+        <p class="lead">A <code>retry</code> route calls only the recorded action again and returns to the same Jev gate. It is an explicit bounded graph cycle, not time travel and not a restart of the whole agent chain. Answer validation uses the same pattern to rerun only the responsible specialist agent.</p>
+
+        <div class="grid grid-2">
+          <article class="card"><h3>Shared implementation</h3><ul><li><code>jev_research_suite/decision.py</code> validates configuration, resolves state, builds TypeSafe questions, normalizes answers, and evaluates policies.</li><li><code>make_jev_decision_node(config)</code> is the thin ADK2 adapter.</li><li>The same executor powers the canvas “Try it” request and runtime node, preventing two different decision behaviors.</li></ul></article>
+          <article class="card"><h3>Current concrete workflows</h3><ul><li>Input guardrails and semantic intent routing</li><li>Jev RAG passage classification and reranking</li><li>Extraction and generic tool-response verification</li><li>Bounded action/agent recovery</li><li>Answer validation</li><li>Long-horizon progress, result, and memory checkpoints</li></ul></article>
+        </div>
+      </section>
+
+      <section id="adk1">
+        <p class="eyebrow">11 • ADK1 portability</p>
+        <h2>Yes—the decision core scales to ADK1. The orchestration adapter changes.</h2>
+        <p class="lead">The portable asset is not <code>FunctionNode</code>. It is the framework-neutral contract <code>decide(state, questions) → typed judgment → apply policy</code>. ADK1 and ADK2 wrap that contract at different lifecycle points.</p>
+
+        <table class="truth-table">
+          <thead><tr><th>Concern</th><th>ADK1 integration</th><th>ADK2 integration</th></tr></thead>
+          <tbody>
+            <tr><td>Input/output guardrail</td><td><code>before_model_callback</code> and <code>after_model_callback</code> on an <code>LlmAgent</code></td><td>Visible Jev <code>FunctionNode</code> before and after the agent</td></tr>
+            <tr><td>Tool-result validation</td><td><code>after_tool_callback</code>, a wrapped tool, or a custom <code>BaseAgent</code> step</td><td>Action → Decision FunctionNode → named route</td></tr>
+            <tr><td>Shared state</td><td>Callback/agent context state using stable named keys</td><td><code>Context.state</code> plus Event state/output</td></tr>
+            <tr><td>Branching</td><td>Return/short-circuit callbacks or compose sequential/loop/custom agents</td><td><code>Event(route=...)</code> selects an explicit graph edge</td></tr>
+            <tr><td>Canvas identity</td><td class="yes">Same Decision configuration</td><td class="yes">Same Decision configuration</td></tr>
+            <tr><td>Runtime adapter</td><td>ADK1 callback/custom-agent compiler</td><td>ADK2 FunctionNode compiler</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout"><strong>Repository proof</strong><code>jev_research/agents/guardrails_agent/agent.py</code> already uses the same <code>screen()</code> decision function in two ways: ADK1 callbacks around one <code>LlmAgent</code>, and ADK2 FunctionNode gates around one agent. That is the pattern to standardize.</div>
+
+        <div class="grid grid-2">
+          <article class="card"><span class="tag good">Portable</span><h3>Keep these framework-neutral</h3><ul><li>Decision configuration schema</li><li>State aliases and semantic questions</li><li>TypeSafe client and answer normalization</li><li>Policy rules and thresholds</li><li>Failure classification and audit result</li><li>Fixtures and expected routes</li></ul></article>
+          <article class="card"><span class="tag warn">Runtime-specific</span><h3>Implement thin adapters</h3><ul><li>How state is read and written</li><li>How a step is interrupted or short-circuited</li><li>How routes select the next component</li><li>How retries and human review are represented</li><li>How traces appear in each runtime</li></ul></article>
+        </div>
+
+        <div class="callout warn"><strong>Do not promise identical graph features</strong>ADK1 can consume the same Jev decisions, but it does not automatically gain ADK2’s first-class graph routes, FunctionNode semantics, or canvas compilation. Feature parity requires an ADK1 adapter for each supported placement. Start with callbacks, tool wrappers, and the existing Atenxion production lifecycle points.</div>
+      </section>
+
+      <section id="dev-questions">
+        <p class="eyebrow">12 • Questions developers will ask</p>
+        <h2>Technical answers without marketing language.</h2>
+
+        <details open><summary>Is Jev an ADK model, agent, tool, or node?</summary><div>Jev is an external System One model API. In Atenxion’s product UI it appears as a Decision node. In ADK2 it is compiled to a FunctionNode adapter. In ADK1 it is normally called from a callback, wrapped tool, or custom agent lifecycle method. The same Jev service may also be used internally by a tool when no graph branch is required.</div></details>
+        <details><summary>Why not use a normal LLM agent for the decision?</summary><div>You can, but a generative agent produces prose and must be prompted and parsed. Jev provides bounded typed judgments and probability distributions designed for code consumption. The business value is strongest for repeated classification, verification, ranking, and policy gates—not open-ended generation.</div></details>
+        <details><summary>Who owns the final decision: Jev or Atenxion?</summary><div>Atenxion code. Jev supplies semantic signals. Ordered rules, thresholds, authorization, retry limits, side effects, and human escalation remain explicit application policy. A high model confidence never overrides permissions or banking controls.</div></details>
+        <details><summary>What exactly is sent to Jev?</summary><div>Only the resolved aliases configured on the Decision node, such as <code>request</code>, <code>tool_result</code>, or <code>accepted_passages</code>, plus enabled typed questions. Safe dot-path mappings select these values from current workflow state or named upstream outputs. The TypeSafe key stays server-side.</div></details>
+        <details><summary>Does Jev see the whole conversation or graph automatically?</summary><div>No. Each request sees only the state Atenxion sends. If history, source passages, a prior answer, or a checkpoint matters, an upstream node must publish it and the Decision node must map it. This explicit boundary improves privacy and makes failures inspectable.</div></details>
+        <details><summary>How does retry work without “going backward”?</summary><div>The workflow follows an explicit edge to a retry FunctionNode. That node calls only the recorded failed Action or specialist, increments a counter, and routes the new output back to the validator. External mutations still need idempotency or compensation; Jev does not undo them.</div></details>
+        <details><summary>What happens if TypeSafe times out or returns malformed data?</summary><div>The shared executor emits a structured failure result and takes the configured failure route, which defaults to <code>review</code>. It must never silently pass. The UI should show the error separately from a semantic model judgment.</div></details>
+        <details><summary>Can builders change questions without changing Python?</summary><div>In the research canvas, yes. Questions, mappings, rules, routes, fixtures, model, and timeout are node configuration. The backend validates and executes this JSON. Browser drafts are research-local; production would require versioned server persistence and governance.</div></details>
+        <details><summary>Can the same configuration run in ADK1 and ADK2?</summary><div>The semantic configuration can. The adapter must translate its inputs, outputs, and routes into the target runtime. A portable compiler should therefore expose one Decision schema and provide separate ADK1 and ADK2 lowering implementations.</div></details>
+      </section>
+
+      <section id="decision">
+        <p class="eyebrow">13 • Current status and recommendation</p>
+        <h2>The Decision node now exists; production hardening is the next step.</h2>
+        <p class="lead">The research implementation has moved beyond the original proposal. It now has editable templates, safe state mappings, typed questions, ordered routing policy, live Jev testing, named handles, local persistence, ADK2 execution, bounded recovery, and trace rendering. The remaining challenge is controlled portability and production governance.</p>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <span class="tag jev">Node configuration</span>
+            <h3>What builders should control</h3>
+            <ul class="checklist">
+              <li>State/input mappings from prior nodes</li>
+              <li>Choice, Noul, and Score questions</li>
+              <li>Criteria and candidate options</li>
+              <li>Confidence/review/action thresholds</li>
+              <li>Named routes and precedence</li>
+              <li>Timeout, API failure, and fallback route</li>
+              <li>Raw answer storage for audit and evaluation</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="tag adk">Compiler contract</span>
+            <h3>What the platform should generate</h3>
+            <ul class="checklist">
+              <li>An ADK2 function node, not an LLM Agent</li>
+              <li>Server-side TypeSafe client call</li>
+              <li>Typed answer serialization into state</li>
+              <li>Code-owned threshold and route policy</li>
+              <li><code>Event(state=..., route=...)</code></li>
+              <li>Observability without logging secrets</li>
+              <li>Loop limits and idempotency on retry routes</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout"><strong>Final rule of thumb</strong>If Jev merely enriches a result, keep it inside the tool. If Jev’s answer decides what happens next, make it a Decision node. If the system must generate or converse, send the selected branch to an Agent node.</div>
+
+        <h3 style="margin-top:32px">Recommended next work</h3>
+        <div class="grid grid-3">
+          <article class="card"><span class="number">1</span><h3>Extract the portable core</h3><p>Move the Decision executor and schemas into a runtime-neutral package shared by ADK1 and ADK2. Keep framework imports out of the semantic core.</p></article>
+          <article class="card"><span class="number">2</span><h3>Add explicit ADK1 lowering</h3><p>Compile supported placements into model callbacks, tool wrappers, or custom agents while preserving the same audit result and failure policy.</p></article>
+          <article class="card"><span class="number">3</span><h3>Prove high-value gates</h3><p>Add RAG answerability, claim-level citation checks, and field-level extraction provenance before expanding experimental image primitives.</p></article>
+        </div>
+      </section>
+
+      <footer>
+        <p><b>Repository evidence:</b> <a href="jev_research_suite/decision.py">shared Decision executor and ADK2 adapter</a>, <a href="atenxion_bank_agent/agent.py">Atenxion Bank workflow and local retries</a>, <a href="long_horizon_jev_agent/agent.py">long-horizon checkpoints</a>, <a href="../jev_research/agents/guardrails_agent/agent.py">ADK1/ADK2 dual-runtime guardrails</a>, <a href="custom_web_app/frontend/src/components/BuilderCanvas.tsx">BuilderCanvas</a>, and <a href="translator/lower.py">translator/lower.py</a>.</p>
+        <p><b>ADK references:</b> <a href="https://adk.dev/callbacks/types-of-callbacks/">callbacks</a>, <a href="https://adk.dev/agents/workflow-agents/">template workflows</a>, and <a href="https://adk.dev/sessions/state/">session state</a>.</p>
+        <p><b>TypeSafe references:</b> <a href="https://docs.typesafe.ai/llms.txt">documentation index</a>, <a href="https://docs.typesafe.ai/concepts/how-to-build-with-system-one">building guide</a>, <a href="https://docs.typesafe.ai/cookbooks/rerank_typesafe">reranking</a>, <a href="https://docs.typesafe.ai/cookbooks/sde_cascade">extraction cascade</a>, and <a href="https://docs.typesafe.ai/cookbooks/llm_guardrails">guardrails</a>.</p>
+        <p>This guide describes the repository snapshot locked to Google ADK 2.9.2. Verify behavior again when upgrading ADK.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

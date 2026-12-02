@@ -5,6 +5,8 @@ export type PaletteNodeType =
   | "action"
   | "router"
   | "while"
+  | "decision"
+  | "classifier"
   | "hitl";
 
 export const PALETTE_NODES: Array<{
@@ -48,6 +50,18 @@ export const PALETTE_NODES: Array<{
     label: "While",
     description: "Loop while condition holds",
     iconClass: "add-menu__icon--while",
+  },
+  {
+    type: "decision",
+    label: "Decision",
+    description: "Jev policy and evaluation gate",
+    iconClass: "add-menu__icon--decision",
+  },
+  {
+    type: "classifier",
+    label: "Classifier",
+    description: "Native ADK node · Jev, Gemini or OpenAI",
+    iconClass: "add-menu__icon--decision",
   },
   {
     type: "hitl",

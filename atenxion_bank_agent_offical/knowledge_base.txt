@@ -1,0 +1,26 @@
+## RAG passage
+Source: atenxion://research/refunds
+Title: Duplicate charge refund policy
+Content:
+For a duplicate Atenxion Bank card charge, the customer should report both
+transaction references. The bank reviews the duplicate and, when confirmed,
+prepares a refund review. The support team does not promise an immediate
+refund before verification.
+
+## RAG passage
+Source: atenxion://research/fixed-deposit
+Title: Senior Savers Flexi Fixed Deposit
+Content:
+The Senior Savers Flexi Fixed Deposit has a minimum deposit of SGD 1,000 and
+an indicative annual interest rate of 3.25 percent. Customers should confirm
+the current rate and eligibility in the official product terms.
+
+## Extraction document
+Source: atenxion://research/invoice/INV-104
+Content:
+Invoice ID: INV-104
+Supplier: Brillar Supplies
+Subtotal: SGD 90.00
+Tax: SGD 9.00
+Total payable: SGD 99.00
+Due date: 30 Nov 2026

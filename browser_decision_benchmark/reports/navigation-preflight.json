@@ -1,0 +1,2238 @@
+{
+  "id": "288ade73-0733-4f55-a002-f21fdd51621a",
+  "created": 1793780225.8914254,
+  "status": "complete",
+  "config": {
+    "mode": "navigation_preflight"
+  },
+  "report": {
+    "checks": [
+      {
+        "case_id": "books_details",
+        "status": "source_available",
+        "source": "https://books.toscrape.com/catalogue/its-only-the-himalayas_981/index.html"
+      },
+      {
+        "case_id": "books_travel",
+        "status": "source_available",
+        "source": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html"
+      },
+      {
+        "case_id": "books_mystery",
+        "status": "source_available",
+        "source": "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html"
+      },
+      {
+        "case_id": "python_deque",
+        "status": "source_available",
+        "source": "https://docs.python.org/3.13/library/collections.html"
+      },
+      {
+        "case_id": "python_json",
+        "status": "source_available",
+        "source": "https://docs.python.org/3.13/library/json.html"
+      },
+      {
+        "case_id": "python_path",
+        "status": "source_available",
+        "source": "https://docs.python.org/3.13/library/pathlib.html"
+      },
+      {
+        "case_id": "wiki_ada",
+        "status": "source_available",
+        "source": "https://en.wikipedia.org/wiki/Ada_Lovelace"
+      },
+      {
+        "case_id": "wiki_grace",
+        "status": "source_available",
+        "source": "https://en.wikipedia.org/wiki/Grace_Hopper"
+      },
+      {
+        "case_id": "wiki_python",
+        "status": "source_available",
+        "source": "https://en.wikipedia.org/wiki/Python_(programming_language)"
+      },
+      {
+        "case_id": "books_details",
+        "status": "navigation_available",
+        "trial_id": "7f374820-5869-478d-90cf-09fc70732694"
+      },
+      {
+        "case_id": "python_json",
+        "status": "navigation_available",
+        "trial_id": "8160f77f-4813-4379-af69-f61f9c5e97e4"
+      },
+      {
+        "case_id": "wiki_ada",
+        "status": "navigation_available",
+        "trial_id": "a49de9f7-bf3e-4047-b096-a36b0eb6d3c1"
+      }
+    ]
+  },
+  "trials": [],
+  "events": [
+    {
+      "seq": 1,
+      "created": 1793780225.9118176,
+      "type": "run_status",
+      "status": "queued"
+    },
+    {
+      "seq": 2,
+      "created": 1793780241.9289827,
+      "trial_id": "7f374820-5869-478d-90cf-09fc70732694",
+      "type": "observation",
+      "observation": {
+        "observation_id": "fae94c39-703b-426a-8c94-edb556555822",
+        "url": "https://books.toscrape.com/",
+        "title": "All products | Books to Scrape - Sandbox",
+        "visible_text": "CURRENT VIEWPORT:\nBooks to Scrape We love being scraped! Home All products Books Travel Mystery Historical Fiction Sequential Art Classics Philosophy Romance Womens Fiction Fiction Childrens Religion Nonfiction Music Default Science Fiction Sports and Games Add a comment Fantasy New Adult Young Adult Science Poetry Paranormal Art Psychology Autobiography Parenting All products 1000 results - showing 1 to 20 . Warning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned and have no real meaning. A Light in the ... \u00a351.77 In stock Add to basket Tipping the Velvet \u00a353.74 In stock Add to basket Soumission \u00a350.10 In stock Add to basket Sharp Objects \u00a347.82 In stock Add to basket\nPAGE DOM EXCERPT:\nBooks to Scrape We love being scraped!\nHome All products\nBooks\nTravel\nMystery\nHistorical Fiction\nSequential Art\nClassics\nPhilosophy\nRomance\nWomens Fiction\nFiction\nChildrens\nReligion\nNonfiction\nMusic\nDefault\nScience Fiction\nSports and Games\nAdd a comment\nFantasy\nNew Adult\nYoung Adult\nScience\nPoetry\nParanormal\nArt\nPsychology\nAutobiography\nParenting\nAdult Fiction\nHumor\nHorror\nHistory\nFood and Drink\nChristian Fiction\nBusiness\nBiography\nThriller\nContemporary\nSpirituality\nAcademic\nSelf Help\nHistorical\nChristian\nSuspense\nShort Stories\nNovels\nHealth\nPolitics\nCultural\nErotica\nCrime\nAll products\n1000 results - showing 1 to 20.\nWarning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned and have no real meaning.\n\n    \n\nA Light in the ...\n\n\u00a351.77\n\n In stock\n\nAdd to basket\n\n    \n\nTipping the Velvet\n\n\u00a353.74\n\n In stock\n\nAdd to basket\n\n    \n\nSoumission\n\n\u00a350.10\n\n In stock\n\nAdd to basket\n\n    \n\nSharp Objects\n\n\u00a347.82\n\n In stock\n\nAdd to basket\n\n    \n\nSapiens: A Brief History ...\n\n\u00a354.23\n\n In stock\n\nAdd to basket\n\n    \n\nThe Requiem Red\n\n\u00a322.65\n\n In stock\n\nAdd to basket\n\n    \n\nThe Dirty Little Secrets ...\n\n\u00a333.34\n\n In stock\n\nAdd to basket\n\n    \n\nThe Coming Woman: A ...\n\n\u00a317.93\n\n In stock\n\nAdd to basket\n\n    \n\nThe Boys in the ...\n\n\u00a322.60\n\n In stock\n\nAdd to basket\n\n    \n\nThe Black Maria\n\n\u00a352.15\n\n In stock\n\nAdd to basket\n\n    \n\nStarving Hearts (Triangular Trade ...\n\n\u00a313.99\n\n In stock\n\nAdd to basket\n\n    \n\nShakespeare's Sonnets\n\n\u00a320.66\n\n In stock\n\nAdd to basket\n\n    \n\nSet Me Free\n\n\u00a317.46\n\n In stock\n\nAdd to basket\n\n    \n\nScott Pilgrim's Precious Little ...\n\n\u00a352.29\n\n In stock\n\nAdd to basket\n\n    \n\nRip it Up and ...\n\n\u00a335.02\n\n In stock\n\nAdd to basket\n\n    \n\nOur Band Could Be ...\n\n\u00a357.25\n\n In stock\n\nAdd to basket\n\n    \n\nOlio\n\n\u00a323.88\n\n In stock\n\nAdd to basket\n\n    \n\nMesaerion: The Best Science ...\n\n\u00a337.59\n\n In stock\n\nAdd to basket\n\n    \n\nLibertarianism for Beginners\n\n\u00a351.33\n\n In stock\n\nAdd to basket\n\n    \n\nIt's Only the Himalayas\n\n\u00a345.17\n\n In stock\n\nAdd to basket\nPage 1 of 50\nnext",
+        "viewport_text": "Books to Scrape We love being scraped! Home All products Books Travel Mystery Historical Fiction Sequential Art Classics Philosophy Romance Womens Fiction Fiction Childrens Religion Nonfiction Music Default Science Fiction Sports and Games Add a comment Fantasy New Adult Young Adult Science Poetry Paranormal Art Psychology Autobiography Parenting All products 1000 results - showing 1 to 20 . Warning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned and have no real meaning. A Light in the ... \u00a351.77 In stock Add to basket Tipping the Velvet \u00a353.74 In stock Add to basket Soumission \u00a350.10 In stock Add to basket Sharp Objects \u00a347.82 In stock Add to basket",
+        "controls": [
+          {
+            "id": "c0",
+            "tag": "a",
+            "name": "Books to Scrape",
+            "href": "https://books.toscrape.com/index.html",
+            "type": null
+          },
+          {
+            "id": "c1",
+            "tag": "a",
+            "name": "Home",
+            "href": "https://books.toscrape.com/index.html",
+            "type": null
+          },
+          {
+            "id": "c2",
+            "tag": "a",
+            "name": "Books",
+            "href": "https://books.toscrape.com/catalogue/category/books_1/index.html",
+            "type": null
+          },
+          {
+            "id": "c3",
+            "tag": "a",
+            "name": "Travel",
+            "href": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+            "type": null
+          },
+          {
+            "id": "c4",
+            "tag": "a",
+            "name": "Mystery",
+            "href": "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html",
+            "type": null
+          },
+          {
+            "id": "c5",
+            "tag": "a",
+            "name": "Historical Fiction",
+            "href": "https://books.toscrape.com/catalogue/category/books/historical-fiction_4/index.html",
+            "type": null
+          },
+          {
+            "id": "c6",
+            "tag": "a",
+            "name": "Sequential Art",
+            "href": "https://books.toscrape.com/catalogue/category/books/sequential-art_5/index.html",
+            "type": null
+          },
+          {
+            "id": "c7",
+            "tag": "a",
+            "name": "Classics",
+            "href": "https://books.toscrape.com/catalogue/category/books/classics_6/index.html",
+            "type": null
+          },
+          {
+            "id": "c8",
+            "tag": "a",
+            "name": "Philosophy",
+            "href": "https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html",
+            "type": null
+          },
+          {
+            "id": "c9",
+            "tag": "a",
+            "name": "Romance",
+            "href": "https://books.toscrape.com/catalogue/category/books/romance_8/index.html",
+            "type": null
+          },
+          {
+            "id": "c10",
+            "tag": "a",
+            "name": "Womens Fiction",
+            "href": "https://books.toscrape.com/catalogue/category/books/womens-fiction_9/index.html",
+            "type": null
+          },
+          {
+            "id": "c11",
+            "tag": "a",
+            "name": "Fiction",
+            "href": "https://books.toscrape.com/catalogue/category/books/fiction_10/index.html",
+            "type": null
+          },
+          {
+            "id": "c12",
+            "tag": "a",
+            "name": "Childrens",
+            "href": "https://books.toscrape.com/catalogue/category/books/childrens_11/index.html",
+            "type": null
+          },
+          {
+            "id": "c13",
+            "tag": "a",
+            "name": "Religion",
+            "href": "https://books.toscrape.com/catalogue/category/books/religion_12/index.html",
+            "type": null
+          },
+          {
+            "id": "c14",
+            "tag": "a",
+            "name": "Nonfiction",
+            "href": "https://books.toscrape.com/catalogue/category/books/nonfiction_13/index.html",
+            "type": null
+          },
+          {
+            "id": "c15",
+            "tag": "a",
+            "name": "Music",
+            "href": "https://books.toscrape.com/catalogue/category/books/music_14/index.html",
+            "type": null
+          },
+          {
+            "id": "c16",
+            "tag": "a",
+            "name": "Default",
+            "href": "https://books.toscrape.com/catalogue/category/books/default_15/index.html",
+            "type": null
+          },
+          {
+            "id": "c17",
+            "tag": "a",
+            "name": "Science Fiction",
+            "href": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+            "type": null
+          },
+          {
+            "id": "c18",
+            "tag": "a",
+            "name": "Sports and Games",
+            "href": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+            "type": null
+          },
+          {
+            "id": "c19",
+            "tag": "a",
+            "name": "Add a comment",
+            "href": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+            "type": null
+          },
+          {
+            "id": "c20",
+            "tag": "a",
+            "name": "Fantasy",
+            "href": "https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html",
+            "type": null
+          },
+          {
+            "id": "c21",
+            "tag": "a",
+            "name": "New Adult",
+            "href": "https://books.toscrape.com/catalogue/category/books/new-adult_20/index.html",
+            "type": null
+          },
+          {
+            "id": "c22",
+            "tag": "a",
+            "name": "Young Adult",
+            "href": "https://books.toscrape.com/catalogue/category/books/young-adult_21/index.html",
+            "type": null
+          },
+          {
+            "id": "c23",
+            "tag": "a",
+            "name": "Science",
+            "href": "https://books.toscrape.com/catalogue/category/books/science_22/index.html",
+            "type": null
+          },
+          {
+            "id": "c24",
+            "tag": "a",
+            "name": "Poetry",
+            "href": "https://books.toscrape.com/catalogue/category/books/poetry_23/index.html",
+            "type": null
+          },
+          {
+            "id": "c25",
+            "tag": "a",
+            "name": "Paranormal",
+            "href": "https://books.toscrape.com/catalogue/category/books/paranormal_24/index.html",
+            "type": null
+          },
+          {
+            "id": "c26",
+            "tag": "a",
+            "name": "Art",
+            "href": "https://books.toscrape.com/catalogue/category/books/art_25/index.html",
+            "type": null
+          },
+          {
+            "id": "c27",
+            "tag": "a",
+            "name": "Psychology",
+            "href": "https://books.toscrape.com/catalogue/category/books/psychology_26/index.html",
+            "type": null
+          },
+          {
+            "id": "c28",
+            "tag": "a",
+            "name": "Autobiography",
+            "href": "https://books.toscrape.com/catalogue/category/books/autobiography_27/index.html",
+            "type": null
+          },
+          {
+            "id": "c29",
+            "tag": "a",
+            "name": "Parenting",
+            "href": "https://books.toscrape.com/catalogue/category/books/parenting_28/index.html",
+            "type": null
+          },
+          {
+            "id": "c30",
+            "tag": "a",
+            "name": "Adult Fiction",
+            "href": "https://books.toscrape.com/catalogue/category/books/adult-fiction_29/index.html",
+            "type": null
+          },
+          {
+            "id": "c31",
+            "tag": "a",
+            "name": "Humor",
+            "href": "https://books.toscrape.com/catalogue/category/books/humor_30/index.html",
+            "type": null
+          },
+          {
+            "id": "c32",
+            "tag": "a",
+            "name": "Horror",
+            "href": "https://books.toscrape.com/catalogue/category/books/horror_31/index.html",
+            "type": null
+          },
+          {
+            "id": "c33",
+            "tag": "a",
+            "name": "History",
+            "href": "https://books.toscrape.com/catalogue/category/books/history_32/index.html",
+            "type": null
+          },
+          {
+            "id": "c34",
+            "tag": "a",
+            "name": "Food and Drink",
+            "href": "https://books.toscrape.com/catalogue/category/books/food-and-drink_33/index.html",
+            "type": null
+          },
+          {
+            "id": "c35",
+            "tag": "a",
+            "name": "Christian Fiction",
+            "href": "https://books.toscrape.com/catalogue/category/books/christian-fiction_34/index.html",
+            "type": null
+          },
+          {
+            "id": "c36",
+            "tag": "a",
+            "name": "Business",
+            "href": "https://books.toscrape.com/catalogue/category/books/business_35/index.html",
+            "type": null
+          },
+          {
+            "id": "c37",
+            "tag": "a",
+            "name": "Biography",
+            "href": "https://books.toscrape.com/catalogue/category/books/biography_36/index.html",
+            "type": null
+          },
+          {
+            "id": "c38",
+            "tag": "a",
+            "name": "Thriller",
+            "href": "https://books.toscrape.com/catalogue/category/books/thriller_37/index.html",
+            "type": null
+          },
+          {
+            "id": "c39",
+            "tag": "a",
+            "name": "Contemporary",
+            "href": "https://books.toscrape.com/catalogue/category/books/contemporary_38/index.html",
+            "type": null
+          },
+          {
+            "id": "c40",
+            "tag": "a",
+            "name": "Spirituality",
+            "href": "https://books.toscrape.com/catalogue/category/books/spirituality_39/index.html",
+            "type": null
+          },
+          {
+            "id": "c41",
+            "tag": "a",
+            "name": "Academic",
+            "href": "https://books.toscrape.com/catalogue/category/books/academic_40/index.html",
+            "type": null
+          },
+          {
+            "id": "c42",
+            "tag": "a",
+            "name": "Self Help",
+            "href": "https://books.toscrape.com/catalogue/category/books/self-help_41/index.html",
+            "type": null
+          },
+          {
+            "id": "c43",
+            "tag": "a",
+            "name": "Historical",
+            "href": "https://books.toscrape.com/catalogue/category/books/historical_42/index.html",
+            "type": null
+          },
+          {
+            "id": "c44",
+            "tag": "a",
+            "name": "Christian",
+            "href": "https://books.toscrape.com/catalogue/category/books/christian_43/index.html",
+            "type": null
+          },
+          {
+            "id": "c45",
+            "tag": "a",
+            "name": "Suspense",
+            "href": "https://books.toscrape.com/catalogue/category/books/suspense_44/index.html",
+            "type": null
+          },
+          {
+            "id": "c46",
+            "tag": "a",
+            "name": "Short Stories",
+            "href": "https://books.toscrape.com/catalogue/category/books/short-stories_45/index.html",
+            "type": null
+          },
+          {
+            "id": "c47",
+            "tag": "a",
+            "name": "Novels",
+            "href": "https://books.toscrape.com/catalogue/category/books/novels_46/index.html",
+            "type": null
+          },
+          {
+            "id": "c48",
+            "tag": "a",
+            "name": "Health",
+            "href": "https://books.toscrape.com/catalogue/category/books/health_47/index.html",
+            "type": null
+          },
+          {
+            "id": "c49",
+            "tag": "a",
+            "name": "Politics",
+            "href": "https://books.toscrape.com/catalogue/category/books/politics_48/index.html",
+            "type": null
+          },
+          {
+            "id": "c50",
+            "tag": "a",
+            "name": "Cultural",
+            "href": "https://books.toscrape.com/catalogue/category/books/cultural_49/index.html",
+            "type": null
+          },
+          {
+            "id": "c51",
+            "tag": "a",
+            "name": "Erotica",
+            "href": "https://books.toscrape.com/catalogue/category/books/erotica_50/index.html",
+            "type": null
+          },
+          {
+            "id": "c52",
+            "tag": "a",
+            "name": "Crime",
+            "href": "https://books.toscrape.com/catalogue/category/books/crime_51/index.html",
+            "type": null
+          },
+          {
+            "id": "c53",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+            "type": null
+          },
+          {
+            "id": "c54",
+            "tag": "a",
+            "name": "A Light in the Attic",
+            "href": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+            "type": null
+          },
+          {
+            "id": "c55",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c56",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html",
+            "type": null
+          },
+          {
+            "id": "c57",
+            "tag": "a",
+            "name": "Tipping the Velvet",
+            "href": "https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html",
+            "type": null
+          },
+          {
+            "id": "c58",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c59",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/soumission_998/index.html",
+            "type": null
+          },
+          {
+            "id": "c60",
+            "tag": "a",
+            "name": "Soumission",
+            "href": "https://books.toscrape.com/catalogue/soumission_998/index.html",
+            "type": null
+          },
+          {
+            "id": "c61",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c62",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/sharp-objects_997/index.html",
+            "type": null
+          },
+          {
+            "id": "c63",
+            "tag": "a",
+            "name": "Sharp Objects",
+            "href": "https://books.toscrape.com/catalogue/sharp-objects_997/index.html",
+            "type": null
+          },
+          {
+            "id": "c64",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c65",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/sapiens-a-brief-history-of-humankind_996/index.html",
+            "type": null
+          },
+          {
+            "id": "c66",
+            "tag": "a",
+            "name": "Sapiens: A Brief History of Humankind",
+            "href": "https://books.toscrape.com/catalogue/sapiens-a-brief-history-of-humankind_996/index.html",
+            "type": null
+          },
+          {
+            "id": "c67",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c68",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/the-requiem-red_995/index.html",
+            "type": null
+          },
+          {
+            "id": "c69",
+            "tag": "a",
+            "name": "The Requiem Red",
+            "href": "https://books.toscrape.com/catalogue/the-requiem-red_995/index.html",
+            "type": null
+          },
+          {
+            "id": "c70",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c71",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/the-dirty-little-secrets-of-getting-your-dream-job_994/index.html",
+            "type": null
+          },
+          {
+            "id": "c72",
+            "tag": "a",
+            "name": "The Dirty Little Secrets of Getting Your Dream Job",
+            "href": "https://books.toscrape.com/catalogue/the-dirty-little-secrets-of-getting-your-dream-job_994/index.html",
+            "type": null
+          },
+          {
+            "id": "c73",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c74",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/the-coming-woman-a-novel-based-on-the-life-of-the-infamous-feminist-victoria-woodhull_993/index.html",
+            "type": null
+          },
+          {
+            "id": "c75",
+            "tag": "a",
+            "name": "The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull",
+            "href": "https://books.toscrape.com/catalogue/the-coming-woman-a-novel-based-on-the-life-of-the-infamous-feminist-victoria-woodhull_993/index.html",
+            "type": null
+          },
+          {
+            "id": "c76",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c77",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/the-boys-in-the-boat-nine-americans-and-their-epic-quest-for-gold-at-the-1936-berlin-olympics_992/index.html",
+            "type": null
+          },
+          {
+            "id": "c78",
+            "tag": "a",
+            "name": "The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics",
+            "href": "https://books.toscrape.com/catalogue/the-boys-in-the-boat-nine-americans-and-their-epic-quest-for-gold-at-the-1936-berlin-olympics_992/index.html",
+            "type": null
+          },
+          {
+            "id": "c79",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c80",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/the-black-maria_991/index.html",
+            "type": null
+          },
+          {
+            "id": "c81",
+            "tag": "a",
+            "name": "The Black Maria",
+            "href": "https://books.toscrape.com/catalogue/the-black-maria_991/index.html",
+            "type": null
+          },
+          {
+            "id": "c82",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c83",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/starving-hearts-triangular-trade-trilogy-1_990/index.html",
+            "type": null
+          },
+          {
+            "id": "c84",
+            "tag": "a",
+            "name": "Starving Hearts (Triangular Trade Trilogy, #1)",
+            "href": "https://books.toscrape.com/catalogue/starving-hearts-triangular-trade-trilogy-1_990/index.html",
+            "type": null
+          },
+          {
+            "id": "c85",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c86",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/shakespeares-sonnets_989/index.html",
+            "type": null
+          },
+          {
+            "id": "c87",
+            "tag": "a",
+            "name": "Shakespeare's Sonnets",
+            "href": "https://books.toscrape.com/catalogue/shakespeares-sonnets_989/index.html",
+            "type": null
+          },
+          {
+            "id": "c88",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c89",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/set-me-free_988/index.html",
+            "type": null
+          },
+          {
+            "id": "c90",
+            "tag": "a",
+            "name": "Set Me Free",
+            "href": "https://books.toscrape.com/catalogue/set-me-free_988/index.html",
+            "type": null
+          },
+          {
+            "id": "c91",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c92",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/scott-pilgrims-precious-little-life-scott-pilgrim-1_987/index.html",
+            "type": null
+          },
+          {
+            "id": "c93",
+            "tag": "a",
+            "name": "Scott Pilgrim's Precious Little Life (Scott Pilgrim #1)",
+            "href": "https://books.toscrape.com/catalogue/scott-pilgrims-precious-little-life-scott-pilgrim-1_987/index.html",
+            "type": null
+          },
+          {
+            "id": "c94",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c95",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/rip-it-up-and-start-again_986/index.html",
+            "type": null
+          },
+          {
+            "id": "c96",
+            "tag": "a",
+            "name": "Rip it Up and Start Again",
+            "href": "https://books.toscrape.com/catalogue/rip-it-up-and-start-again_986/index.html",
+            "type": null
+          },
+          {
+            "id": "c97",
+            "tag": "button",
+            "name": "Add to basket",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c98",
+            "tag": "a",
+            "name": "",
+            "href": "https://books.toscrape.com/catalogue/our-band-could-be-your-life-scenes-from-the-american-indie-underground-1981-1991_985/index.html",
+            "type": null
+          },
+          {
+            "id": "c99",
+            "tag": "a",
+            "name": "Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991",
+            "href": "https://books.toscrape.com/catalogue/our-band-could-be-your-life-scenes-from-the-american-indie-underground-1981-1991_985/index.html",
+            "type": null
+          }
+        ],
+        "screenshot": "fae94c39-703b-426a-8c94-edb556555822.png",
+        "content_hash": "4848c714a38853e10d3b1fed07a7bc2becd84a9a8bfee65733e609e404d27e47"
+      }
+    },
+    {
+      "seq": 3,
+      "created": 1793780243.5684462,
+      "trial_id": "8160f77f-4813-4379-af69-f61f9c5e97e4",
+      "type": "observation",
+      "observation": {
+        "observation_id": "b59bc03a-8d8a-4ec9-9668-0a631a2ebbdf",
+        "url": "https://docs.python.org/3.13/library/index.html",
+        "title": "The Python standard library \u2014 Python 3.13.18 documentation",
+        "visible_text": "CURRENT VIEWPORT:\nindex modules | next | previous | Python \u00bb 3.13.18 Documentation \u00bb The Python standard library | Theme | The Python standard library \u00b6 This library reference manual describes the standard library\ndistributed with Python. It also describes some of the optional\ncomponents that are commonly included in Python distributions. Elsewhere, The Python Language Reference describes the exact syntax and\nsemantics of the Python language, and Python built-ins reference describes\nthe built-in functions. Python\u2019s standard library is extensive, offering a wide range of\nfacilities as indicated by the long table of contents listed below. The\nlibrary contains built-in modules (written in C) that provide access to\nsystem functionality such as file I/O that would otherwise be\ninaccessible to Python programmers, as well as modules written in Python\nthat provide standardized solutions for many problems that occur in\neveryday programming. Some of these modules are explicitly designed to\nencourage and enhance the portability of Python programs by abstracting\naway platform-specifics into platform-neutral APIs. The Python installers for the Windows platform usually include\nthe entire standard library and often also include many additional\ncomponents. For Unix-like operating systems Python is normally provided\nas a collection of packages, so it may be necessary to use the packaging\ntools provided with the operating system to obtain some or all of the\noptional components. In addition to the standard library, there is an active collection of\nhundreds of thousands of components (from individual programs and modules to\npackages and entire application development frameworks), available from\nthe Python Package Index . Introduction Notes on availability Text Processing Services string \u2014 Common string operations re \u2014 Regular expression operations Previous topic Built-in Exceptions Next topic Introduction This page Report a bug Show source \u00ab\nPAGE DOM EXCERPT:\nindex\nmodules |\nnext |\nprevious |\n Python \u00bb \nGerman | Deutsch\nGreek | \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\nEnglish\nSpanish | espa\u00f1ol\nPersian | \u0641\u0627\u0631\u0633\u06cc\nFrench | fran\u00e7ais\nItalian | italiano\nJapanese | \u65e5\u672c\u8a9e\nKorean | \ud55c\uad6d\uc5b4\nPunjabi | \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40\nPolish | polski\nBrazilian Portuguese | Portugu\u00eas brasileiro\nRomanian | Rom\u00e2ne\u0219te\nRussian | \u0420\u0443\u0441\u0441\u043a\u0438\u0439\nTurkish | T\u00fcrk\u00e7e\nSimplified Chinese | \u7b80\u4f53\u4e2d\u6587\nTraditional Chinese | \u7e41\u9ad4\u4e2d\u6587\ndev (3.16)\n3.15\n3.14\n3.13.18\n3.12\n3.11\n3.10\n3.9\n3.8\n3.7\n3.6\n3.5\n3.4\n3.3\n3.2\n3.1\n3.0\n2.7\n2.6\n 3.13.18 Documentation \u00bb The Python standard library\n  |\nTheme \nAuto\nLight\nDark\n |\nThe Python standard library\n\nThis library reference manual describes the standard library distributed with Python. It also describes some of the optional components that are commonly included in Python distributions.\n\nElsewhere, The Python Language Reference describes the exact syntax and semantics of the Python language, and Python built-ins reference describes the built-in functions.\n\nPython\u2019s standard library is extensive, offering a wide range of facilities as indicated by the long table of contents listed below. The library contains built-in modules (written in C) that provide access to system functionality such as file I/O that would otherwise be inaccessible to Python programmers, as well as modules written in Python that provide standardized solutions for many problems that occur in everyday programming. Some of these modules are explicitly designed to encourage and enhance the portability of Python programs by abstracting away platform-specifics into platform-neutral APIs.\n\nThe Python installers for the Windows platform usually include the entire standard library and often also include many additional components. For Unix-like operating systems Python is normally provided as a collection of packages, so it may be necessary to use the packaging tools provided with the operating system to obtain some or all of the optional components.\n\nIn addition to the standard library, there is an active collection of hundreds of thousands of components (from individual programs and modules to packages and entire application development frameworks), available from the Python Package Index.\n\nIntroduction\nNotes on availability\nText Processing Services\nstring \u2014 Common string operations\nre \u2014 Regular expression operations\ndifflib \u2014 Helpers for computing deltas\ntextwrap \u2014 Text wrapping and filling\nunicodedata \u2014 Unicode Database\nstringprep \u2014 Internet String Preparation\nreadline \u2014 GNU readline interface\nrlcompleter \u2014 Completion function for GNU readline\nBinary Data Services\nstruct \u2014 Interpret bytes as packed binary data\ncodecs \u2014 Codec registry and base classes\nData Types\ndatetime \u2014 Basic date and time types\nzoneinfo \u2014 IANA time zone support\ncalendar \u2014 General calendar-related functions\ncollections \u2014 Container datatypes\ncollections.abc \u2014 Abstract Base Classes for Containers\nheapq \u2014 Heap queue algorithm\nbisect \u2014 Array bisection algorithm\narray \u2014 Efficient arrays of numeric values\nweakref \u2014 Weak references\ntypes \u2014 Dynamic type creation and names for built-in types\ncopy \u2014 Shallow and deep copy operations\npprint \u2014 Data pretty printer\nreprlib \u2014 Alternate repr() implementation\nenum \u2014 Support for enumerations\ngraphlib \u2014 Functionality to operate with graph-like structures\nNumeric and Mathematical Modules\nnumbers \u2014 Numeric abstract base classes\nmath \u2014 Mathematical functions\ncmath \u2014 Mathematical functions for complex numbers\ndecimal \u2014 Decimal fixed-point and floating-point arithmetic\nfractions \u2014 Rational numbers\nrandom \u2014 Generate pseudo-random numbers\nstatistics \u2014 Mathematical statistics functions\nFunctional Programming Modules\nitertools \u2014 Functions creating iterators for efficient looping\nfunctools \u2014 Higher-order functions and operations on callable objects\noperator \u2014 Standard operators as functions\nFile and Directory Access\npathlib \u2014 Object-oriented filesystem paths\nos.path \u2014 Common pathname manipulations\nstat \u2014 Interpreting stat() results\nfilecmp \u2014 File and Directory Comparisons\ntempfile \u2014 Generate temporary files and directories\nglob \u2014 Unix style pathname pattern expansion\nfnmatch \u2014 Unix filename pattern matching\nlinecache \u2014 Random access to text lines\nshutil \u2014 High-level file operations\nData Persistence\npickle \u2014 Python object serialization\ncopyreg \u2014 Register pickle support functions\nshelve \u2014 Python object persistence\nmarshal \u2014 Internal Python object serialization\ndbm \u2014 Interfaces to Unix \u201cdatabases\u201d\nsqlite3 \u2014 DB-API 2.0 interface for SQLite databases\nData Compression and Archiving\nzlib \u2014 Compression compatible with gzip\ngzip \u2014 Support for gzip files\nbz2 \u2014 Support for bzip2 compression\nlzma \u2014 Compression using the LZMA algorithm\nzipfile \u2014 Work with ZIP archives\ntarfile \u2014 Read and write tar archive files\nFile Formats\ncsv \u2014 CSV File Reading and Writing\nconfigparser \u2014 Configuration file parser\ntomllib \u2014 Parse TOML files\nnetrc \u2014 netrc file processing\nplistlib \u2014 Generate and parse Apple .plist files\nCryptographic Services\nhashlib \u2014 Secure hashes and message digests\nhmac \u2014 Keyed-Hashing for Message Authentication\nsecrets \u2014 Generate secure random numbers for managing secrets\nGeneric Operating System Services\nos \u2014 Miscellaneous operating system interfaces\nio \u2014 Core tools for working with streams\ntime \u2014 Time access and conversions\nlogging \u2014 Logging facility for Python\nlogging.config \u2014 Logging configuration\nlogging.handlers \u2014 Logging handlers\nplatform \u2014 Access to underlying platform\u2019s identifying data\nerrno \u2014 Standard errno system symbols\nctypes \u2014 A foreign function library for Python\nCommand-line interface libraries\nargparse \u2014 Parser for command-line options, arguments and subcommands\noptparse \u2014 Parser for command line options\ngetpass \u2014 Portable password input\nfileinput \u2014 Iterate over lines from multiple input streams\ncurses \u2014 Terminal handling for character-cell displays\ncurses.textpad \u2014 Text input widget for curses programs\ncurses.ascii \u2014 Utilities for ASCII characters\ncurses.panel \u2014 A panel stack extension for curses\ncmd \u2014 Support for line-oriented command interpreters\nConcurrent Execution\nthreading \u2014 Thread-based parallelism\nmultiprocessing \u2014 Process-based parallelism\nmultiprocessing.shared_memory \u2014 Shared memory for direct access across processes\nThe concurrent package\nconcurrent.futures \u2014 Launching parallel tasks\nsubprocess \u2014 Subprocess management\nsched \u2014 Event scheduler\nqueue \u2014 A synchronized queue class\ncontextvars \u2014 Context Variables\n_thread \u2014 Low-level threading API\nNetworking and Interprocess Communication\nasyncio \u2014 Asynchronous I/O\nsocket \u2014 Low-level networking interface\nssl \u2014 TLS/SSL wrapper for socket objects\nselect \u2014 Waiting for I/O completion\nselectors \u2014 High-level I/O multiplexing\nsignal \u2014 Set handlers for asynchronous events\nmmap \u2014 Memory-mapped file support\nInternet Data Handling\nemail \u2014 An email and MIME handling package\njson \u2014 JSON encoder and decoder\nmailbox \u2014 Manipulate mailboxes in various formats\nmimetypes \u2014 Map filenames to MIME types\nbase64 \u2014 Base16, Base32, Base64, Base85 Data Encodings\nbinascii \u2014 Convert between binary and ASCII\nquopri \u2014 Encode and decode MIME quoted-printable data\nStructured Markup Processing Tools\nhtml \u2014 HyperText Markup Language support\nhtml.parser \u2014 Simple HTML and XHTML parser\nhtml.entities \u2014 Definitions of HTML general entities\nXML Processing Modules\nxml.etree.ElementTree \u2014 The ElementTree XML API\nxml.dom \u2014 The Document Object Model API\nxml.dom.minidom \u2014 Minimal DOM implementation\nxml.dom.pulldom \u2014 Support for building partial DOM trees\nxml.sax \u2014 Support for SAX2 parsers\nxml.sax.handler \u2014 Base classes for SAX handlers\nxml.sax.saxutils \u2014 SAX Utilities\nxml.sax.xmlreader \u2014 Interface for XML parsers\nxml.parsers.expat \u2014 Fast XML parsing using Expat\nInternet Protocols and Support\nwebbrowser \u2014 Convenient web-browser controller\nwsgiref \u2014 WSGI Utilities and Reference Implementation\nurllib \u2014 URL handling modules\nurllib.request \u2014 Extensible library for opening URLs\nurllib.response \u2014 Response classes used by urllib\nurllib.parse \u2014 Parse URLs into components\nurllib.error \u2014 Exception classes raised by urllib.request\nurllib.robotparser \u2014 Parser for robots.txt\nhttp \u2014 HTTP modules\nhttp.client \u2014 HTTP protocol client\nftplib \u2014 FTP protocol client\npoplib \u2014 POP3 protocol client\nimaplib \u2014 IMAP4 protocol client\nsmtplib \u2014 SMTP protocol client\nuuid \u2014 UUID objects according to RFC 4122\nsocketserver \u2014 A framework for network servers\nhttp.server \u2014 HTTP servers\nhttp.cookies \u2014 HTTP state management\nhttp.cookiejar \u2014 Cookie handling for HTTP clients\nxmlrpc \u2014 XMLRPC server and client modules\nxmlrpc.client \u2014 XML-RPC client access\nxmlrpc.server \u2014 Basic XML-RPC servers\nipaddress \u2014 IPv4/IPv6 manipulation library\nMultimedia Services\nwave \u2014 Read and write WAV files\ncolorsys \u2014 Conversions between color systems\nInternationalization\ngettext \u2014 Multilingual internationalization services\nlocale \u2014 Internationalization services\nGraphical user interfaces with Tk\ntkinter \u2014 Python interface to Tcl/Tk\ntkinter.colorchooser \u2014 Color choosing dialog\ntkinter.font \u2014 Tkinter font wrapper\nTkinter dialogs\ntkinter.messagebox \u2014 Tkinter message prompts\ntkinter.scrolledtext \u2014 Scrolled text widget\ntkinter.dnd \u2014 Drag and drop support\ntkinter.ttk \u2014 Tk themed widgets\nIDLE \u2014 Python editor and shell\nturtle \u2014 Turtle graphics\nDevelopment Tools\ntyping \u2014 Support for type hints\npydoc \u2014 Documentation generator and online help system\nPython Development Mode\ndoctest \u2014 Test interactive Python examples\nunittest \u2014 Unit testing framework\nunittest.mock \u2014 mock object library\nunittest.mock \u2014 getting started\ntest \u2014 Regression tests package for Python\ntest.support \u2014 Utilities for the Python test suite\ntest.support.socket_helper \u2014 Utilities for socket tests\ntest.support.script_helper \u2014 Utilities for the Python execution tests\ntest.support.bytecode_helper \u2014 Support tools for testing correct bytecode generation\ntest.support.threading_helper \u2014 Utilities for threading tests\ntest.support.os_helper \u2014 Utilities for os tests\ntest.support.import_helper \u2014 Utilities for import tests\ntest.support.warnings_helper \u2014 Utilities for warnings tests\nDebugging and Profiling\nAudit events table\nbdb \u2014 Debugger framework\nfaulthandler \u2014 Dump the Python traceback\npdb \u2014 The Python Debugger\nThe Python Profilers\ntimeit \u2014 Measure execution time of small code snippets\ntrace \u2014 Trace or track Python statement execution\ntracemalloc \u2014 Trace memory allocations\nSoftware Packaging and Distribution\nensurepip \u2014 Bootstrapping the pip installer\nvenv \u2014 Creation of virtual environments\nzipapp \u2014 Manage executable Python zip archives\nPython Runtime Services\nsys \u2014 System-specific parameters and functions\nsys.monitoring \u2014 Execution event monitoring\nsysconfig \u2014 Provide access to Python\u2019s configuration information\nbuiltins \u2014 Built-in objects\n__main__ \u2014 Top-level code environment\nwarnings \u2014 Warning control\ndataclasses \u2014 Data Classes\ncontextlib \u2014 Utilities for with-statement contexts\nabc \u2014 Abstract Base Classes\natexit \u2014 Exit handlers\ntraceback \u2014 Print or retrieve a stack traceback\n__future__ \u2014 Future statement definitions\ngc \u2014 Garbage Collector interface\ninspect \u2014 Inspect live objects\nsite \u2014 Site-specific configuration hook\nCustom Python Interpreters\ncode \u2014 Interpreter base classes\ncodeop \u2014 Compile Python code\nImporting Modules\nzipimport \u2014 Import modules from Zip archives\npkgutil \u2014 Package extension utility\nmodulefinder \u2014 Find modules used by a script\nrunpy \u2014 Locating and executing Python modules\nimportlib \u2014 The implementation of import\nimportlib.resources \u2013 Package resource reading, opening and access\nimportlib.resources.abc \u2013 Abstract base classes for resources\nimportlib.metadata \u2013 Accessing package metadata\nThe initialization of the sys.path module search path\nPython Language Services\nast \u2014 Abstract Syntax Trees\nsymtable \u2014 Access to the compiler\u2019s symbol tables\ntoken \u2014 Constants used with Python parse trees\nkeyword \u2014 Testing for Python keywords\ntokenize \u2014 Tokenizer for Python source\ntabnanny \u2014 Detection of ambiguous indentation\npyclbr \u2014 Python module browser support\npy_compile \u2014 Compile Python source files\ncompileall \u2014 Byte-compile Python libraries\n",
+        "viewport_text": "index modules | next | previous | Python \u00bb 3.13.18 Documentation \u00bb The Python standard library | Theme | The Python standard library \u00b6 This library reference manual describes the standard library\ndistributed with Python. It also describes some of the optional\ncomponents that are commonly included in Python distributions. Elsewhere, The Python Language Reference describes the exact syntax and\nsemantics of the Python language, and Python built-ins reference describes\nthe built-in functions. Python\u2019s standard library is extensive, offering a wide range of\nfacilities as indicated by the long table of contents listed below. The\nlibrary contains built-in modules (written in C) that provide access to\nsystem functionality such as file I/O that would otherwise be\ninaccessible to Python programmers, as well as modules written in Python\nthat provide standardized solutions for many problems that occur in\neveryday programming. Some of these modules are explicitly designed to\nencourage and enhance the portability of Python programs by abstracting\naway platform-specifics into platform-neutral APIs. The Python installers for the Windows platform usually include\nthe entire standard library and often also include many additional\ncomponents. For Unix-like operating systems Python is normally provided\nas a collection of packages, so it may be necessary to use the packaging\ntools provided with the operating system to obtain some or all of the\noptional components. In addition to the standard library, there is an active collection of\nhundreds of thousands of components (from individual programs and modules to\npackages and entire application development frameworks), available from\nthe Python Package Index . Introduction Notes on availability Text Processing Services string \u2014 Common string operations re \u2014 Regular expression operations Previous topic Built-in Exceptions Next topic Introduction This page Report a bug Show source \u00ab",
+        "controls": [
+          {
+            "id": "c0",
+            "tag": "a",
+            "name": "General Index",
+            "href": "https://docs.python.org/3.13/genindex.html",
+            "type": null
+          },
+          {
+            "id": "c1",
+            "tag": "a",
+            "name": "Python Module Index",
+            "href": "https://docs.python.org/3.13/py-modindex.html",
+            "type": null
+          },
+          {
+            "id": "c2",
+            "tag": "a",
+            "name": "Introduction",
+            "href": "https://docs.python.org/3.13/library/intro.html",
+            "type": null
+          },
+          {
+            "id": "c3",
+            "tag": "a",
+            "name": "Built-in Exceptions",
+            "href": "https://docs.python.org/3.13/builtins/exceptions.html",
+            "type": null
+          },
+          {
+            "id": "c4",
+            "tag": "a",
+            "name": "Python",
+            "href": "https://www.python.org/",
+            "type": null
+          },
+          {
+            "id": "c5",
+            "tag": "select",
+            "name": "Language",
+            "href": null,
+            "type": "select-one"
+          },
+          {
+            "id": "c6",
+            "tag": "select",
+            "name": "Python version",
+            "href": null,
+            "type": "select-one"
+          },
+          {
+            "id": "c7",
+            "tag": "a",
+            "name": "3.13.18 Documentation",
+            "href": "https://docs.python.org/3.13/index.html",
+            "type": null
+          },
+          {
+            "id": "c8",
+            "tag": "a",
+            "name": "The Python standard library",
+            "href": "https://docs.python.org/3.13/library/index.html",
+            "type": null
+          },
+          {
+            "id": "c9",
+            "tag": "input",
+            "name": "Quick search",
+            "href": null,
+            "type": "search"
+          },
+          {
+            "id": "c10",
+            "tag": "input",
+            "name": "",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c11",
+            "tag": "select",
+            "name": "Auto\nLight\nDark",
+            "href": null,
+            "type": "select-one"
+          },
+          {
+            "id": "c12",
+            "tag": "a",
+            "name": "The Python Language Reference",
+            "href": "https://docs.python.org/3.13/reference/index.html#reference-index",
+            "type": null
+          },
+          {
+            "id": "c13",
+            "tag": "a",
+            "name": "Python built-ins reference",
+            "href": "https://docs.python.org/3.13/builtins/index.html#builtins-index",
+            "type": null
+          },
+          {
+            "id": "c14",
+            "tag": "a",
+            "name": "Python Package Index",
+            "href": "https://pypi.org/",
+            "type": null
+          },
+          {
+            "id": "c15",
+            "tag": "a",
+            "name": "Introduction",
+            "href": "https://docs.python.org/3.13/library/intro.html",
+            "type": null
+          },
+          {
+            "id": "c16",
+            "tag": "a",
+            "name": "Notes on availability",
+            "href": "https://docs.python.org/3.13/library/intro.html#notes-on-availability",
+            "type": null
+          },
+          {
+            "id": "c17",
+            "tag": "a",
+            "name": "Text Processing Services",
+            "href": "https://docs.python.org/3.13/library/text.html",
+            "type": null
+          },
+          {
+            "id": "c18",
+            "tag": "a",
+            "name": "string \u2014 Common string operations",
+            "href": "https://docs.python.org/3.13/library/string.html",
+            "type": null
+          },
+          {
+            "id": "c19",
+            "tag": "a",
+            "name": "re \u2014 Regular expression operations",
+            "href": "https://docs.python.org/3.13/library/re.html",
+            "type": null
+          },
+          {
+            "id": "c20",
+            "tag": "a",
+            "name": "difflib \u2014 Helpers for computing deltas",
+            "href": "https://docs.python.org/3.13/library/difflib.html",
+            "type": null
+          },
+          {
+            "id": "c21",
+            "tag": "a",
+            "name": "textwrap \u2014 Text wrapping and filling",
+            "href": "https://docs.python.org/3.13/library/textwrap.html",
+            "type": null
+          },
+          {
+            "id": "c22",
+            "tag": "a",
+            "name": "unicodedata \u2014 Unicode Database",
+            "href": "https://docs.python.org/3.13/library/unicodedata.html",
+            "type": null
+          },
+          {
+            "id": "c23",
+            "tag": "a",
+            "name": "stringprep \u2014 Internet String Preparation",
+            "href": "https://docs.python.org/3.13/library/stringprep.html",
+            "type": null
+          },
+          {
+            "id": "c24",
+            "tag": "a",
+            "name": "readline \u2014 GNU readline interface",
+            "href": "https://docs.python.org/3.13/library/readline.html",
+            "type": null
+          },
+          {
+            "id": "c25",
+            "tag": "a",
+            "name": "rlcompleter \u2014 Completion function for GNU readline",
+            "href": "https://docs.python.org/3.13/library/rlcompleter.html",
+            "type": null
+          },
+          {
+            "id": "c26",
+            "tag": "a",
+            "name": "Binary Data Services",
+            "href": "https://docs.python.org/3.13/library/binary.html",
+            "type": null
+          },
+          {
+            "id": "c27",
+            "tag": "a",
+            "name": "struct \u2014 Interpret bytes as packed binary data",
+            "href": "https://docs.python.org/3.13/library/struct.html",
+            "type": null
+          },
+          {
+            "id": "c28",
+            "tag": "a",
+            "name": "codecs \u2014 Codec registry and base classes",
+            "href": "https://docs.python.org/3.13/library/codecs.html",
+            "type": null
+          },
+          {
+            "id": "c29",
+            "tag": "a",
+            "name": "Data Types",
+            "href": "https://docs.python.org/3.13/library/datatypes.html",
+            "type": null
+          },
+          {
+            "id": "c30",
+            "tag": "a",
+            "name": "datetime \u2014 Basic date and time types",
+            "href": "https://docs.python.org/3.13/library/datetime.html",
+            "type": null
+          },
+          {
+            "id": "c31",
+            "tag": "a",
+            "name": "zoneinfo \u2014 IANA time zone support",
+            "href": "https://docs.python.org/3.13/library/zoneinfo.html",
+            "type": null
+          },
+          {
+            "id": "c32",
+            "tag": "a",
+            "name": "calendar \u2014 General calendar-related functions",
+            "href": "https://docs.python.org/3.13/library/calendar.html",
+            "type": null
+          },
+          {
+            "id": "c33",
+            "tag": "a",
+            "name": "collections \u2014 Container datatypes",
+            "href": "https://docs.python.org/3.13/library/collections.html",
+            "type": null
+          },
+          {
+            "id": "c34",
+            "tag": "a",
+            "name": "collections.abc \u2014 Abstract Base Classes for Containers",
+            "href": "https://docs.python.org/3.13/library/collections.abc.html",
+            "type": null
+          },
+          {
+            "id": "c35",
+            "tag": "a",
+            "name": "heapq \u2014 Heap queue algorithm",
+            "href": "https://docs.python.org/3.13/library/heapq.html",
+            "type": null
+          },
+          {
+            "id": "c36",
+            "tag": "a",
+            "name": "bisect \u2014 Array bisection algorithm",
+            "href": "https://docs.python.org/3.13/library/bisect.html",
+            "type": null
+          },
+          {
+            "id": "c37",
+            "tag": "a",
+            "name": "array \u2014 Efficient arrays of numeric values",
+            "href": "https://docs.python.org/3.13/library/array.html",
+            "type": null
+          },
+          {
+            "id": "c38",
+            "tag": "a",
+            "name": "weakref \u2014 Weak references",
+            "href": "https://docs.python.org/3.13/library/weakref.html",
+            "type": null
+          },
+          {
+            "id": "c39",
+            "tag": "a",
+            "name": "types \u2014 Dynamic type creation and names for built-in types",
+            "href": "https://docs.python.org/3.13/library/types.html",
+            "type": null
+          },
+          {
+            "id": "c40",
+            "tag": "a",
+            "name": "copy \u2014 Shallow and deep copy operations",
+            "href": "https://docs.python.org/3.13/library/copy.html",
+            "type": null
+          },
+          {
+            "id": "c41",
+            "tag": "a",
+            "name": "pprint \u2014 Data pretty printer",
+            "href": "https://docs.python.org/3.13/library/pprint.html",
+            "type": null
+          },
+          {
+            "id": "c42",
+            "tag": "a",
+            "name": "reprlib \u2014 Alternate repr() implementation",
+            "href": "https://docs.python.org/3.13/library/reprlib.html",
+            "type": null
+          },
+          {
+            "id": "c43",
+            "tag": "a",
+            "name": "enum \u2014 Support for enumerations",
+            "href": "https://docs.python.org/3.13/library/enum.html",
+            "type": null
+          },
+          {
+            "id": "c44",
+            "tag": "a",
+            "name": "graphlib \u2014 Functionality to operate with graph-like structures",
+            "href": "https://docs.python.org/3.13/library/graphlib.html",
+            "type": null
+          },
+          {
+            "id": "c45",
+            "tag": "a",
+            "name": "Numeric and Mathematical Modules",
+            "href": "https://docs.python.org/3.13/library/numeric.html",
+            "type": null
+          },
+          {
+            "id": "c46",
+            "tag": "a",
+            "name": "numbers \u2014 Numeric abstract base classes",
+            "href": "https://docs.python.org/3.13/library/numbers.html",
+            "type": null
+          },
+          {
+            "id": "c47",
+            "tag": "a",
+            "name": "math \u2014 Mathematical functions",
+            "href": "https://docs.python.org/3.13/library/math.html",
+            "type": null
+          },
+          {
+            "id": "c48",
+            "tag": "a",
+            "name": "cmath \u2014 Mathematical functions for complex numbers",
+            "href": "https://docs.python.org/3.13/library/cmath.html",
+            "type": null
+          },
+          {
+            "id": "c49",
+            "tag": "a",
+            "name": "decimal \u2014 Decimal fixed-point and floating-point arithmetic",
+            "href": "https://docs.python.org/3.13/library/decimal.html",
+            "type": null
+          },
+          {
+            "id": "c50",
+            "tag": "a",
+            "name": "fractions \u2014 Rational numbers",
+            "href": "https://docs.python.org/3.13/library/fractions.html",
+            "type": null
+          },
+          {
+            "id": "c51",
+            "tag": "a",
+            "name": "random \u2014 Generate pseudo-random numbers",
+            "href": "https://docs.python.org/3.13/library/random.html",
+            "type": null
+          },
+          {
+            "id": "c52",
+            "tag": "a",
+            "name": "statistics \u2014 Mathematical statistics functions",
+            "href": "https://docs.python.org/3.13/library/statistics.html",
+            "type": null
+          },
+          {
+            "id": "c53",
+            "tag": "a",
+            "name": "Functional Programming Modules",
+            "href": "https://docs.python.org/3.13/library/functional.html",
+            "type": null
+          },
+          {
+            "id": "c54",
+            "tag": "a",
+            "name": "itertools \u2014 Functions creating iterators for efficient looping",
+            "href": "https://docs.python.org/3.13/library/itertools.html",
+            "type": null
+          },
+          {
+            "id": "c55",
+            "tag": "a",
+            "name": "functools \u2014 Higher-order functions and operations on callable objects",
+            "href": "https://docs.python.org/3.13/library/functools.html",
+            "type": null
+          },
+          {
+            "id": "c56",
+            "tag": "a",
+            "name": "operator \u2014 Standard operators as functions",
+            "href": "https://docs.python.org/3.13/library/operator.html",
+            "type": null
+          },
+          {
+            "id": "c57",
+            "tag": "a",
+            "name": "File and Directory Access",
+            "href": "https://docs.python.org/3.13/library/filesys.html",
+            "type": null
+          },
+          {
+            "id": "c58",
+            "tag": "a",
+            "name": "pathlib \u2014 Object-oriented filesystem paths",
+            "href": "https://docs.python.org/3.13/library/pathlib.html",
+            "type": null
+          },
+          {
+            "id": "c59",
+            "tag": "a",
+            "name": "os.path \u2014 Common pathname manipulations",
+            "href": "https://docs.python.org/3.13/library/os.path.html",
+            "type": null
+          },
+          {
+            "id": "c60",
+            "tag": "a",
+            "name": "stat \u2014 Interpreting stat() results",
+            "href": "https://docs.python.org/3.13/library/stat.html",
+            "type": null
+          },
+          {
+            "id": "c61",
+            "tag": "a",
+            "name": "filecmp \u2014 File and Directory Comparisons",
+            "href": "https://docs.python.org/3.13/library/filecmp.html",
+            "type": null
+          },
+          {
+            "id": "c62",
+            "tag": "a",
+            "name": "tempfile \u2014 Generate temporary files and directories",
+            "href": "https://docs.python.org/3.13/library/tempfile.html",
+            "type": null
+          },
+          {
+            "id": "c63",
+            "tag": "a",
+            "name": "glob \u2014 Unix style pathname pattern expansion",
+            "href": "https://docs.python.org/3.13/library/glob.html",
+            "type": null
+          },
+          {
+            "id": "c64",
+            "tag": "a",
+            "name": "fnmatch \u2014 Unix filename pattern matching",
+            "href": "https://docs.python.org/3.13/library/fnmatch.html",
+            "type": null
+          },
+          {
+            "id": "c65",
+            "tag": "a",
+            "name": "linecache \u2014 Random access to text lines",
+            "href": "https://docs.python.org/3.13/library/linecache.html",
+            "type": null
+          },
+          {
+            "id": "c66",
+            "tag": "a",
+            "name": "shutil \u2014 High-level file operations",
+            "href": "https://docs.python.org/3.13/library/shutil.html",
+            "type": null
+          },
+          {
+            "id": "c67",
+            "tag": "a",
+            "name": "Data Persistence",
+            "href": "https://docs.python.org/3.13/library/persistence.html",
+            "type": null
+          },
+          {
+            "id": "c68",
+            "tag": "a",
+            "name": "pickle \u2014 Python object serialization",
+            "href": "https://docs.python.org/3.13/library/pickle.html",
+            "type": null
+          },
+          {
+            "id": "c69",
+            "tag": "a",
+            "name": "copyreg \u2014 Register pickle support functions",
+            "href": "https://docs.python.org/3.13/library/copyreg.html",
+            "type": null
+          },
+          {
+            "id": "c70",
+            "tag": "a",
+            "name": "shelve \u2014 Python object persistence",
+            "href": "https://docs.python.org/3.13/library/shelve.html",
+            "type": null
+          },
+          {
+            "id": "c71",
+            "tag": "a",
+            "name": "marshal \u2014 Internal Python object serialization",
+            "href": "https://docs.python.org/3.13/library/marshal.html",
+            "type": null
+          },
+          {
+            "id": "c72",
+            "tag": "a",
+            "name": "dbm \u2014 Interfaces to Unix \u201cdatabases\u201d",
+            "href": "https://docs.python.org/3.13/library/dbm.html",
+            "type": null
+          },
+          {
+            "id": "c73",
+            "tag": "a",
+            "name": "sqlite3 \u2014 DB-API 2.0 interface for SQLite databases",
+            "href": "https://docs.python.org/3.13/library/sqlite3.html",
+            "type": null
+          },
+          {
+            "id": "c74",
+            "tag": "a",
+            "name": "Data Compression and Archiving",
+            "href": "https://docs.python.org/3.13/library/archiving.html",
+            "type": null
+          },
+          {
+            "id": "c75",
+            "tag": "a",
+            "name": "zlib \u2014 Compression compatible with gzip",
+            "href": "https://docs.python.org/3.13/library/zlib.html",
+            "type": null
+          },
+          {
+            "id": "c76",
+            "tag": "a",
+            "name": "gzip \u2014 Support for gzip files",
+            "href": "https://docs.python.org/3.13/library/gzip.html",
+            "type": null
+          },
+          {
+            "id": "c77",
+            "tag": "a",
+            "name": "bz2 \u2014 Support for bzip2 compression",
+            "href": "https://docs.python.org/3.13/library/bz2.html",
+            "type": null
+          },
+          {
+            "id": "c78",
+            "tag": "a",
+            "name": "lzma \u2014 Compression using the LZMA algorithm",
+            "href": "https://docs.python.org/3.13/library/lzma.html",
+            "type": null
+          },
+          {
+            "id": "c79",
+            "tag": "a",
+            "name": "zipfile \u2014 Work with ZIP archives",
+            "href": "https://docs.python.org/3.13/library/zipfile.html",
+            "type": null
+          },
+          {
+            "id": "c80",
+            "tag": "a",
+            "name": "tarfile \u2014 Read and write tar archive files",
+            "href": "https://docs.python.org/3.13/library/tarfile.html",
+            "type": null
+          },
+          {
+            "id": "c81",
+            "tag": "a",
+            "name": "File Formats",
+            "href": "https://docs.python.org/3.13/library/fileformats.html",
+            "type": null
+          },
+          {
+            "id": "c82",
+            "tag": "a",
+            "name": "csv \u2014 CSV File Reading and Writing",
+            "href": "https://docs.python.org/3.13/library/csv.html",
+            "type": null
+          },
+          {
+            "id": "c83",
+            "tag": "a",
+            "name": "configparser \u2014 Configuration file parser",
+            "href": "https://docs.python.org/3.13/library/configparser.html",
+            "type": null
+          },
+          {
+            "id": "c84",
+            "tag": "a",
+            "name": "tomllib \u2014 Parse TOML files",
+            "href": "https://docs.python.org/3.13/library/tomllib.html",
+            "type": null
+          },
+          {
+            "id": "c85",
+            "tag": "a",
+            "name": "netrc \u2014 netrc file processing",
+            "href": "https://docs.python.org/3.13/library/netrc.html",
+            "type": null
+          },
+          {
+            "id": "c86",
+            "tag": "a",
+            "name": "plistlib \u2014 Generate and parse Apple .plist files",
+            "href": "https://docs.python.org/3.13/library/plistlib.html",
+            "type": null
+          },
+          {
+            "id": "c87",
+            "tag": "a",
+            "name": "Cryptographic Services",
+            "href": "https://docs.python.org/3.13/library/crypto.html",
+            "type": null
+          },
+          {
+            "id": "c88",
+            "tag": "a",
+            "name": "hashlib \u2014 Secure hashes and message digests",
+            "href": "https://docs.python.org/3.13/library/hashlib.html",
+            "type": null
+          },
+          {
+            "id": "c89",
+            "tag": "a",
+            "name": "hmac \u2014 Keyed-Hashing for Message Authentication",
+            "href": "https://docs.python.org/3.13/library/hmac.html",
+            "type": null
+          },
+          {
+            "id": "c90",
+            "tag": "a",
+            "name": "secrets \u2014 Generate secure random numbers for managing secrets",
+            "href": "https://docs.python.org/3.13/library/secrets.html",
+            "type": null
+          },
+          {
+            "id": "c91",
+            "tag": "a",
+            "name": "Generic Operating System Services",
+            "href": "https://docs.python.org/3.13/library/allos.html",
+            "type": null
+          },
+          {
+            "id": "c92",
+            "tag": "a",
+            "name": "os \u2014 Miscellaneous operating system interfaces",
+            "href": "https://docs.python.org/3.13/library/os.html",
+            "type": null
+          },
+          {
+            "id": "c93",
+            "tag": "a",
+            "name": "io \u2014 Core tools for working with streams",
+            "href": "https://docs.python.org/3.13/library/io.html",
+            "type": null
+          },
+          {
+            "id": "c94",
+            "tag": "a",
+            "name": "time \u2014 Time access and conversions",
+            "href": "https://docs.python.org/3.13/library/time.html",
+            "type": null
+          },
+          {
+            "id": "c95",
+            "tag": "a",
+            "name": "logging \u2014 Logging facility for Python",
+            "href": "https://docs.python.org/3.13/library/logging.html",
+            "type": null
+          },
+          {
+            "id": "c96",
+            "tag": "a",
+            "name": "logging.config \u2014 Logging configuration",
+            "href": "https://docs.python.org/3.13/library/logging.config.html",
+            "type": null
+          },
+          {
+            "id": "c97",
+            "tag": "a",
+            "name": "logging.handlers \u2014 Logging handlers",
+            "href": "https://docs.python.org/3.13/library/logging.handlers.html",
+            "type": null
+          },
+          {
+            "id": "c98",
+            "tag": "a",
+            "name": "platform \u2014 Access to underlying platform\u2019s identifying data",
+            "href": "https://docs.python.org/3.13/library/platform.html",
+            "type": null
+          },
+          {
+            "id": "c99",
+            "tag": "a",
+            "name": "errno \u2014 Standard errno system symbols",
+            "href": "https://docs.python.org/3.13/library/errno.html",
+            "type": null
+          }
+        ],
+        "screenshot": "b59bc03a-8d8a-4ec9-9668-0a631a2ebbdf.png",
+        "content_hash": "f97a70f28976565529fef24f08f0e6b78a6aa7fe8f109e3ea51b910dece475cf"
+      }
+    },
+    {
+      "seq": 4,
+      "created": 1793780245.7035294,
+      "trial_id": "a49de9f7-bf3e-4047-b096-a36b0eb6d3c1",
+      "type": "observation",
+      "observation": {
+        "observation_id": "d833f82d-ce8a-4b5a-891a-32048eeeeaa2",
+        "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+        "title": "Ada Lovelace - Wikipedia",
+        "visible_text": "CURRENT VIEWPORT:\nJump to content Main menu Main menu move to sidebar Main page Contents Current events Random article About Wikipedia Contact us Contribute Help Learn to edit Community portal Recent changes Upload file Special pages Search Donate Create account Log in Contents hide (Top) Biography Toggle Biography subsection Work Toggle Work subsection Commemoration Toggle Commemoration subsection In popular culture Toggle In popular culture subsection Publications Toggle Publications subsection See also Explanatory notes References Toggle References subsection Further reading External links Ada Lovelace 113 languages Article Talk Read View source View history Tools Tools move to sidebar General What links here Related changes Permanent link Page information Cite this page Get shortened URL Switch to legacy parser Expand all Edit interlanguage links Print/export Download as PDF Printable version In other projects Wikimedia Commons Wikiquote Wikisource Wikidata item Appearance hide Text Small Standard Large Width Standard Wide Color Automatic Light Dark From Wikipedia, the free encyclopedia For the computer microarchitecture, see Ada Lovelace (microarchitecture) . The Right Honourable The Countess of Lovelace Daguerreotype of Lovelace ( c. 1843 ) [ 1 ] Born Augusta Ada Byron 10 December 1815 London, England Died 27 November 1852 (aged 36) Marylebone , London, England Resting place Church of St Mary Magdalene, Hucknall , Nottingham, England Augusta Ada King, Countess of Lovelace ( n\u00e9e Byron ; 10 December 1815 \u2013 27 November 1852), also known as Ada Lovelace , was an English mathematician and writer chiefly known for work on Charles Babbage 's proposed mechanical general-purpose computer , the analytical engine . She was the first to recognise the machine had applications beyond pure calculation. Lovelace is often considered the first computer programmer . Lovelace was the only legitimate child of poet Lord Byron and reformer Anne Isabella Milbanke . [ 2 ] Lord Byron separated from his wife a month after Ada was born, and died when she was eight. Although often ill in childhood, Lovelace pursued her studies assiduously . She married William King in 1835. King was a Baron , and was created Viscount Ockham and 1st Earl of Lovelace in 1838. The name Lovelace was chosen because Ada was descended from the extinct Baron Lovelaces . [ 3 ] The title given to her husband thus made Ada the Countess of Lovelace. Lovelace's educational and social exploits brought her into contact with scientists such as Andrew Crosse , Charles Babbage, David Brewster , Charles Wheatstone and Michael Faraday\nPAGE DOM EXCERPT:\nJump to content\nMain menu\nSearch\nDonate\nCreate account\nLog in\nContents hide\n(Top)\nBiography\nToggle Biography subsection\nWork\nToggle Work subsection\nCommemoration\nToggle Commemoration subsection\nIn popular culture\nToggle In popular culture subsection\nPublications\nToggle Publications subsection\nSee also\nExplanatory notes\nReferences\nToggle References subsection\nFurther reading\nExternal links\nAda Lovelace\n113 languages\nArticle\nTalk\nRead\nView source\nView history\nTools\nAppearance hide\nText\nSmall\nStandard\nLarge\nWidth\nStandard\nWide\nColor\nAutomatic\nLight\nDark\nFrom Wikipedia, the free encyclopedia\nFor the computer microarchitecture, see Ada Lovelace (microarchitecture).\nThe Right Honourable\nThe Countess of Lovelace\n\n\nDaguerreotype of Lovelace (c.\u20091843)[1]\n\nBorn\tAugusta Ada Byron\n10 December 1815\nLondon, England\nDied\t27 November 1852 (aged\u00a036)\nMarylebone, London, England\nResting place\tChurch of St Mary Magdalene, Hucknall, Nottingham, England\nKnown\u00a0for\tMathematics, computing\nSpouse\tWilliam King-Noel, 1st Earl of Lovelace\n\u200b\n\u200b(m.\u00a01835)\u200b\nChildren\t\nByron King-Noel, Viscount Ockham\nAnne Blunt, 15th Baroness Wentworth\nRalph King-Milbanke, 2nd Earl of Lovelace\n\nParents\t\nGeorge Byron, 6th Baron Byron (father)\nAnne Isabella Milbanke (mother)\n\nSignature\n\n\nAugusta Ada King, Countess of Lovelace (n\u00e9e Byron; 10 December 1815 \u2013 27 November 1852), also known as Ada Lovelace, was an English mathematician and writer chiefly known for work on Charles Babbage's proposed mechanical general-purpose computer, the analytical engine. She was the first to recognise the machine had applications beyond pure calculation. Lovelace is often considered the first computer programmer.\n\nLovelace was the only legitimate child of poet Lord Byron and reformer Anne Isabella Milbanke.[2] Lord Byron separated from his wife a month after Ada was born, and died when she was eight. Although often ill in childhood, Lovelace pursued her studies assiduously. She married William King in 1835. King was a Baron, and was created Viscount Ockham and 1st Earl of Lovelace in 1838. The name Lovelace was chosen because Ada was descended from the extinct Baron Lovelaces.[3] The title given to her husband thus made Ada the Countess of Lovelace.\n\nLovelace's educational and social exploits brought her into contact with scientists such as Andrew Crosse, Charles Babbage, David Brewster, Charles Wheatstone and Michael Faraday, and the author Charles Dickens, contacts which she used to further her education. Lovelace described her approach as \"poetical science\"[4] and herself as an \"Analyst (& Metaphysician)\".[5]\n\nAt age 18, Lovelace's mathematical talents led her to a long working relationship and friendship with fellow British mathematician Charles Babbage. She was particularly interested in Babbage's work on the analytical engine. Lovelace first met him on 5 June 1833, when she and her mother attended one of Charles Babbage's Saturday night soir\u00e9es[6] with their mutual friend, and Lovelace's private tutor, Mary Somerville. Though Babbage's analytical engine was never constructed and did not influence the invention of electronic computers, it has been recognised as a Turing-complete general-purpose computer, which anticipated the essential features of a modern electronic computer. Babbage is therefore known as the \"father of computers,\" and Lovelace is credited with several computing \"firsts\" for her collaboration with him. Lovelace translated an article by the military engineer Luigi Menabrea about the analytical engine, supplementing it with seven long explanatory notes. These described a method of using the machine to calculate Bernoulli numbers which is often called the first published computer program.\n\nShe developed a vision of the capability of computers to go beyond mere calculating or number-crunching, while many others, including Babbage, focused only on those capabilities.[7] Lovelace was the first to point out the possibility of encoding information besides mere arithmetical figures, such as music, and manipulating it with such a machine. Her mindset of \"poetical science\" led her to ask questions about the analytical engine, examining how individuals and society relate to technology as a collaborative tool.[8] Ada is widely commemorated, including in the names of a programming language, roads, buildings and institutes, as well as programmes, lectures and courses. There are plaques, statues, paintings, literary and non-fiction works about her.\n\nBiography\nChildhood\n\nLord Byron expected his child to be a \"glorious boy\" and was disappointed when Lady Byron gave birth to a girl.[9] The child was named after Byron's half-sister, Augusta Leigh, and was called \"Ada\" by Byron himself.[10] On 16 January 1816, at Lord Byron's command, Lady Byron left for her parents' home at Kirkby Mallory, taking their five-week-old daughter with her.[9] Although English law at the time granted full custody of children to the father in cases of separation, Lord Byron made no attempt to claim his parental rights,[11] but did request that his sister keep him informed of Ada's welfare.[12]\n\nAda Byron, aged four\n\nOn 21 April, Lord Byron signed the deed of separation, although very reluctantly, and left England for good a few days later.[13] Aside from an acrimonious separation, Lady Byron continued throughout her life to make allegations about her husband's immoral behaviour.[14] This set of events made Lovelace infamous in Victorian society. Ada did not have a relationship with her father. He died in April 1824 when she was eight years old. Her mother was the only significant parental figure in her life.[15] Lovelace was not shown the family portrait of her father until her 20th birthday.[16]\n\nAda Byron, aged seven, by Alfred d'Orsay, 1822, Somerville College, Oxford\n\nLovelace did not have a close relationship with her mother. She was often left in the care of her maternal grandmother Judith, Hon. Lady Milbanke, who doted on her. However, because of societal attitudes of the time\u2014which favoured the husband in any separation, with the welfare of any child acting as mitigation\u2014Lady Byron had to present herself as a loving mother to the rest of society. This included writing anxious letters to Lady Milbanke about her daughter's welfare, with a cover note saying to retain the letters in case she had to use them to show maternal concern.[17] In one letter to Lady Milbanke, she referred to her daughter as \"it\": \"I talk to it for your satisfaction, not my own, and shall be very glad when you have it under your own.\"[18] Lady Byron had her teenage daughter watched by close friends for any sign of moral deviation. Lovelace dubbed these observers the \"Furies\" and later complained they exaggerated and invented stories about her.[19]\n\nAda Byron, aged seventeen, 1832\n\nLovelace was often ill, beginning in early childhood. At the age of eight, she experienced headaches that obscured her vision.[10] In June 1829, she was paralyzed after a bout of measles. She was subjected to continuous bed rest for nearly a year, something which may have extended her period of disability. By 1831, she was able to walk with crutches. Despite the illnesses, she developed her mathematical and technological skills.\n\nWhen Ada was twelve years old, this future \"Lady Fairy\", as Charles Babbage affectionately called her, decided she wanted to fly. Ada Byron went about the project methodically, thoughtfully, with imagination and passion. Her first step, in February 1828, was to construct wings. She investigated different material and sizes. She considered various materials for the wings: paper, oilsilk, wires, and feathers. She examined the anatomy of birds to determine the right proportion between the wings and the body. She decided to write a book, Flyology, illustrating, with plates, some of her findings. She decided what equipment she would need; for example, a compass, to \"cut across the country by the most direct road\", so that she could surmount mountains, rivers, and valleys. Her final step was to integrate steam with the \"art of flying\".[8]\n\nAda Byron had an affair with a tutor in early 1833. She tried to elope with him after she was caught, but the tutor's relatives recognised her and contacted her mother. Lady Byron and her friends covered the incident up to prevent a public scandal.[20] Lovelace never met her younger half-sister, Allegra, the daughter of Lord Byron and Claire Clairmont. Allegra died in 1822 at the age of five. Lovelace did have some contact with Elizabeth Medora Leigh, the daughter of Byron's half-sister Augusta Leigh, who purposely avoided Lovelace as much as possible when introduced at court.[21]\n\nAdult years\nWatercolor portrait of Ada Byron, by Alfred Edward Chalon, c. 1835.\nWatercolour portrait of Ada King, Countess of Lovelace, c.\u20091840, possibly by Alfred Edward Chalon\n\nLovelace became close friends with her tutor Mary Somerville, who introduced her to Charles Babbage in 1833. She had a strong respect and affection for Somerville,[22] and they corresponded for many years. Other acquaintances included the scientists Andrew Crosse, Sir David Brewster, Charles Wheatstone, Michael Faraday and the author Charles Dickens. She was presented at Court at the age of seventeen \"and became a popular belle of the season\" in part because of her \"brilliant mind\".[23] By 1834 Ada was a regular at Court and started attending various events. She danced often and was able to charm many people, and was described by most people as being dainty, although John Hobhouse, Byron's friend, described her as \"a large, coarse-skinned young woman but with something of my friend's features, particularly the mouth\".[24] This description followed their meeting on 24 February 1834 in which Ada made it clear to Hobhouse that she did not like him, probably due to her mother's influence, which led her to dislike all of her father's friends. This first impression was not to last, and they later became friends.[25]\n\nWilliam King, 1st Earl of Lovelace in uniform\n\nOn 8 July 1835, she married William, 8th Baron King, becoming Lady King. They had three homes: Ockham Park, Surrey; a Scottish estate on Loch Torridon in Ross-shire; and a house in London. They spent their honeymoon at Ashley Combe near Porlock Weir, Somerset, which had been built as a hunting lodge in 1799 and was improved by King in preparation for their honeymoon. It later became their summer retreat and was further improved during this time. From 1845, the family's main house was Horsley Towers, built in the Tudorbethan fashion by the architect of the Houses of Parliament, Charles Barry,[26][27] and later greatly enlarged to Lovelace's own designs.\n\nThey had three children: Byron (born 1836); Anne Isabella (called Annabella, born 1837); and Ralph Gordon (born 1839). Immediately after the birth of Annabella, Lady King experienced \"a tedious and suffering illness, which took months to cure\".[25] Ada was a descendant of the extinct Barons Lovelace and in 1838, her husband was made Earl of Lovelace and Viscount Ockham, meaning Ada became the Countess of Lovelace.[28] In 1843\u201344, Ada's mother assigned William Benjamin Carpenter to teach Ada's children and to act as a \"moral\" instructor for Ada.[29] He quickly fell for her and encouraged her to express any frustrated affections, claiming that his marriage meant he would never act in an \"unbecoming\" manner. When it became clear that Carpenter was trying to start an affair, Ada cut it off.[30]\n\nIn 1841, Lovelace and Medora Leigh (the daughter of Lord Byron's half-sister Augusta Leigh) were told by Ada's mother that Ada's father was also Medora's father.[31] On 27 February 1841, Ada wrote to her mother: \"I am not in the least astonished. In fact, you merely confirm what I have for years and years felt scarcely a doubt about, but should have considered it most improper in me to hint to you that I in any way suspected.\"[32] She did not blame the incestuous relationship on Byron, but instead blamed Augus",
+        "viewport_text": "Jump to content Main menu Main menu move to sidebar Main page Contents Current events Random article About Wikipedia Contact us Contribute Help Learn to edit Community portal Recent changes Upload file Special pages Search Donate Create account Log in Contents hide (Top) Biography Toggle Biography subsection Work Toggle Work subsection Commemoration Toggle Commemoration subsection In popular culture Toggle In popular culture subsection Publications Toggle Publications subsection See also Explanatory notes References Toggle References subsection Further reading External links Ada Lovelace 113 languages Article Talk Read View source View history Tools Tools move to sidebar General What links here Related changes Permanent link Page information Cite this page Get shortened URL Switch to legacy parser Expand all Edit interlanguage links Print/export Download as PDF Printable version In other projects Wikimedia Commons Wikiquote Wikisource Wikidata item Appearance hide Text Small Standard Large Width Standard Wide Color Automatic Light Dark From Wikipedia, the free encyclopedia For the computer microarchitecture, see Ada Lovelace (microarchitecture) . The Right Honourable The Countess of Lovelace Daguerreotype of Lovelace ( c. 1843 ) [ 1 ] Born Augusta Ada Byron 10 December 1815 London, England Died 27 November 1852 (aged 36) Marylebone , London, England Resting place Church of St Mary Magdalene, Hucknall , Nottingham, England Augusta Ada King, Countess of Lovelace ( n\u00e9e Byron ; 10 December 1815 \u2013 27 November 1852), also known as Ada Lovelace , was an English mathematician and writer chiefly known for work on Charles Babbage 's proposed mechanical general-purpose computer , the analytical engine . She was the first to recognise the machine had applications beyond pure calculation. Lovelace is often considered the first computer programmer . Lovelace was the only legitimate child of poet Lord Byron and reformer Anne Isabella Milbanke . [ 2 ] Lord Byron separated from his wife a month after Ada was born, and died when she was eight. Although often ill in childhood, Lovelace pursued her studies assiduously . She married William King in 1835. King was a Baron , and was created Viscount Ockham and 1st Earl of Lovelace in 1838. The name Lovelace was chosen because Ada was descended from the extinct Baron Lovelaces . [ 3 ] The title given to her husband thus made Ada the Countess of Lovelace. Lovelace's educational and social exploits brought her into contact with scientists such as Andrew Crosse , Charles Babbage, David Brewster , Charles Wheatstone and Michael Faraday",
+        "controls": [
+          {
+            "id": "c0",
+            "tag": "a",
+            "name": "Jump to content",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#bodyContent",
+            "type": null
+          },
+          {
+            "id": "c1",
+            "tag": "input",
+            "name": "Main menu",
+            "href": null,
+            "type": "checkbox"
+          },
+          {
+            "id": "c2",
+            "tag": "a",
+            "name": "",
+            "href": "https://en.wikipedia.org/wiki/Main_Page",
+            "type": null
+          },
+          {
+            "id": "c3",
+            "tag": "input",
+            "name": "Search Wikipedia",
+            "href": null,
+            "type": "search"
+          },
+          {
+            "id": "c4",
+            "tag": "button",
+            "name": "Search",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c5",
+            "tag": "a",
+            "name": "Donate",
+            "href": "https://donate.wikimedia.org/?wmf_source=donate&wmf_medium=sidebar&wmf_campaign=en.wikipedia.org&uselang=en",
+            "type": null
+          },
+          {
+            "id": "c6",
+            "tag": "a",
+            "name": "You are encouraged to create an account and log in; however, it is not mandatory",
+            "href": "https://en.wikipedia.org/w/index.php?title=Special:CreateAccount&returnto=Ada+Lovelace",
+            "type": null
+          },
+          {
+            "id": "c7",
+            "tag": "a",
+            "name": "You're encouraged to log in; however, it's not mandatory. [alt-o]",
+            "href": "https://en.wikipedia.org/w/index.php?title=Special:UserLogin&returnto=Ada+Lovelace",
+            "type": null
+          },
+          {
+            "id": "c8",
+            "tag": "button",
+            "name": "Hide Contents",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c9",
+            "tag": "a",
+            "name": "(Top)",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#",
+            "type": null
+          },
+          {
+            "id": "c10",
+            "tag": "a",
+            "name": "Biography",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#Biography",
+            "type": null
+          },
+          {
+            "id": "c11",
+            "tag": "button",
+            "name": "Toggle Biography subsection",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c12",
+            "tag": "a",
+            "name": "Work",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#Work",
+            "type": null
+          },
+          {
+            "id": "c13",
+            "tag": "button",
+            "name": "Toggle Work subsection",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c14",
+            "tag": "a",
+            "name": "Commemoration",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#Commemoration",
+            "type": null
+          },
+          {
+            "id": "c15",
+            "tag": "button",
+            "name": "Toggle Commemoration subsection",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c16",
+            "tag": "a",
+            "name": "In popular culture",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#In_popular_culture",
+            "type": null
+          },
+          {
+            "id": "c17",
+            "tag": "button",
+            "name": "Toggle In popular culture subsection",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c18",
+            "tag": "a",
+            "name": "Publications",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#Publications",
+            "type": null
+          },
+          {
+            "id": "c19",
+            "tag": "button",
+            "name": "Toggle Publications subsection",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c20",
+            "tag": "a",
+            "name": "See also",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#See_also",
+            "type": null
+          },
+          {
+            "id": "c21",
+            "tag": "a",
+            "name": "Explanatory notes",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#Explanatory_notes",
+            "type": null
+          },
+          {
+            "id": "c22",
+            "tag": "a",
+            "name": "References",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#References",
+            "type": null
+          },
+          {
+            "id": "c23",
+            "tag": "button",
+            "name": "Toggle References subsection",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c24",
+            "tag": "a",
+            "name": "Further reading",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#Further_reading",
+            "type": null
+          },
+          {
+            "id": "c25",
+            "tag": "a",
+            "name": "External links",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#External_links",
+            "type": null
+          },
+          {
+            "id": "c26",
+            "tag": "input",
+            "name": "113 languages",
+            "href": null,
+            "type": "checkbox"
+          },
+          {
+            "id": "c27",
+            "tag": "a",
+            "name": "View the content page [alt-c]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+            "type": null
+          },
+          {
+            "id": "c28",
+            "tag": "a",
+            "name": "Discuss improvements to the content page [alt-t]",
+            "href": "https://en.wikipedia.org/wiki/Talk:Ada_Lovelace",
+            "type": null
+          },
+          {
+            "id": "c29",
+            "tag": "a",
+            "name": "Read",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+            "type": null
+          },
+          {
+            "id": "c30",
+            "tag": "a",
+            "name": "This page is protected.\nYou can view its source [alt-e]",
+            "href": "https://en.wikipedia.org/w/index.php?title=Ada_Lovelace&action=edit",
+            "type": null
+          },
+          {
+            "id": "c31",
+            "tag": "a",
+            "name": "Past revisions of this page [alt-h]",
+            "href": "https://en.wikipedia.org/w/index.php?title=Ada_Lovelace&action=history",
+            "type": null
+          },
+          {
+            "id": "c32",
+            "tag": "input",
+            "name": "Tools",
+            "href": null,
+            "type": "checkbox"
+          },
+          {
+            "id": "c33",
+            "tag": "button",
+            "name": "Hide Appearance",
+            "href": null,
+            "type": "submit"
+          },
+          {
+            "id": "c34",
+            "tag": "a",
+            "name": "This article is semi-protected.",
+            "href": "https://en.wikipedia.org/wiki/Wikipedia:Protection_policy#semi",
+            "type": null
+          },
+          {
+            "id": "c35",
+            "tag": "a",
+            "name": "Ada Lovelace (microarchitecture)",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace_(microarchitecture)",
+            "type": null
+          },
+          {
+            "id": "c36",
+            "tag": "a",
+            "name": "The Right Honourable",
+            "href": "https://en.wikipedia.org/wiki/The_Right_Honourable",
+            "type": null
+          },
+          {
+            "id": "c37",
+            "tag": "a",
+            "name": "",
+            "href": "https://en.wikipedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png",
+            "type": null
+          },
+          {
+            "id": "c38",
+            "tag": "a",
+            "name": "Daguerreotype",
+            "href": "https://en.wikipedia.org/wiki/Daguerreotype",
+            "type": null
+          },
+          {
+            "id": "c39",
+            "tag": "a",
+            "name": "[1]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-1",
+            "type": null
+          },
+          {
+            "id": "c40",
+            "tag": "a",
+            "name": "Marylebone",
+            "href": "https://en.wikipedia.org/wiki/Marylebone",
+            "type": null
+          },
+          {
+            "id": "c41",
+            "tag": "a",
+            "name": "Church of St Mary Magdalene, Hucknall",
+            "href": "https://en.wikipedia.org/wiki/Church_of_St_Mary_Magdalene,_Hucknall",
+            "type": null
+          },
+          {
+            "id": "c42",
+            "tag": "a",
+            "name": "Mathematics",
+            "href": "https://en.wikipedia.org/wiki/Mathematics",
+            "type": null
+          },
+          {
+            "id": "c43",
+            "tag": "a",
+            "name": "Computing",
+            "href": "https://en.wikipedia.org/wiki/Computing",
+            "type": null
+          },
+          {
+            "id": "c44",
+            "tag": "a",
+            "name": "William King-Noel, 1st Earl of Lovelace",
+            "href": "https://en.wikipedia.org/wiki/William_King-Noel,_1st_Earl_of_Lovelace",
+            "type": null
+          },
+          {
+            "id": "c45",
+            "tag": "a",
+            "name": "Byron King-Noel, Viscount Ockham",
+            "href": "https://en.wikipedia.org/wiki/Byron_King-Noel,_Viscount_Ockham",
+            "type": null
+          },
+          {
+            "id": "c46",
+            "tag": "a",
+            "name": "Anne Blunt, 15th Baroness Wentworth",
+            "href": "https://en.wikipedia.org/wiki/Anne_Blunt,_15th_Baroness_Wentworth",
+            "type": null
+          },
+          {
+            "id": "c47",
+            "tag": "a",
+            "name": "Ralph King-Milbanke, 2nd Earl of Lovelace",
+            "href": "https://en.wikipedia.org/wiki/Ralph_King-Milbanke,_2nd_Earl_of_Lovelace",
+            "type": null
+          },
+          {
+            "id": "c48",
+            "tag": "a",
+            "name": "Lord Byron",
+            "href": "https://en.wikipedia.org/wiki/Lord_Byron",
+            "type": null
+          },
+          {
+            "id": "c49",
+            "tag": "a",
+            "name": "Lady Byron",
+            "href": "https://en.wikipedia.org/wiki/Lady_Byron",
+            "type": null
+          },
+          {
+            "id": "c50",
+            "tag": "a",
+            "name": "",
+            "href": "https://en.wikipedia.org/wiki/File:Augusta_Ava_Lovelace_autograph.svg",
+            "type": null
+          },
+          {
+            "id": "c51",
+            "tag": "a",
+            "name": "Mathematician",
+            "href": "https://en.wikipedia.org/wiki/Mathematician",
+            "type": null
+          },
+          {
+            "id": "c52",
+            "tag": "a",
+            "name": "Writer",
+            "href": "https://en.wikipedia.org/wiki/Writer",
+            "type": null
+          },
+          {
+            "id": "c53",
+            "tag": "a",
+            "name": "Charles Babbage",
+            "href": "https://en.wikipedia.org/wiki/Charles_Babbage",
+            "type": null
+          },
+          {
+            "id": "c54",
+            "tag": "a",
+            "name": "Computer",
+            "href": "https://en.wikipedia.org/wiki/Computer",
+            "type": null
+          },
+          {
+            "id": "c55",
+            "tag": "a",
+            "name": "Analytical engine",
+            "href": "https://en.wikipedia.org/wiki/Analytical_engine",
+            "type": null
+          },
+          {
+            "id": "c56",
+            "tag": "a",
+            "name": "Computer programmer",
+            "href": "https://en.wikipedia.org/wiki/Computer_programmer",
+            "type": null
+          },
+          {
+            "id": "c57",
+            "tag": "a",
+            "name": "Legitimate child",
+            "href": "https://en.wikipedia.org/wiki/Legitimate_child",
+            "type": null
+          },
+          {
+            "id": "c58",
+            "tag": "a",
+            "name": "Lord Byron",
+            "href": "https://en.wikipedia.org/wiki/Lord_Byron",
+            "type": null
+          },
+          {
+            "id": "c59",
+            "tag": "a",
+            "name": "Lady Byron",
+            "href": "https://en.wikipedia.org/wiki/Lady_Byron",
+            "type": null
+          },
+          {
+            "id": "c60",
+            "tag": "a",
+            "name": "[2]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-2",
+            "type": null
+          },
+          {
+            "id": "c61",
+            "tag": "a",
+            "name": "Assiduous",
+            "href": "https://en.wikipedia.org/wiki/Assiduous",
+            "type": null
+          },
+          {
+            "id": "c62",
+            "tag": "a",
+            "name": "William King-Noel, 1st Earl of Lovelace",
+            "href": "https://en.wikipedia.org/wiki/William_King-Noel,_1st_Earl_of_Lovelace",
+            "type": null
+          },
+          {
+            "id": "c63",
+            "tag": "a",
+            "name": "Baron",
+            "href": "https://en.wikipedia.org/wiki/Baron",
+            "type": null
+          },
+          {
+            "id": "c64",
+            "tag": "a",
+            "name": "Earl of Lovelace",
+            "href": "https://en.wikipedia.org/wiki/Earl_of_Lovelace",
+            "type": null
+          },
+          {
+            "id": "c65",
+            "tag": "a",
+            "name": "Baron Lovelace",
+            "href": "https://en.wikipedia.org/wiki/Baron_Lovelace",
+            "type": null
+          },
+          {
+            "id": "c66",
+            "tag": "a",
+            "name": "[3]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-3",
+            "type": null
+          },
+          {
+            "id": "c67",
+            "tag": "a",
+            "name": "Andrew Crosse",
+            "href": "https://en.wikipedia.org/wiki/Andrew_Crosse",
+            "type": null
+          },
+          {
+            "id": "c68",
+            "tag": "a",
+            "name": "David Brewster",
+            "href": "https://en.wikipedia.org/wiki/David_Brewster",
+            "type": null
+          },
+          {
+            "id": "c69",
+            "tag": "a",
+            "name": "Charles Wheatstone",
+            "href": "https://en.wikipedia.org/wiki/Charles_Wheatstone",
+            "type": null
+          },
+          {
+            "id": "c70",
+            "tag": "a",
+            "name": "Michael Faraday",
+            "href": "https://en.wikipedia.org/wiki/Michael_Faraday",
+            "type": null
+          },
+          {
+            "id": "c71",
+            "tag": "a",
+            "name": "Charles Dickens",
+            "href": "https://en.wikipedia.org/wiki/Charles_Dickens",
+            "type": null
+          },
+          {
+            "id": "c72",
+            "tag": "a",
+            "name": "[4]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-FOOTNOTEToole1998234%E2%80%93235-4",
+            "type": null
+          },
+          {
+            "id": "c73",
+            "tag": "a",
+            "name": "Metaphysics",
+            "href": "https://en.wikipedia.org/wiki/Metaphysics",
+            "type": null
+          },
+          {
+            "id": "c74",
+            "tag": "a",
+            "name": "[5]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-FOOTNOTEToole1998156%E2%80%93157-5",
+            "type": null
+          },
+          {
+            "id": "c75",
+            "tag": "a",
+            "name": "Charles Babbage's Saturday night soir\u00e9es",
+            "href": "https://en.wikipedia.org/wiki/Charles_Babbage's_Saturday_night_soir%C3%A9es",
+            "type": null
+          },
+          {
+            "id": "c76",
+            "tag": "a",
+            "name": "[6]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-6",
+            "type": null
+          },
+          {
+            "id": "c77",
+            "tag": "a",
+            "name": "Mary Somerville",
+            "href": "https://en.wikipedia.org/wiki/Mary_Somerville",
+            "type": null
+          },
+          {
+            "id": "c78",
+            "tag": "a",
+            "name": "Turing completeness",
+            "href": "https://en.wikipedia.org/wiki/Turing_completeness",
+            "type": null
+          },
+          {
+            "id": "c79",
+            "tag": "a",
+            "name": "wikisource:Scientific Memoirs/3/Sketch of the Analytical Engine invented by Charles Babbage, Esq.",
+            "href": "https://en.wikisource.org/wiki/Scientific%20Memoirs/3/Sketch%20of%20the%20Analytical%20Engine%20invented%20by%20Charles%20Babbage,%20Esq.",
+            "type": null
+          },
+          {
+            "id": "c80",
+            "tag": "a",
+            "name": "Luigi Menabrea",
+            "href": "https://en.wikipedia.org/wiki/Luigi_Menabrea",
+            "type": null
+          },
+          {
+            "id": "c81",
+            "tag": "a",
+            "name": "wikisource:Scientific Memoirs/3/Sketch of the Analytical Engine invented by Charles Babbage, Esq./Notes by the Translator",
+            "href": "https://en.wikisource.org/wiki/Scientific%20Memoirs/3/Sketch%20of%20the%20Analytical%20Engine%20invented%20by%20Charles%20Babbage,%20Esq./Notes%20by%20the%20Translator",
+            "type": null
+          },
+          {
+            "id": "c82",
+            "tag": "a",
+            "name": "Bernoulli number",
+            "href": "https://en.wikipedia.org/wiki/Bernoulli_number",
+            "type": null
+          },
+          {
+            "id": "c83",
+            "tag": "a",
+            "name": "Computer program",
+            "href": "https://en.wikipedia.org/wiki/Computer_program",
+            "type": null
+          },
+          {
+            "id": "c84",
+            "tag": "a",
+            "name": "Calculation",
+            "href": "https://en.wikipedia.org/wiki/Calculation",
+            "type": null
+          },
+          {
+            "id": "c85",
+            "tag": "a",
+            "name": "[7]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-FOOTNOTEFuegiFrancis200319,_25-7",
+            "type": null
+          },
+          {
+            "id": "c86",
+            "tag": "a",
+            "name": "Arithmetic",
+            "href": "https://en.wikipedia.org/wiki/Arithmetic",
+            "type": null
+          },
+          {
+            "id": "c87",
+            "tag": "a",
+            "name": "Music",
+            "href": "https://en.wikipedia.org/wiki/Music",
+            "type": null
+          },
+          {
+            "id": "c88",
+            "tag": "a",
+            "name": "[8]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-ABCL-8",
+            "type": null
+          },
+          {
+            "id": "c89",
+            "tag": "a",
+            "name": "Ada (programming language)",
+            "href": "https://en.wikipedia.org/wiki/Ada_(programming_language)",
+            "type": null
+          },
+          {
+            "id": "c90",
+            "tag": "a",
+            "name": "Lord Byron",
+            "href": "https://en.wikipedia.org/wiki/Lord_Byron",
+            "type": null
+          },
+          {
+            "id": "c91",
+            "tag": "a",
+            "name": "Lady Byron",
+            "href": "https://en.wikipedia.org/wiki/Lady_Byron",
+            "type": null
+          },
+          {
+            "id": "c92",
+            "tag": "a",
+            "name": "[9]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-FOOTNOTETurney197235-9",
+            "type": null
+          },
+          {
+            "id": "c93",
+            "tag": "a",
+            "name": "Augusta Leigh",
+            "href": "https://en.wikipedia.org/wiki/Augusta_Leigh",
+            "type": null
+          },
+          {
+            "id": "c94",
+            "tag": "a",
+            "name": "[10]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-FOOTNOTEStein198517-10",
+            "type": null
+          },
+          {
+            "id": "c95",
+            "tag": "a",
+            "name": "Kirkby Mallory",
+            "href": "https://en.wikipedia.org/wiki/Kirkby_Mallory",
+            "type": null
+          },
+          {
+            "id": "c96",
+            "tag": "a",
+            "name": "[9]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-FOOTNOTETurney197235-9",
+            "type": null
+          },
+          {
+            "id": "c97",
+            "tag": "a",
+            "name": "[11]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-FOOTNOTEStein198516-11",
+            "type": null
+          },
+          {
+            "id": "c98",
+            "tag": "a",
+            "name": "[12]",
+            "href": "https://en.wikipedia.org/wiki/Ada_Lovelace#cite_note-FOOTNOTEWoolley199980-12",
+            "type": null
+          },
+          {
+            "id": "c99",
+            "tag": "a",
+            "name": "",
+            "href": "https://en.wikipedia.org/wiki/File:Miniature_of_Ada_Byron.jpg",
+            "type": null
+          }
+        ],
+        "screenshot": "d833f82d-ce8a-4b5a-891a-32048eeeeaa2.png",
+        "content_hash": "b97ee1e1f8cd61749f8a824342425f8a6cd6055f2a7b5f0487f85f733ccd95d8"
+      }
+    },
+    {
+      "seq": 5,
+      "created": 1793780245.7693408,
+      "type": "run_status",
+      "status": "complete"
+    }
+  ]
+}

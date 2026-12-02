@@ -11,6 +11,79 @@ wheels/
 
 # Environment variables
 .env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.envrc
+
+# Credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*service-account*.json
+credentials.json
+client_secret*.json
+
+# Local databases, datasets, and generated data artifacts
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.parquet
+*.arrow
+*.feather
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+/data/
+/datasets/
+/private_data/
+browser_decision_benchmark/reports/*.csv
+
+# Presentation decks are local source material, not repository docs
+*.ppt
+*.pptx
+*.pptm
+*.potx
+*.ppsx
+
+# Keep the root landing page and Markdown it links to; other Markdown stays local
+/**/*.md
+!/README.md
+!/image_field_verification/README.md
+!/presentation_workflows/README.md
+!/browser_decision_benchmark/README.md
+!/browser_decision_benchmark/DEMO_SCRIPT.md
+!/NATIVE_ADK_DATA_FLOW.md
+!/READING_ROADMAP.md
+!/SHOWCASE_GUIDE.md
+!/decision_innovation_lab/README.md
+!/ADK_2_14_UPGRADE.md
+!/classifier_builder/README.md
+!/image_decision_demo/README.md
+!/voice_decision_demo/README.md
+!/jev_policy_workflow/README.md
+!/atenxion_bank_agent/README.md
+!/long_horizon_jev_agent/README.md
 
 # Agent files
 .adk/
+.browser_benchmark/
+
+# Local Harness² research artifacts
+harness2_research/.pilot/
+harness2_research/runs/
+harness2_research/agents/incident_selected/selected.json
+harness2_research/agents/*/.adk/

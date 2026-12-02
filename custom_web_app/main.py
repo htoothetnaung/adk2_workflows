@@ -7,9 +7,11 @@ import sys
 from pathlib import Path
 
 import uvicorn
+from dotenv import load_dotenv
 from google.adk.cli.fast_api import get_fast_api_app
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
 if str(PROJECT_ROOT) not in sys.path:
   sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -22,6 +24,8 @@ DEFAULT_PORT = int(os.environ.get("ADK_PORT", "8000"))
 
 
 def create_app(*, agents_dir: str = DEFAULT_AGENTS_DIR, web: bool = True):
+  from custom_web_app.native_runtime import require_pinned_adk
+  require_pinned_adk()
   app = get_fast_api_app(
       agents_dir=agents_dir,
       web=web,
